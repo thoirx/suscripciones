@@ -1,0 +1,810 @@
+{
+  "categories": [
+    {
+      "slug": "ai",
+      "name_es": "Inteligencia artificial",
+      "name_en": "Artificial intelligence",
+      "sort_order": 1
+    },
+    {
+      "slug": "entertainment",
+      "name_es": "Entretenimiento y vídeo",
+      "name_en": "Entertainment and video",
+      "sort_order": 2
+    },
+    {
+      "slug": "music",
+      "name_es": "Música y audio",
+      "name_en": "Music and audio",
+      "sort_order": 3
+    },
+    {
+      "slug": "gaming",
+      "name_es": "Videojuegos",
+      "name_en": "Gaming",
+      "sort_order": 4
+    },
+    {
+      "slug": "development",
+      "name_es": "Desarrollo",
+      "name_en": "Development",
+      "sort_order": 5
+    },
+    {
+      "slug": "productivity",
+      "name_es": "Productividad y diseño",
+      "name_en": "Productivity and design",
+      "sort_order": 6
+    },
+    {
+      "slug": "hosting",
+      "name_es": "Hosting y nube",
+      "name_en": "Hosting and cloud",
+      "sort_order": 7
+    },
+    {
+      "slug": "storage-vpn",
+      "name_es": "Almacenamiento y VPN",
+      "name_en": "Storage and VPN",
+      "sort_order": 8
+    },
+    {
+      "slug": "lifestyle",
+      "name_es": "Estilo de vida y servicios",
+      "name_en": "Lifestyle and services",
+      "sort_order": 9
+    }
+  ],
+  "services": [
+    {
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "claude",
+      "name": "Claude",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "google-gemini",
+      "name": "Google Gemini",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "kimi",
+      "name": "Kimi",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "microsoft-copilot",
+      "name": "Microsoft Copilot",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "grok",
+      "name": "Grok",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "midjourney",
+      "name": "Midjourney",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "runway",
+      "name": "Runway",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "windsurf",
+      "name": "Windsurf",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "hugging-face",
+      "name": "Hugging Face",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "deepseek",
+      "name": "DeepSeek",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "poe",
+      "name": "Poe",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "netflix",
+      "name": "Netflix",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "disney-plus",
+      "name": "Disney+",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "max",
+      "name": "HBO Max",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "prime-video",
+      "name": "Prime Video",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "apple-tv",
+      "name": "Apple TV",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "skyshowtime",
+      "name": "SkyShowtime",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "dazn",
+      "name": "DAZN",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "crunchyroll",
+      "name": "Crunchyroll",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "youtube-premium",
+      "name": "YouTube Premium",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "twitch",
+      "name": "Twitch",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "patreon",
+      "name": "Patreon",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "mubi",
+      "name": "MUBI",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "vimeo",
+      "name": "Vimeo",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "plex-pass",
+      "name": "Plex Pass",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "filmin",
+      "name": "Filmin",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "spotify",
+      "name": "Spotify",
+      "category_slug": "music"
+    },
+    {
+      "slug": "apple-music",
+      "name": "Apple Music",
+      "category_slug": "music"
+    },
+    {
+      "slug": "youtube-music",
+      "name": "YouTube Music",
+      "category_slug": "music"
+    },
+    {
+      "slug": "tidal",
+      "name": "TIDAL",
+      "category_slug": "music"
+    },
+    {
+      "slug": "deezer",
+      "name": "Deezer",
+      "category_slug": "music"
+    },
+    {
+      "slug": "amazon-music",
+      "name": "Amazon Music",
+      "category_slug": "music"
+    },
+    {
+      "slug": "soundcloud",
+      "name": "SoundCloud",
+      "category_slug": "music"
+    },
+    {
+      "slug": "bandcamp",
+      "name": "Bandcamp",
+      "category_slug": "music"
+    },
+    {
+      "slug": "audiobooks-com",
+      "name": "Audiobooks.com",
+      "category_slug": "music"
+    },
+    {
+      "slug": "qobuz",
+      "name": "Qobuz",
+      "category_slug": "music"
+    },
+    {
+      "slug": "xbox-game-pass",
+      "name": "Xbox Game Pass",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "playstation-plus",
+      "name": "PlayStation Plus",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "nintendo-switch-online",
+      "name": "Nintendo Switch Online",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "ea-play",
+      "name": "EA Play",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "ubisoft-plus",
+      "name": "Ubisoft+",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "discord-nitro",
+      "name": "Discord Nitro",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "geforce-now",
+      "name": "GeForce NOW",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "gog",
+      "name": "GOG",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "humble-choice",
+      "name": "Humble Choice",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "roblox-premium",
+      "name": "Roblox Premium",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "category_slug": "development"
+    },
+    {
+      "slug": "gitlab",
+      "name": "GitLab",
+      "category_slug": "development"
+    },
+    {
+      "slug": "jetbrains",
+      "name": "JetBrains",
+      "category_slug": "development"
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "category_slug": "development"
+    },
+    {
+      "slug": "netlify",
+      "name": "Netlify",
+      "category_slug": "development"
+    },
+    {
+      "slug": "digitalocean",
+      "name": "DigitalOcean",
+      "category_slug": "development"
+    },
+    {
+      "slug": "docker",
+      "name": "Docker",
+      "category_slug": "development"
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "category_slug": "development"
+    },
+    {
+      "slug": "postman",
+      "name": "Postman",
+      "category_slug": "development"
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "category_slug": "development"
+    },
+    {
+      "slug": "firebase",
+      "name": "Firebase",
+      "category_slug": "development"
+    },
+    {
+      "slug": "render",
+      "name": "Render",
+      "category_slug": "development"
+    },
+    {
+      "slug": "railway",
+      "name": "Railway",
+      "category_slug": "development"
+    },
+    {
+      "slug": "replit",
+      "name": "Replit",
+      "category_slug": "development"
+    },
+    {
+      "slug": "heroku",
+      "name": "Heroku",
+      "category_slug": "development"
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "google-workspace",
+      "name": "Google Workspace",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "adobe-creative-cloud",
+      "name": "Adobe Creative Cloud",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "canva",
+      "name": "Canva",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "zoom",
+      "name": "Zoom",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "asana",
+      "name": "Asana",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "trello",
+      "name": "Trello",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "todoist",
+      "name": "Todoist",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "grammarly",
+      "name": "Grammarly",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "evernote",
+      "name": "Evernote",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "clickup",
+      "name": "ClickUp",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "obsidian-sync",
+      "name": "Obsidian Sync",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "ionos",
+      "name": "IONOS",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "hetzner",
+      "name": "Hetzner",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "ovhcloud",
+      "name": "OVHcloud",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "hostinger",
+      "name": "Hostinger",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "namecheap",
+      "name": "Namecheap",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "godaddy",
+      "name": "GoDaddy",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "aws",
+      "name": "AWS",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "google-cloud",
+      "name": "Google Cloud",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "vultr",
+      "name": "Vultr",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "google-one",
+      "name": "Google One",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "dropbox",
+      "name": "Dropbox",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "onedrive",
+      "name": "OneDrive",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "icloud-plus",
+      "name": "iCloud+",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "mega",
+      "name": "MEGA",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "pcloud",
+      "name": "pCloud",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "nordvpn",
+      "name": "NordVPN",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "proton-vpn",
+      "name": "Proton VPN",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "mullvad-vpn",
+      "name": "Mullvad VPN",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "surfshark",
+      "name": "Surfshark",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "mistral-ai",
+      "name": "Mistral AI",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "lovable",
+      "name": "Lovable",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "suno",
+      "name": "Suno",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "character-ai",
+      "name": "Character.AI",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "category_slug": "ai"
+    },
+    {
+      "slug": "movistar-plus",
+      "name": "Movistar Plus+",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "atresplayer",
+      "name": "Atresplayer",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "rakuten-tv",
+      "name": "Rakuten TV",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "paramount-plus",
+      "name": "Paramount+",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "fubo",
+      "name": "Fubo",
+      "category_slug": "entertainment"
+    },
+    {
+      "slug": "audible",
+      "name": "Audible",
+      "category_slug": "music"
+    },
+    {
+      "slug": "tunein",
+      "name": "TuneIn",
+      "category_slug": "music"
+    },
+    {
+      "slug": "siriusxm",
+      "name": "SiriusXM",
+      "category_slug": "music"
+    },
+    {
+      "slug": "world-of-warcraft",
+      "name": "World of Warcraft",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "final-fantasy-xiv",
+      "name": "Final Fantasy XIV",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "runescape",
+      "name": "RuneScape",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "chess-com",
+      "name": "Chess.com",
+      "category_slug": "gaming"
+    },
+    {
+      "slug": "bitbucket",
+      "name": "Bitbucket",
+      "category_slug": "development"
+    },
+    {
+      "slug": "jira",
+      "name": "Jira",
+      "category_slug": "development"
+    },
+    {
+      "slug": "linear",
+      "name": "Linear",
+      "category_slug": "development"
+    },
+    {
+      "slug": "codepen",
+      "name": "CodePen",
+      "category_slug": "development"
+    },
+    {
+      "slug": "ngrok",
+      "name": "ngrok",
+      "category_slug": "development"
+    },
+    {
+      "slug": "monday-com",
+      "name": "monday.com",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "miro",
+      "name": "Miro",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "calendly",
+      "name": "Calendly",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "docusign",
+      "name": "Docusign",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "zapier",
+      "name": "Zapier",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "make",
+      "name": "Make",
+      "category_slug": "productivity"
+    },
+    {
+      "slug": "linode",
+      "name": "Akamai Cloud (Linode)",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "oracle-cloud",
+      "name": "Oracle Cloud",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "scaleway",
+      "name": "Scaleway",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "backblaze",
+      "name": "Backblaze",
+      "category_slug": "hosting"
+    },
+    {
+      "slug": "1password",
+      "name": "1Password",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "bitwarden",
+      "name": "Bitwarden",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "expressvpn",
+      "name": "ExpressVPN",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "proton-mail",
+      "name": "Proton Mail",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "malwarebytes",
+      "name": "Malwarebytes",
+      "category_slug": "storage-vpn"
+    },
+    {
+      "slug": "duolingo",
+      "name": "Duolingo",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "strava",
+      "name": "Strava",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "freeletics",
+      "name": "Freeletics",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "headspace",
+      "name": "Headspace",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "tinder",
+      "name": "Tinder",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "bumble",
+      "name": "Bumble",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "linkedin-premium",
+      "name": "LinkedIn Premium",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "uber-one",
+      "name": "Uber One",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "glovo-prime",
+      "name": "Glovo Prime",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "revolut-premium",
+      "name": "Revolut Premium",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "coursera",
+      "name": "Coursera",
+      "category_slug": "lifestyle"
+    },
+    {
+      "slug": "el-pais",
+      "name": "El País",
+      "category_slug": "lifestyle"
+    }
+  ]
+}

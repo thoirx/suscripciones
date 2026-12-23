@@ -1,0 +1,133 @@
+name: suscripciones
+
+services:
+  suscripciones-nginx:
+    image: docker.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    container_name: suscripciones-nginx
+    depends_on:
+      suscripciones-php:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SUS_APP_PORT:-8095}:80"
+    volumes:
+      - ./public:/app/public:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [backend, app-ui]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/up"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  suscripciones-php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: suscripciones/php:8.4.29
+    container_name: suscripciones-php
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: ${SUS_APP_KEY:?Defina SUS_APP_KEY en el archivo privado de Compose}
+      APP_URL: http://127.0.0.1:${SUS_APP_PORT:-8095}
+      DB_CONNECTION: mariadb
+      DB_HOST: suscripciones-db
+      DB_PORT: "3306"
+      DB_DATABASE: suscripciones_dev
+      DB_USERNAME: suscripciones_dev
+      DB_PASSWORD: ${SUS_DB_PASSWORD:?Defina SUS_DB_PASSWORD en el archivo privado de Compose}
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+      TURNSTILE_ENABLED: ${TURNSTILE_ENABLED:-true}
+      TURNSTILE_MODE: ${TURNSTILE_MODE:-test}
+      TURNSTILE_HOSTNAME: ${TURNSTILE_HOSTNAME:-127.0.0.1}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
+      MAIL_MAILER: smtp
+      MAIL_HOST: suscripciones-mailpit
+      MAIL_PORT: "1025"
+      MAIL_FROM_ADDRESS: suscripciones@example.test
+      MAIL_FROM_NAME: Suscripciones Local
+    volumes:
+      - .:/app:ro
+      - vendor:/app/vendor
+      - storage:/app/storage
+      - bootstrap-cache:/app/bootstrap/cache
+    networks:
+      backend: {}
+      php-egress:
+        gw_priority: 1
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000, $$errno, $$error, 2) ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  suscripciones-db:
+    image: docker.io/library/mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
+    container_name: suscripciones-db
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MARIADB_DATABASE: suscripciones_dev
+      MARIADB_USER: suscripciones_dev
+      MARIADB_PASSWORD: ${SUS_DB_PASSWORD:?Defina SUS_DB_PASSWORD en el archivo privado de Compose}
+      MARIADB_ROOT_PASSWORD: ${SUS_DB_ROOT_PASSWORD:?Defina SUS_DB_ROOT_PASSWORD en el archivo privado de Compose}
+      MARIADB_ROOT_HOST: localhost
+    volumes:
+      - db-data:/var/lib/mysql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+      start_period: 15s
+
+  suscripciones-adminer:
+    image: docker.io/library/adminer:6.3.2-standalone@sha256:9e38317aec122ba839744361d2d05d0ada789a2374973c78692473cb7b3785ae
+    container_name: suscripciones-adminer
+    environment:
+      ADMINER_DEFAULT_SERVER: suscripciones-db
+    depends_on:
+      suscripciones-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SUS_ADMINER_PORT:-8096}:8080"
+    networks: [backend, adminer-ui]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/') !== false ? 0 : 1);"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  suscripciones-mailpit:
+    image: docker.io/axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    container_name: suscripciones-mailpit
+    environment:
+      MP_DISABLE_VERSION_CHECK: "true"
+    ports:
+      - "127.0.0.1:${SUS_MAILPIT_PORT:-8097}:8025"
+    networks: [backend, mailpit-ui]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+networks:
+  php-egress:
+    driver: bridge
+  backend:
+    internal: true
+  app-ui: {}
+  adminer-ui: {}
+  mailpit-ui: {}
+
+volumes:
+  db-data:
+    name: suscripciones-db-data
+  vendor: {}
+  storage: {}
+  bootstrap-cache: {}

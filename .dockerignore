@@ -1,0 +1,5 @@
+# El build de PHP usa únicamente su Dockerfile y fuentes verificadas externas.
+**
+!docker/
+!docker/php/
+!docker/php/Dockerfile

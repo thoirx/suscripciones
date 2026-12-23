@@ -1,0 +1,47 @@
+/* Laravel states and supplemental controls, outside the prototype's layout rules. */
+[hidden] { display:none !important; }
+.notice { padding:12px; color:var(--mint); overflow-wrap:anywhere; }
+.notice-error { color:var(--red); }
+.table-scroll { overflow:auto; }
+.field-stack, .panel-grid, .detail-grid { display:grid; gap:14px; min-width:0; }
+.panel-grid, .detail-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.field-stack fieldset { border:0; padding:0; min-width:0; }
+.field-stack :where(input:not([type=checkbox],[type=radio]),select,textarea) { width:100%; min-width:0; }
+.field-stack label, .detail-grid dt { color:var(--muted); font-size:13px; }
+.detail-grid dd { margin:5px 0; overflow-wrap:anywhere; }
+.panel:not(.forecast,.categories,.tabcard,.upcoming) { padding:var(--pad); }
+.panel .sectionhead { margin-bottom:16px; }
+:where(.button,.secondary,.admin-action,button.primary,a.primary):not(.bt) {
+    display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:8px 14px;
+    background:var(--alt); color:var(--text); border:1px solid var(--stroke); border-radius:10px;
+}
+.button-primary,.primary:not(.bt) { background:var(--mint);color:var(--bg); }
+:where(.switchrow,.check) { display:flex; align-items:center; gap:10px; }
+.switchrow { justify-content:space-between; }
+details.card > summary { cursor:pointer; font-weight:650; }
+details.card[open] > summary { margin-bottom:16px; }
+details.card :is(.filters,.actions,.logo-selection) { flex-wrap:wrap; }
+details.card :is(input,select) { max-width:100%; }
+.logo-selection { display:flex; gap:6px; align-items:center; }
+.credit-row { display:flex; gap:14px; align-items:center; padding:16px 0; }
+.credit-row a { color:var(--mint); }
+.action-dialog:not([open]) { display:none; }
+.alert-options { min-width:0; }
+@media(max-width:645px) {
+    details.card .filters { display:grid; }
+    .stack .servicepick { flex-wrap:wrap; overflow-wrap:anywhere; }
+}
+
+/* The rotating orbital outline extends past the viewport, including in the reference. */
+.landing { overflow-x:clip; }
+#calservice { width:154px; max-width:100%; }
+#site-nav a[href$="/notifications"] .badge { background:#16413a; color:var(--mint); }
+.subtable th > a { display:inline-flex; align-items:center; gap:5px; }
+.subtable th > a:hover { color:var(--mint); }
+
+.picker-list {
+  overflow-y: auto;
+  max-height: 51vh;
+  scrollbar-width: thin;
+  margin-top: 12px;
+}

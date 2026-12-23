@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "ai",
+    "name": "Inteligencia artificial",
+    "active": true,
+    "sort_order": 1
+  },
+  {
+    "slug": "entertainment",
+    "name": "Entretenimiento y vídeo",
+    "active": true,
+    "sort_order": 2
+  },
+  {
+    "slug": "music",
+    "name": "Música y audio",
+    "active": true,
+    "sort_order": 3
+  },
+  {
+    "slug": "gaming",
+    "name": "Videojuegos",
+    "active": true,
+    "sort_order": 4
+  },
+  {
+    "slug": "development",
+    "name": "Desarrollo",
+    "active": true,
+    "sort_order": 5
+  },
+  {
+    "slug": "productivity",
+    "name": "Productividad y diseño",
+    "active": true,
+    "sort_order": 6
+  },
+  {
+    "slug": "hosting",
+    "name": "Hosting y nube",
+    "active": true,
+    "sort_order": 7
+  },
+  {
+    "slug": "storage-vpn",
+    "name": "Almacenamiento y VPN",
+    "active": true,
+    "sort_order": 8
+  },
+  {
+    "slug": "lifestyle",
+    "name": "Estilo de vida y servicios",
+    "active": true,
+    "sort_order": 9
+  }
+]

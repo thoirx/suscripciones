@@ -1,0 +1,4022 @@
+[
+  {
+    "slug": "chatgpt",
+    "name": "ChatGPT",
+    "category_slug": "ai",
+    "website": "https://chatgpt.com/",
+    "logo": "logos/ai/chatgpt.png",
+    "logo_sha256": "b7ff5d64b427593617d3c9f354dab0b19bbb8d076ce126c9da5564931c00135e",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png",
+      "publisher_site": "https://chatgpt.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "74489a561fde0de40231e9773b1f6d973c8b7de9ef82484ca33c941464479545",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "claude",
+    "name": "Claude",
+    "category_slug": "ai",
+    "website": "https://claude.ai/",
+    "logo": "logos/ai/claude.png",
+    "logo_sha256": "65639ba157b95545a02a785e6736a9cb336bb26a378ff275b9fb161267195fc1",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://claude.ai/favicon.ico",
+      "publisher_site": "https://claude.ai/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "3ec0f93ea36e4a43e2f311822fb5ceab1a7cbd2b965aa7f33267de30ea8877ae",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "google-gemini",
+    "name": "Google Gemini",
+    "category_slug": "ai",
+    "website": "https://gemini.google.com/",
+    "logo": "logos/ai/google-gemini.png",
+    "logo_sha256": "fb5e6fad7b54b2a1ef78a8c3ebc1af8a243f64680011ff1f7c7a4ffbf3a99175",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/googlegemini.svg",
+      "brand_source_url": "https://gemini.google.com",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#8E75B2",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "a6228d8846040401e941a39ed17459785e8324dbb7b870ce84233c9b3e9863a0",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "category_slug": "ai",
+    "website": "https://www.perplexity.ai/",
+    "logo": "logos/ai/perplexity.png",
+    "logo_sha256": "39383dfd993d8ddfd881ae27be459e30c7ac66568ac63615097c15e879690bd6",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.perplexity.ai/favicon.ico",
+      "publisher_site": "https://www.perplexity.ai/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4c7994b154166264ef0279e706e9161e54d95f44b2af279d374f3561f27cf3f4",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "kimi",
+    "name": "Kimi",
+    "category_slug": "ai",
+    "website": "https://www.kimi.com/",
+    "logo": "logos/ai/kimi.png",
+    "logo_sha256": "ad0579292b8bcaa2fe29fd9c758111fc26a9c902b3d48a22a1870a73f5416584",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.kimi.com/favicon.ico",
+      "publisher_site": "https://www.kimi.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bf27502b90285e54627f28ff99dcfd0496b92e1e10a29f1f1ba8b820bacf684d",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "microsoft-copilot",
+    "name": "Microsoft Copilot",
+    "category_slug": "ai",
+    "website": "https://copilot.microsoft.com/",
+    "logo": "logos/ai/microsoft-copilot.png",
+    "logo_sha256": "216e8b9a7f7dee6caacb17831b2a480e0b492b03a781ce7e65713347f36a0a09",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://res.cdn.office.net/officehub/images/content/images/unauth-copilotcom/favicon-copilot-brand-refresh-23392c1f66.ico",
+      "publisher_site": "https://copilot.microsoft.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "64c2b65bdb8bf8a96492188a76c9425a1c7c936cb2e4c42410c7bf01a4affb77",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "grok",
+    "name": "Grok",
+    "category_slug": "ai",
+    "website": "https://grok.com/",
+    "logo": "logos/ai/grok.png",
+    "logo_sha256": "ff6c934a0c9c78047aedfa47ec84d820fd5a51c670da76b704d57603b7c1f691",
+    "logo_dimensions": [
+      192,
+      185
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "grok-icon",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "c8280f2fc34844d55561d51235be0b9c5b97a2e44b3ca97c354bde7306a8f6a7",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "midjourney",
+    "name": "Midjourney",
+    "category_slug": "ai",
+    "website": "https://www.midjourney.com/",
+    "logo": "logos/ai/midjourney.png",
+    "logo_sha256": "fbcfd8786bb9adc190bdb97b73428a98d424c93d8023eb74b73372a1e739e78a",
+    "logo_dimensions": [
+      192,
+      161
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "midjourney",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5257b2e65a2d566bf979d0f8e17180a9b7f864f02851833947712b8854b52cb9",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "runway",
+    "name": "Runway",
+    "category_slug": "ai",
+    "website": "https://runwayml.com/",
+    "logo": "logos/ai/runway.png",
+    "logo_sha256": "e9c06656fa49333ea36a364ecefd251500c9c0de716d592cb43476310dd5af26",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "runway-icon",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4ccdbb41db2a1eb0b8778a27319e5305ec29b1f81b125a5074527626d62aebdf",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "category_slug": "ai",
+    "website": "https://elevenlabs.io/",
+    "logo": "logos/ai/elevenlabs.png",
+    "logo_sha256": "c91bc1fc6bd31f91b0e53591e592aa2873ace07c059e52de02829ddab9a4123d",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://elevenlabs.io/icon.svg?c23f5371fdd26632",
+      "publisher_site": "https://elevenlabs.io/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "a8ccade64d9d38696c6f47a17ad1eb6d941d687bea0adc7af9b2ccce0e26c29a",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "cursor",
+    "name": "Cursor",
+    "category_slug": "ai",
+    "website": "https://cursor.com/",
+    "logo": "logos/ai/cursor.png",
+    "logo_sha256": "60ab20271df182833132932396f06b5ff30ff07575088c40b8d93430e2169468",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://cursor.com/marketing-static/favicon.svg",
+      "publisher_site": "https://cursor.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "878309a7f82021e76cdf211188dd052fe6aaf2f435c24887a731d8a19582d260",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "windsurf",
+    "name": "Windsurf",
+    "category_slug": "ai",
+    "website": "https://windsurf.com/",
+    "logo": "logos/ai/windsurf.png",
+    "logo_sha256": "c71fc2631326cd08625f8ba78f08b35f907f1eb406d7812ca1e543d7ea2b5cc4",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://windsurf.com/favicon.ico",
+      "publisher_site": "https://windsurf.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5eb6012bf988b08e218d8c66e4d667bac3716fa56832770558fbcd71b035d382",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "hugging-face",
+    "name": "Hugging Face",
+    "category_slug": "ai",
+    "website": "https://huggingface.co/",
+    "logo": "logos/ai/hugging-face.png",
+    "logo_sha256": "993b89890f39c4b141e807ef5e31e8c9b80b2a7bc5630f8398f9a78ff6077a40",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://huggingface.co/favicon.ico",
+      "publisher_site": "https://huggingface.co/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "897bb4ae35ca89667f2566a6952bdad7ebb79fe584d66abdb73812cf46727658",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "deepseek",
+    "name": "DeepSeek",
+    "category_slug": "ai",
+    "website": "https://www.deepseek.com/",
+    "logo": "logos/ai/deepseek.png",
+    "logo_sha256": "45c3b6979c28563a979e35cca1aef9c10b1775375eabac945027ddde3b4bee69",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.deepseek.com/favicon.ico",
+      "publisher_site": "https://www.deepseek.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "ed13f52145ca586540ffa9ebec0486a40fdc5e6b3e85c4f53e72b2b29b2ccaa8",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "poe",
+    "name": "Poe",
+    "category_slug": "ai",
+    "website": "https://poe.com/",
+    "logo": "logos/ai/poe.png",
+    "logo_sha256": "13853c35d24ee532b5b2b4dfd0d4d31f113a3aedbdc0c89cb710c69dbd21cf7e",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://poe.com/favicon.ico",
+      "publisher_site": "https://poe.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "be6314172fa293db3fa918d59df7350f91d07a392cd64b07e14f84002b67e734",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "netflix",
+    "name": "Netflix",
+    "category_slug": "entertainment",
+    "website": "https://www.netflix.com/",
+    "logo": "logos/entertainment/netflix.png",
+    "logo_sha256": "625933786834b9876bd1ead32cd77e4fe37de50fd63079621f8b23ea2183d535",
+    "logo_dimensions": [
+      64,
+      64
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.netflix.com/favicon.ico",
+      "publisher_site": "https://www.netflix.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "330ddc5f685c74123ddaab4f2640f41df8ff65e58f8c374640e2aea5ec16b7dd",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "disney-plus",
+    "name": "Disney+",
+    "category_slug": "entertainment",
+    "website": "https://www.disneyplus.com/",
+    "logo": "logos/entertainment/disney-plus.png",
+    "logo_sha256": "4add9f479446b03634ad252a7800f3bc6ad892179eb83230e9f4953afe4ac46b",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.disneyplus.com/favicon.ico",
+      "publisher_site": "https://www.disneyplus.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6cf653d77d4acb0f9d188f3d6d52055675dddbb63ee9fc22ea2ebdfe6ad60bb1",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "max",
+    "name": "HBO Max",
+    "category_slug": "entertainment",
+    "website": "https://www.hbomax.com/",
+    "logo": "logos/entertainment/max.png",
+    "logo_sha256": "3b8062a12e47238f8016207cd4a566d7652e7a588534829eed1579c12fa02894",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/hbo.svg",
+      "brand_source_url": "https://www.hbo.com",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#000000",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bbde93e1cbc6cfb145994e16aa05886e5dcde7880190676cbacc8b4a0e463519",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "prime-video",
+    "name": "Prime Video",
+    "category_slug": "entertainment",
+    "website": "https://www.primevideo.com/",
+    "logo": "logos/entertainment/prime-video.png",
+    "logo_sha256": "2d2a0ade78e1e7c12628685eeb790ca31f8fa2dd6549f774c49aa8e1416275fb",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "wikimedia_commons",
+      "asset_kind": "community_hosted_brand_logo",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Amazon_Prime_Video_logo_%282024%29.svg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amazon_Prime_Video_logo_%282024%29.svg",
+      "author_as_listed": "Amazon",
+      "license_status": "Dominio público (PD-textlogo), según Commons",
+      "license_url": null,
+      "note": "Información de licencia declarada por Commons; derechos de marca pendientes de revisión.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4492f403c3ca05f7c1dec7324c6bdc06df02ec70387e8b956f7e9912432a26bc",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "apple-tv",
+    "name": "Apple TV",
+    "category_slug": "entertainment",
+    "website": "https://tv.apple.com/",
+    "logo": "logos/entertainment/apple-tv.png",
+    "logo_sha256": "71d784b6e937f771669297b9c832fac82bbdff5e1d7f739e167a471870ac7191",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/appletv.svg",
+      "brand_source_url": "https://en.wikipedia.org/wiki/File:Apple_TV_(logo).svg",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "color_applied": "#000000",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "49b3f33707b7487f43dbaa0bcc364a0a57fc4dd46caa575b580220323b152ea7",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "skyshowtime",
+    "name": "SkyShowtime",
+    "category_slug": "entertainment",
+    "website": "https://www.skyshowtime.com/",
+    "logo": "logos/entertainment/skyshowtime.png",
+    "logo_sha256": "3cda3fe476035170253a0bd39f1abe190acddc1d9dd7a7b839405136dea2b76d",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.skyshowtime.com/static/toolkit/0.53.0/skyshowtime/favicons/favicon.ico",
+      "publisher_site": "https://www.skyshowtime.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "f5459d2d2c710cd87f99a51c67a0ac0634b7ff1990ff7663964f6c039917b5a3",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "dazn",
+    "name": "DAZN",
+    "category_slug": "entertainment",
+    "website": "https://www.dazn.com/",
+    "logo": "logos/entertainment/dazn.png",
+    "logo_sha256": "96dc9940e80dd5271c6b5b603883b83049a698fe59f9441757816e48e94be2cc",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.dazn.com/favicon.ico",
+      "publisher_site": "https://www.dazn.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "53199dedcc0856dc7aede946dec586ed4ab37cde4d6e82b963d2c2ba47228b59",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "crunchyroll",
+    "name": "Crunchyroll",
+    "category_slug": "entertainment",
+    "website": "https://www.crunchyroll.com/",
+    "logo": "logos/entertainment/crunchyroll.png",
+    "logo_sha256": "0ad7f419882e1ad761225a98fec973eecc49b63aef0c203e40c1d56e0946ab96",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/crunchyroll.svg",
+      "brand_source_url": "https://www.crunchyroll.com",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#FF5E00",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "3b9c3d87339e18ec09f25e0c3eaffdc5ad4630df3d108fcd907e1b64c4cd13ea",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "youtube-premium",
+    "name": "YouTube Premium",
+    "category_slug": "entertainment",
+    "website": "https://www.youtube.com/premium",
+    "logo": "logos/entertainment/youtube-premium.png",
+    "logo_sha256": "d7045fe0b80108d56e51ac423e60fe79c501ae0b647d3b8107e362734474d369",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/youtube.svg",
+      "brand_source_url": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
+      "guidelines_url": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "color_applied": "#FF0000",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5038808acbbc4e6edda16cbeb1cc6dec80e4e4ee4e227e039c41229fa222aa8c",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "twitch",
+    "name": "Twitch",
+    "category_slug": "entertainment",
+    "website": "https://www.twitch.tv/",
+    "logo": "logos/entertainment/twitch.png",
+    "logo_sha256": "4fd09edbafa4f154190acb22f9debb55c859562153f227600e9b8beb5be63984",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://assets.twitch.tv/assets/favicon-32-5c61aa63605bca4f740d.png",
+      "publisher_site": "https://www.twitch.tv/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "f97ec4c1f002e81cb2caf82d9b37f28bea1f7e6b4171ca9c29b970135cc1b799",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "patreon",
+    "name": "Patreon",
+    "category_slug": "entertainment",
+    "website": "https://www.patreon.com/",
+    "logo": "logos/entertainment/patreon.png",
+    "logo_sha256": "d96211206569477056538393c4390c1c5f0c92c82946f74ff9782e0d7ed0daef",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://c5.patreon.com/external/favicon/rebrand/favicon.ico?v=af5597c2ef",
+      "publisher_site": "https://www.patreon.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "d1a57761665e3ffb194b717f5ed4d4a5b2c94b04e584d080f5eea5a00c17fe42",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "mubi",
+    "name": "MUBI",
+    "category_slug": "entertainment",
+    "website": "https://mubi.com/",
+    "logo": "logos/entertainment/mubi.png",
+    "logo_sha256": "77c1486dc3b53051af58ead87e9d3facc12a5c184798924fb4a50acef0f80054",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://mubi.com/apple-touch-icon.png?ver=2",
+      "publisher_site": "https://mubi.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "164b6cadd46af69dd39b2b037020838b294cfd402869f38f5d493f14ee68c4f6",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "vimeo",
+    "name": "Vimeo",
+    "category_slug": "entertainment",
+    "website": "https://vimeo.com/",
+    "logo": "logos/entertainment/vimeo.png",
+    "logo_sha256": "139af3a37b01250553a9f606c5af1eab54a25f4c9ccda3fecd3fd42b81ae10ef",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://vimeo.com/favicon.ico",
+      "publisher_site": "https://vimeo.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "06ce4e0c3acb50ca9eebecdc8e674809bc88a7b9ab7950ba085c4d2c7fe9c73a",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "plex-pass",
+    "name": "Plex Pass",
+    "category_slug": "entertainment",
+    "website": "https://www.plex.tv/",
+    "logo": "logos/entertainment/plex-pass.png",
+    "logo_sha256": "6bd3aa045b63f3c0a9e40d5a3535af851862f9215b011dd4d3216aa5f6b48d67",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/plex.svg",
+      "brand_source_url": "https://brand.plex.tv",
+      "guidelines_url": "https://brand.plex.tv",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "color_applied": "#EBAF00",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "129500c2bda2175c95402d12e0a96642de61a2561d45a4d9719edc8abd43c8ea",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "filmin",
+    "name": "Filmin",
+    "category_slug": "entertainment",
+    "website": "https://www.filmin.es/",
+    "logo": "logos/entertainment/filmin.png",
+    "logo_sha256": "9df3fc155f56836d99f851e2260259d802548eed9465d29138e86334d71f5aba",
+    "logo_dimensions": [
+      192,
+      54
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "wikimedia_commons",
+      "asset_kind": "community_hosted_brand_logo",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Logo_Filmin_2023.png",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Logo_Filmin_2023.png",
+      "author_as_listed": "Comunidad Filmin S.L.",
+      "license_status": "CC BY-SA 4.0, según Commons",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Información de licencia declarada por Commons; derechos de marca pendientes de revisión.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "0612eb7a3e23272b55f4b863c34f07d757a96b86f83f72e48dfc74d85ba9751f",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "spotify",
+    "name": "Spotify",
+    "category_slug": "music",
+    "website": "https://www.spotify.com/",
+    "logo": "logos/music/spotify.png",
+    "logo_sha256": "cfdb486563791a113bd2e6ac1071bc4284fbb341415156ea06d9d16f91515593",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.scdn.co/i/_global/favicon.ico",
+      "publisher_site": "https://www.spotify.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5a70be08c3a3046ba8c31016ae10e9525ef979c611c991870d442b03b16f7723",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "apple-music",
+    "name": "Apple Music",
+    "category_slug": "music",
+    "website": "https://music.apple.com/",
+    "logo": "logos/music/apple-music.png",
+    "logo_sha256": "b7a8d7a2ef5d9fe24542e5bc51d3c09b088ee4a0b8b2b2f65ce6847a136489a7",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://music.apple.com/favicon.ico",
+      "publisher_site": "https://music.apple.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "be31dcee43446fa2b84e23ad48f4c7af78810e109d8420e61898120d6850b425",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "youtube-music",
+    "name": "YouTube Music",
+    "category_slug": "music",
+    "website": "https://music.youtube.com/",
+    "logo": "logos/music/youtube-music.png",
+    "logo_sha256": "9113f1144c63b01db976e36d4ad4e2988311322c721702aa74d4e39818113e3b",
+    "logo_dimensions": [
+      144,
+      144
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://music.youtube.com/img/favicon_144.png",
+      "publisher_site": "https://music.youtube.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "72c13bcea6d1192e5d38a0276221b525b57b4651293c2a4b0c3464d8d21657cf",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "tidal",
+    "name": "TIDAL",
+    "category_slug": "music",
+    "website": "https://tidal.com/",
+    "logo": "logos/music/tidal.png",
+    "logo_sha256": "c033db1c5b2525732db57e46e82215cb91cda6fa5d97ef0422253a1e3f1b99cf",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://tidal.com/favicon.ico",
+      "publisher_site": "https://tidal.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bed973458fc62be3b7884193fb14bf38b5ae511e8ac93ff3a09e5970ce7c68cf",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "deezer",
+    "name": "Deezer",
+    "category_slug": "music",
+    "website": "https://www.deezer.com/",
+    "logo": "logos/music/deezer.png",
+    "logo_sha256": "dc6aa03cc46a3f68be3aa6aa8f9fb2d966189c664cedf7f249b89a9adb6e8f89",
+    "logo_dimensions": [
+      36,
+      36
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.deezer.com/favicon.ico",
+      "publisher_site": "https://www.deezer.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "19da91417b024a897298110a2c007144d7b9325e2efa0b0745f58f3fda205b00",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "amazon-music",
+    "name": "Amazon Music",
+    "category_slug": "music",
+    "website": "https://music.amazon.com/",
+    "logo": "logos/music/amazon-music.png",
+    "logo_sha256": "ed8492115fa778806f3aa376447aa1c75ed0b3da8c29410da5e75bd0318aa529",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://m.media-amazon.com/images/G/01/music/logo/1.0/smile_256x256.png",
+      "publisher_site": "https://music.amazon.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "44bf5971c38f1893f1e0e702e530aaacce81a440b1733b63138ca36b80c321c3",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "soundcloud",
+    "name": "SoundCloud",
+    "category_slug": "music",
+    "website": "https://soundcloud.com/",
+    "logo": "logos/music/soundcloud.png",
+    "logo_sha256": "5dd23dcbe4a051b993224c3d5e7e7a82bc980849499edc0359e242fe8a4a611f",
+    "logo_dimensions": [
+      114,
+      114
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://a-v2.sndcdn.com/assets/images/sc-icons/ios-a62dfc8fe7.png",
+      "publisher_site": "https://soundcloud.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6e34d62c2c57950700d9d6b632a4ac93c89d6b7379c8446751e79b9f78ed15f6",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "bandcamp",
+    "name": "Bandcamp",
+    "category_slug": "music",
+    "website": "https://bandcamp.com/",
+    "logo": "logos/music/bandcamp.png",
+    "logo_sha256": "4f3b6173220ceb9afeb04a8ea4341daf439ea2f021407c20998d2114e2e4a69c",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://s4.bcbits.com/client-bundle/1/PageLayout_1/favicon-e91a942bb76c26f619d5945a00cf8e60.static/favicon/favicon-32x32.png",
+      "publisher_site": "https://bandcamp.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5ddf58f54d8bc51408d404a54c477d9b4a38a44123d4c4f07617c250de5142cd",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "audiobooks-com",
+    "name": "Audiobooks.com",
+    "category_slug": "music",
+    "website": "https://www.audiobooks.com/",
+    "logo": "logos/music/audiobooks-com.png",
+    "logo_sha256": "56957031b5d2205625fa90bd091e10e0ee398c85d1b7cb85c11a552d8c7a5e44",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.audiobooks.com/favicons/favicon-196x196.png?v=PYn0w03OpA",
+      "publisher_site": "https://www.audiobooks.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6c28d9ab89f3bbdbcd937f477099ec95609e82c62bafe55eb6ced9b259c6d5a0",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "qobuz",
+    "name": "Qobuz",
+    "category_slug": "music",
+    "website": "https://www.qobuz.com/",
+    "logo": "logos/music/qobuz.png",
+    "logo_sha256": "4b0873688b5c367d6917e5ed54decd915e0adab9afb82e863b4ee3ce358c2530",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://static.qobuz.com/images/favicon/apple-touch-icon.png",
+      "publisher_site": "https://www.qobuz.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "48708ed24602b4b5d27ac2dfab75a7628dcf5c528157185e985ad488d0451454",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "xbox-game-pass",
+    "name": "Xbox Game Pass",
+    "category_slug": "gaming",
+    "website": "https://www.xbox.com/xbox-game-pass",
+    "logo": "logos/gaming/xbox-game-pass.png",
+    "logo_sha256": "02617aed755c4bc32b84db768f3d49f48927d313082b8186621b9a004e93bdf2",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.xbox.com/favicon.ico",
+      "publisher_site": "https://www.xbox.com/xbox-game-pass",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6dd2e7193f45f893ff077f0587e1918ad6ece2149ead91adc002c29dabb5346a",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "playstation-plus",
+    "name": "PlayStation Plus",
+    "category_slug": "gaming",
+    "website": "https://www.playstation.com/ps-plus/",
+    "logo": "logos/gaming/playstation-plus.png",
+    "logo_sha256": "f674cdb6ef4dd08cec999e615c6a6b772df9d0c8abb7cd66e4ae180673dcd6aa",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://gmedia.playstation.com/is/image/SIEPDC/ps-logo-favicon?$icon-128-128--t$",
+      "publisher_site": "https://www.playstation.com/ps-plus/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "810edf02ea4dd6ffb304e951ee685018bdb1f522f3a552cf5def6b5d5e9f5c4e",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "nintendo-switch-online",
+    "name": "Nintendo Switch Online",
+    "category_slug": "gaming",
+    "website": "https://www.nintendo.com/online/",
+    "logo": "logos/gaming/nintendo-switch-online.png",
+    "logo_sha256": "27c4fdb82d3dcffb877664d5e5dc7cdc759e35a58e603fb6648e197f9d767e9d",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://assets.nintendo.com/image/upload/ncom/icons/fav-icons/apple-touch-icon.png",
+      "publisher_site": "https://www.nintendo.com/online/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "39c50520da028ce915b6346a17918fe6a675af5f2689365d55b8bb4f56f971f0",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "ea-play",
+    "name": "EA Play",
+    "category_slug": "gaming",
+    "website": "https://www.ea.com/ea-play",
+    "logo": "logos/gaming/ea-play.png",
+    "logo_sha256": "a5bf3e753e10fa93c50119270940cb962e00c0afb0c2cd459587fdd8ca5d91e2",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.ea.com/_next/static/media/favicon.3156aee2.ico",
+      "publisher_site": "https://www.ea.com/ea-play",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "be85637031e8f49aac895fc1bc7351153f9a5f413eb282a16da38ef918101bc1",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "ubisoft-plus",
+    "name": "Ubisoft+",
+    "category_slug": "gaming",
+    "website": "https://www.ubisoft.com/ubisoft-plus",
+    "logo": "logos/gaming/ubisoft-plus.png",
+    "logo_sha256": "834bf243132d73ddcf32ca5929154d2780f50f6aa5fa4892824ee3aeaa31b25d",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/ubisoft.svg",
+      "brand_source_url": "https://www.ubisoft.com/en-US/company/overview.aspx",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#000000",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "acc82ae60c2615201906e42f6bdbaa4d78379c43b07a3c74f98a6c630ff1e0b8",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "discord-nitro",
+    "name": "Discord Nitro",
+    "category_slug": "gaming",
+    "website": "https://discord.com/nitro",
+    "logo": "logos/gaming/discord-nitro.png",
+    "logo_sha256": "092c8111301c1a9a6bbf8a247bbb3b862d17ccf0ed04dc77ab930e9e87d76b5e",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/62fddf0fde45a8baedcc7ee5_847541504914fd33810e70a0ea73177e%20(2)-1.png",
+      "publisher_site": "https://discord.com/nitro",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "7f79dab097c7f3f0bee4dfa46fd52abce5b4c4f75a3754043993b2409477382f",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "geforce-now",
+    "name": "GeForce NOW",
+    "category_slug": "gaming",
+    "website": "https://www.nvidia.com/geforce-now/",
+    "logo": "logos/gaming/geforce-now.png",
+    "logo_sha256": "e323be292aceafdb74497b4683889aa8807388c55cd2d59fa15835ac26aac1e1",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/nvidia.svg",
+      "brand_source_url": "https://www.nvidia.com/en-us",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "color_applied": "#76B900",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "b0e4cfc12712c840d4d630c9a717200fbd09aeeadbd3faeac13bda2e2ed050b0",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "gog",
+    "name": "GOG",
+    "category_slug": "gaming",
+    "website": "https://www.gog.com/",
+    "logo": "logos/gaming/gog.png",
+    "logo_sha256": "a9eb69bfd44c8540a86a1c829731e0a3818a80a7d4cadf992de4bd2d77115337",
+    "logo_dimensions": [
+      152,
+      152
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://store-static-modular.gog-statics.com/es/assets/favicons/apple-touch-icon-152x152.png",
+      "publisher_site": "https://www.gog.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "31b68f5eac6c83e1c5688e927cc0718a210c420f71ac0e3acfc497ba227f039b",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "humble-choice",
+    "name": "Humble Choice",
+    "category_slug": "gaming",
+    "website": "https://www.humblebundle.com/membership",
+    "logo": "logos/gaming/humble-choice.png",
+    "logo_sha256": "9635f15f4b0f17aabe118577bdf2ad262aa15c4e2bc1b4c8f6a532b76cfff0f7",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.humblebundle.com/favicon.ico",
+      "publisher_site": "https://www.humblebundle.com/membership",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "69496d331dcb4dc9e32dcfab254920b34662e10b364cc4588604fd2405961688",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "roblox-premium",
+    "name": "Roblox Premium",
+    "category_slug": "gaming",
+    "website": "https://www.roblox.com/",
+    "logo": "logos/gaming/roblox-premium.png",
+    "logo_sha256": "3b4c1d0254b68836359a1620d906066ed218d7bb73838d5ba8abf90236d79faa",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://images.rbxcdn.com/e854eb7b2951ac03edba9a2681032bba.ico",
+      "publisher_site": "https://www.roblox.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "64f9694ab8ef20887544d67f351d1cc4074471cfbceb4e8ec48368c0aaa4c3e3",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "github",
+    "name": "GitHub",
+    "category_slug": "development",
+    "website": "https://github.com/",
+    "logo": "logos/development/github.png",
+    "logo_sha256": "7d4293f01886c02c741977068fdbe36f7df99fa6da75a57f50b101b39b632081",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://github.githubassets.com/favicons/favicon.png",
+      "publisher_site": "https://github.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "122fe3ca2ad55abcb1574cb6afeb2cedc309f8744a8e458ad2b852e6868b32f5",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "gitlab",
+    "name": "GitLab",
+    "category_slug": "development",
+    "website": "https://gitlab.com/",
+    "logo": "logos/development/gitlab.png",
+    "logo_sha256": "6ee2ff1c431b17055d2e4b95324539a5f6a9622d4db455dccc5c68e63858ff57",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://gitlab.com/assets/favicon-38c68182b75b4b49f32c22038504d6ca980eac32e6d2ddea1d0f828babfb98b5.png",
+      "publisher_site": "https://gitlab.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "a8f7c38948ae0b58d686f22864e2945a8cdc932665de09c85383e095d7e234a8",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "jetbrains",
+    "name": "JetBrains",
+    "category_slug": "development",
+    "website": "https://www.jetbrains.com/",
+    "logo": "logos/development/jetbrains.png",
+    "logo_sha256": "69ecfe6876aff12996251b55a461465defd730fab6b19b90fa6300f8507ab318",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.jetbrains.com/icon.svg?r=1234",
+      "publisher_site": "https://www.jetbrains.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "c0b3262117f9f5e2f3267eb6157677d35e81cb517afbcc2f5507e01b38d72935",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "vercel",
+    "name": "Vercel",
+    "category_slug": "development",
+    "website": "https://vercel.com/",
+    "logo": "logos/development/vercel.png",
+    "logo_sha256": "7edd358e63d4ee28924268d9323c9d5e27f4b871132f0be741a68d0515d9e35f",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-180x180.png",
+      "publisher_site": "https://vercel.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "de70192bfc3e5476c3c928a3354c76aa532c6c1eec90f3d882952a87ea38c38c",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "netlify",
+    "name": "Netlify",
+    "category_slug": "development",
+    "website": "https://www.netlify.com/",
+    "logo": "logos/development/netlify.png",
+    "logo_sha256": "abfb5b720d2254ea690292e347e680af142f55c944f054e216b88c621682b685",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.netlify.com/favicon/v2/apple-touch-icon.png",
+      "publisher_site": "https://www.netlify.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "f156a64bfca0593c51144efc1b4f59a9c5ae425cee6dc8fab3cb77032b73ebd2",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "digitalocean",
+    "name": "DigitalOcean",
+    "category_slug": "development",
+    "website": "https://www.digitalocean.com/",
+    "logo": "logos/development/digitalocean.png",
+    "logo_sha256": "4373aadde0faf265f49059bd55a20d3ed477ce719fee93059dce4895d56a0d56",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/digitalocean.svg",
+      "brand_source_url": "https://www.digitalocean.com/press/",
+      "guidelines_url": "https://www.digitalocean.com/press/",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#0080FF",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "21c374a43a70f8a833ea6c84c904e64f5a20586714b1e0a16b34cb1d9cf29998",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "docker",
+    "name": "Docker",
+    "category_slug": "development",
+    "website": "https://www.docker.com/",
+    "logo": "logos/development/docker.png",
+    "logo_sha256": "553dce137e9f179e52b60e4650d3868ffebac605e1702c2f9100a6db15c4712c",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/docker.svg",
+      "brand_source_url": "https://www.docker.com/company/newsroom/media-resources/",
+      "guidelines_url": "https://www.docker.com/company/newsroom/media-resources/",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#6172FF",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "e91474e8e2ee0af54cb42104a0616625f678479a91c4a2bcbd2284352d78b57d",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "sentry",
+    "name": "Sentry",
+    "category_slug": "development",
+    "website": "https://sentry.io/",
+    "logo": "logos/development/sentry.png",
+    "logo_sha256": "8e3b6ea964bad48d97ee8dbed5c7a12a3c0293c0f49b50a9056b87b2c6058c51",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://sentry.io/favicon.ico",
+      "publisher_site": "https://sentry.io/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "3a79cde20aa1c4fc4f9ef656dcaf73587a5736ecee3d13c23af2c01586942803",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "postman",
+    "name": "Postman",
+    "category_slug": "development",
+    "website": "https://www.postman.com/",
+    "logo": "logos/development/postman.png",
+    "logo_sha256": "8a6db43a2f34ef7343bad939073b5b1e0063e2190064e6b727234ec3139872e5",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/postman.svg",
+      "brand_source_url": "https://www.getpostman.com/resources/media-assets/",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#FF6C37",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "ffa713180d8a0dc42d69fb219fda548293b25438288b6abc5ccb4e381463778f",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "supabase",
+    "name": "Supabase",
+    "category_slug": "development",
+    "website": "https://supabase.com/",
+    "logo": "logos/development/supabase.png",
+    "logo_sha256": "6f01e3e1c2f71abcc09df8b76564b0359c4630ee13b18a0dc4aae86d706000b4",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/supabase.svg",
+      "brand_source_url": "https://github.com/supabase/supabase/blob/4031a7549f5d46da7bc79c01d56be4177dc7c114/packages/common/assets/images/supabase-logo-wordmark--light.svg",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#3FCF8E",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "61bf16d93be418f723ae1e137e57afdad4f185352fbc6dea9482af1e0a89ccf7",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "firebase",
+    "name": "Firebase",
+    "category_slug": "development",
+    "website": "https://firebase.google.com/",
+    "logo": "logos/development/firebase.png",
+    "logo_sha256": "0d30c39d0436379916d048a27f41f080d2f8b0ccd46023d7f1803e7e07762a32",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://firebase.google.com/favicon.ico",
+      "publisher_site": "https://firebase.google.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bfee3d5b886e8614fde94f82c8018dfdbe998a15c4e721bedb646d5e3dcffc91",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "render",
+    "name": "Render",
+    "category_slug": "development",
+    "website": "https://render.com/",
+    "logo": "logos/development/render.png",
+    "logo_sha256": "1ce11e69a0201d03d7d238b92f1833f8fffd2ba5a83040e64b919a5ef9e4f587",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/render.svg",
+      "brand_source_url": "https://render.com",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#000000",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bd1597c44b4417a0f22f4ae6df79f935b4afd850f7a6a6717090b6f46f28e6d6",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "railway",
+    "name": "Railway",
+    "category_slug": "development",
+    "website": "https://railway.com/",
+    "logo": "logos/development/railway.png",
+    "logo_sha256": "42e0f201cbfe12a1b32b39fb3b7f68633d6a4be79d5743ff31e09882d32b2e6b",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://railway.com/favicon.ico",
+      "publisher_site": "https://railway.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "c64570bda083dae06c96771e84d3e6f6b16dba29ec0da312b6dd807e05040f67",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "replit",
+    "name": "Replit",
+    "category_slug": "development",
+    "website": "https://replit.com/",
+    "logo": "logos/development/replit.png",
+    "logo_sha256": "84fea0641bcc5205212b283bba61fbf89b0e6950b5c9559c5081cb8eb77df97d",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/replit.svg",
+      "brand_source_url": "https://repl.it",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#F26207",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5bb9de88db402d97c33c72704e05072e2cde77df56e2e12ebe79bd00f7dca6f4",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "heroku",
+    "name": "Heroku",
+    "category_slug": "development",
+    "website": "https://www.heroku.com/",
+    "logo": "logos/development/heroku.png",
+    "logo_sha256": "73dca6f8498ed3d3594bac122efa35b23326c1472f73cd8568f59c22c17008bc",
+    "logo_dimensions": [
+      172,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "heroku-icon",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4e852a37e5ff09778063fe9ff52ef9ae54fbcf593f6381f97cc0eb82a15453db",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "microsoft-365",
+    "name": "Microsoft 365",
+    "category_slug": "productivity",
+    "website": "https://www.microsoft.com/microsoft-365",
+    "logo": "logos/productivity/microsoft-365.png",
+    "logo_sha256": "8d80c504e20a0583d08daf2fe7f5abad919d9daabb8b7f45987fadfbed3719f3",
+    "logo_dimensions": [
+      128,
+      128
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.microsoft.com/favicon.ico",
+      "publisher_site": "https://www.microsoft.com/microsoft-365",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "b6ba5811173dc31f3b64c874651217571d9ac7f7e5f2533db85eb8ee9ef33b35",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "google-workspace",
+    "name": "Google Workspace",
+    "category_slug": "productivity",
+    "website": "https://workspace.google.com/",
+    "logo": "logos/productivity/google-workspace.png",
+    "logo_sha256": "4a3cfc17be3f4e8ad2c8cda693e2ad2a30f794f905637b80f867048acdcf4ccb",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://workspace.google.com/favicon.ico",
+      "publisher_site": "https://workspace.google.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "68db916d3a930122166645c3cb91de1ea57171a80b8a92f38b59c98af6d26bb9",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "notion",
+    "name": "Notion",
+    "category_slug": "productivity",
+    "website": "https://www.notion.com/",
+    "logo": "logos/productivity/notion.png",
+    "logo_sha256": "a96e229e5411c4d3b66177ae227a8a49b477500556ee26d920aaf3331bb4f3cd",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/notion.svg",
+      "brand_source_url": "https://www.notion.so",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#000000",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "b17d2a2b592a06252efef522d5205f0c7a958f748d40df1011ed081417e42f85",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "adobe-creative-cloud",
+    "name": "Adobe Creative Cloud",
+    "category_slug": "productivity",
+    "website": "https://www.adobe.com/creativecloud.html",
+    "logo": "logos/productivity/adobe-creative-cloud.png",
+    "logo_sha256": "e8f5869d6aa8ea2c6ed6c793fa129dad081333e564213fffb531b9a316690c64",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.adobe.com/favicon.ico",
+      "publisher_site": "https://www.adobe.com/creativecloud.html",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "93d6d309031fed67b50f4956c493e56ca807195cf6556ab8a319bde6b4d9ff9d",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "canva",
+    "name": "Canva",
+    "category_slug": "productivity",
+    "website": "https://www.canva.com/",
+    "logo": "logos/productivity/canva.png",
+    "logo_sha256": "2bba6f6189f58949b52a7a90bd332c9f1216d5fe0abf7b202759b9b3d504640f",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://static.canva.com/static/images/favicon.ico",
+      "publisher_site": "https://www.canva.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "0ba75225d1785bf69bfa54b876adf0f4e322d7355de1e830f9b66e560ab0ab11",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "figma",
+    "name": "Figma",
+    "category_slug": "productivity",
+    "website": "https://www.figma.com/",
+    "logo": "logos/productivity/figma.png",
+    "logo_sha256": "0d4c10076627adb9da55ddbe8eeb2b1801ed6d0c3dedb3d7a016c0e2fcf712f0",
+    "logo_dimensions": [
+      64,
+      64
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.figma.com/favicon.ico",
+      "publisher_site": "https://www.figma.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5f3c130ae80ae1ce184ffbf7ffa4a20d58c572c7f8a3796f8eba890d8588d82f",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "slack",
+    "name": "Slack",
+    "category_slug": "productivity",
+    "website": "https://slack.com/",
+    "logo": "logos/productivity/slack.png",
+    "logo_sha256": "9c6ca3f7586638483b7a36cea28ea4cb94bc5342ad88b592c81c083d4100c0a3",
+    "logo_dimensions": [
+      35,
+      34
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://a.slack-edge.com/9cc0056/img/icons/favicon-32.png",
+      "publisher_site": "https://slack.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "c91ca62e908cb90b5fe9710186055ba84ff6c595074ed4c1f17d96d2712a0821",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "zoom",
+    "name": "Zoom",
+    "category_slug": "productivity",
+    "website": "https://www.zoom.com/",
+    "logo": "logos/productivity/zoom.png",
+    "logo_sha256": "649c7ebf99df921b2ddb51fe1ac0e39ebb527f4a07d63671933a894159b930c7",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://st1.zoom.us/homepage/20261215-1312/primary/favicon.ico",
+      "publisher_site": "https://www.zoom.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "9e6fcc9f220ba09ec968ea7760b3b5a433847302dd1e54a7f7aa3533023a6765",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "asana",
+    "name": "Asana",
+    "category_slug": "productivity",
+    "website": "https://asana.com/",
+    "logo": "logos/productivity/asana.png",
+    "logo_sha256": "cd15a344efed41b614031f28490bdaa26010323509d923e567bb06f2276dacfa",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://asana.com/favicon.ico",
+      "publisher_site": "https://asana.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "76c29d9f60bfac158c2d5d7489801f72b7b2b347a0ba46bb75f216edd60434de",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "trello",
+    "name": "Trello",
+    "category_slug": "productivity",
+    "website": "https://trello.com/",
+    "logo": "logos/productivity/trello.png",
+    "logo_sha256": "d54e13237b26360f2526fe63a5b58f1d77a9be2bf81a18f9af0cb4a40a3f0741",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://trello.com/favicon.ico",
+      "publisher_site": "https://trello.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4a012b1722160ec3b106ffb865c95120555a908dc567e561507a8cc543e4f0bf",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "todoist",
+    "name": "Todoist",
+    "category_slug": "productivity",
+    "website": "https://www.todoist.com/",
+    "logo": "logos/productivity/todoist.png",
+    "logo_sha256": "85f6a00b1dcae4064019049f8a05f1448055c15062a6d918ff77d5d6289c209f",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.todoist.com/static/favicon-32x32.png",
+      "publisher_site": "https://www.todoist.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "d19bbd50229cca80b5223245bbe38cb807df22acdff50f7016719da2b491b939",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "grammarly",
+    "name": "Grammarly",
+    "category_slug": "productivity",
+    "website": "https://www.grammarly.com/",
+    "logo": "logos/productivity/grammarly.png",
+    "logo_sha256": "24d6cfc943acc73d0665bfabcc343ffa8fb17a7ba4bb2f3f21b99c11751930c6",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://static-web.grammarly.com/cms/master/public/favicon.ico",
+      "publisher_site": "https://www.grammarly.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "95eb65586587fa46629bd81a6066e8a3e1f7a9fbd30b70f949c51d1ff0c64862",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "evernote",
+    "name": "Evernote",
+    "category_slug": "productivity",
+    "website": "https://evernote.com/",
+    "logo": "logos/productivity/evernote.png",
+    "logo_sha256": "64f1e75e9206bdae15fb2d224252637b4d2bc33ddea181668ca59d482105f728",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://evernote.com/images/evernote-favicon.svg",
+      "publisher_site": "https://evernote.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5e7dbb5299d4747afbbcd0a684a93f7529e8cecccda2c157ec976530e1032237",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "clickup",
+    "name": "ClickUp",
+    "category_slug": "productivity",
+    "website": "https://clickup.com/",
+    "logo": "logos/productivity/clickup.png",
+    "logo_sha256": "ee1687ae5ff9e61c7092aeaccda4caf7719fe5785e0bda934b461fb5f8cdd7f9",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://clickup.com/favicons/apple-touch-icon.png",
+      "publisher_site": "https://clickup.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5b1cbcc9024f73cb7952883d27ceda572c109971b22774498c4031587fa88286",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "obsidian-sync",
+    "name": "Obsidian Sync",
+    "category_slug": "productivity",
+    "website": "https://obsidian.md/sync",
+    "logo": "logos/productivity/obsidian-sync.png",
+    "logo_sha256": "4648439498a432d070782c90aa53d5c9694d9fecff025156c3ef85a5854e79b8",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://obsidian.md/apple-touch-icon.png",
+      "publisher_site": "https://obsidian.md/sync",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "317e609140f9d060b48510afbba0631b444f87addf9566d1a9f6049ca9f407df",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "ionos",
+    "name": "IONOS",
+    "category_slug": "hosting",
+    "website": "https://www.ionos.es/",
+    "logo": "logos/hosting/ionos.png",
+    "logo_sha256": "9152010b18a7f564693c3b1134d14bd035ce886de02ec71e0aa73a71d42124b9",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.ionos.es/favicon.svg",
+      "publisher_site": "https://www.ionos.es/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "97da294e25287b9ae1b8a598e6469f07c5ee5795c5330d144d9563e6a596ea56",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "hetzner",
+    "name": "Hetzner",
+    "category_slug": "hosting",
+    "website": "https://www.hetzner.com/",
+    "logo": "logos/hosting/hetzner.png",
+    "logo_sha256": "eba99c1703e52c8006597b86aa47b222e0896b4b1a96021f0862d7a654591518",
+    "logo_dimensions": [
+      96,
+      96
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.hetzner.com/favicon.ico",
+      "publisher_site": "https://www.hetzner.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "ed621497f2320ae3bed4a326fb2362c9520f500484874f1d667b6ee530684017",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "ovhcloud",
+    "name": "OVHcloud",
+    "category_slug": "hosting",
+    "website": "https://www.ovhcloud.com/",
+    "logo": "logos/hosting/ovhcloud.png",
+    "logo_sha256": "cbe103687073441620805c6aa10880a5016c159789d2d4bdc4cbaac4e1e46f9d",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.ovhcloud.com/apple-touch-icon.png",
+      "publisher_site": "https://www.ovhcloud.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "a67dda0507184d81fb4b7941b122fc885c70dab69cf22af0551a3d4ffd3624ae",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "hostinger",
+    "name": "Hostinger",
+    "category_slug": "hosting",
+    "website": "https://www.hostinger.com/",
+    "logo": "logos/hosting/hostinger.png",
+    "logo_sha256": "014de0403663b675bd7aed44a8b5a13c9323012919e54454b5d81a042baff73a",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.hostinger.com/favicon.svg",
+      "publisher_site": "https://www.hostinger.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "7f52f6ab0e0b0e78cecbeb1da5ea0c48ebec08df99728e055551f3bf6b8856fc",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "cloudflare",
+    "name": "Cloudflare",
+    "category_slug": "hosting",
+    "website": "https://www.cloudflare.com/",
+    "logo": "logos/hosting/cloudflare.png",
+    "logo_sha256": "4f0a1cc129884b6eff9d285223eade8f0888f8f35ccaa4ec63a5d32350ce0b9f",
+    "logo_dimensions": [
+      99,
+      96
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.cloudflare.com/favicon.ico",
+      "publisher_site": "https://www.cloudflare.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "8a4be238a53b051f19748182f3217559f65c6110c6b8f672852c34d78016bd31",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "namecheap",
+    "name": "Namecheap",
+    "category_slug": "hosting",
+    "website": "https://www.namecheap.com/",
+    "logo": "logos/hosting/namecheap.png",
+    "logo_sha256": "0c8a5c8edb63bc55ace09ab9472ff637fcf390462539c21335b472150abbe317",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/namecheap.svg",
+      "brand_source_url": "https://www.namecheap.com",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#DE3723",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "627da072fe9ba357e5fd89eb829cb60448ba476ba3ad320d123495fc5ca9a5dc",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "godaddy",
+    "name": "GoDaddy",
+    "category_slug": "hosting",
+    "website": "https://www.godaddy.com/",
+    "logo": "logos/hosting/godaddy.png",
+    "logo_sha256": "c99466d47a346bebe73bcdf9919811ced43b7dbe00a52792f137d57ff898b2ed",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/godaddy.svg",
+      "brand_source_url": "https://aboutus.godaddy.net/newsroom/media-resources/",
+      "guidelines_url": "https://aboutus.godaddy.net/newsroom/media-resources/",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#1BDBDB",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "63ecd455036d0811984b32c459b90dc82cbefa426701ffcf5a3217abd81a4735",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "aws",
+    "name": "AWS",
+    "category_slug": "hosting",
+    "website": "https://aws.amazon.com/",
+    "logo": "logos/hosting/aws.png",
+    "logo_sha256": "09c24fc8d7139a5e62c1c4a25e6ead71f617dec7112983414dfcd7df3ab2b231",
+    "logo_dimensions": [
+      192,
+      115
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "aws",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "26b273913e52a4d906eb60b517ea2f7a4d35047730ce9474f00f9e93b865447c",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "google-cloud",
+    "name": "Google Cloud",
+    "category_slug": "hosting",
+    "website": "https://cloud.google.com/",
+    "logo": "logos/hosting/google-cloud.png",
+    "logo_sha256": "d42a53d9b088ec3dd7b08d3e584c7627cc7db7ff43b8f22624e70cf4b89367b3",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/googlecloud.svg",
+      "brand_source_url": "https://cloud.google.com",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#4285F4",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "534a0359c2784e152f5c88ce64a56976036d7336c7831775c995977fd3432713",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "vultr",
+    "name": "Vultr",
+    "category_slug": "hosting",
+    "website": "https://www.vultr.com/",
+    "logo": "logos/hosting/vultr.png",
+    "logo_sha256": "505209ce655ef0406cbdf5066a993947674b0c1ccad872ce4165ff7a8a77bac4",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/vultr.svg",
+      "brand_source_url": "https://www.vultr.com/company/brand-assets",
+      "guidelines_url": "https://www.vultr.com/company/brand-assets",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#007BFC",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "eabba9b156f25d9bc9c1379d05c5b5e9433b88e38146beaa16769c2089b6065a",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "google-one",
+    "name": "Google One",
+    "category_slug": "storage-vpn",
+    "website": "https://one.google.com/",
+    "logo": "logos/storage-vpn/google-one.png",
+    "logo_sha256": "7a0fa9c6e817ef0c45f4da7185e8930bc66f1fccb05e42d6b3c7cd6cd13aca9f",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://one.google.com/about/public/favicon-32x32.png",
+      "publisher_site": "https://one.google.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "a5b5ef81d31313f3dab6f4aff949ebb2552a7c3b137b7637e602bd143056ef98",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "dropbox",
+    "name": "Dropbox",
+    "category_slug": "storage-vpn",
+    "website": "https://www.dropbox.com/",
+    "logo": "logos/storage-vpn/dropbox.png",
+    "logo_sha256": "dd6f9d880314111417e31929683022163568e81846504f73f5c322831c9f1ddc",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://cfl.dropboxstatic.com/static/metaserver/static/images/favicon.ico",
+      "publisher_site": "https://www.dropbox.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "ee70cf73506ddc1058818e12a51252032fd35d148427887d0e342a91d43a0025",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "onedrive",
+    "name": "OneDrive",
+    "category_slug": "storage-vpn",
+    "website": "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage",
+    "logo": "logos/storage-vpn/onedrive.png",
+    "logo_sha256": "d2390cd443e3477ae2debef24861fa4b7a4efa91a6ad148aeba7c89b8767ba27",
+    "logo_dimensions": [
+      192,
+      124
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "microsoft-onedrive",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "b2427b1b8343016d621d736b31bffa9bd112307236d168d8d234751f65e3f5ea",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "icloud-plus",
+    "name": "iCloud+",
+    "category_slug": "storage-vpn",
+    "website": "https://www.apple.com/icloud/",
+    "logo": "logos/storage-vpn/icloud-plus.png",
+    "logo_sha256": "88d5e6dffdf2b97ba0db4a78e7636a26bfa472e895ac1001939cd040d4d2b046",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/icloud.svg",
+      "brand_source_url": "https://commons.wikimedia.org/wiki/File:ICloud_logo.svg",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#3693F3",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "52044c50a9c97d2995507f0f68c13944597a69d1acf2bf7dea6718b5edfb444c",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "mega",
+    "name": "MEGA",
+    "category_slug": "storage-vpn",
+    "website": "https://mega.io/",
+    "logo": "logos/storage-vpn/mega.png",
+    "logo_sha256": "f41bebb5f74d128741cdc5a477fc3fb4855cccad472837304955a3c78ef98b5e",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/mega.svg",
+      "brand_source_url": "https://mega.io/media",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#D9272E",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "9005a4d39cd8e5f40e1f547d96b548d6ea75a0b30faba377d9cbbe16b929bdab",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "pcloud",
+    "name": "pCloud",
+    "category_slug": "storage-vpn",
+    "website": "https://www.pcloud.com/",
+    "logo": "logos/storage-vpn/pcloud.png",
+    "logo_sha256": "0ba8090550446a31ab1ca12467992512a7e59be8fbf996ad0d16ee1e2fa17516",
+    "logo_dimensions": [
+      192,
+      182
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "wikimedia_commons",
+      "asset_kind": "community_hosted_brand_logo",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/PCloud.svg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:PCloud.svg",
+      "author_as_listed": "pCloud",
+      "license_status": "CC BY-SA 4.0, según Commons",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Información de licencia declarada por Commons; derechos de marca pendientes de revisión.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "14b64fdcfefa273ac3f5b0edf552fd55e57a485b336ebc13299a1e94e9968f28",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "nordvpn",
+    "name": "NordVPN",
+    "category_slug": "storage-vpn",
+    "website": "https://nordvpn.com/",
+    "logo": "logos/storage-vpn/nordvpn.png",
+    "logo_sha256": "f08edb23d62abe38a065745194f56fa668ede99d9a765fac66f5707ea32b42e7",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/nordvpn.svg",
+      "brand_source_url": "https://nordvpn.com/press-area/",
+      "guidelines_url": "https://nordvpn.com/press-area/",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#4687FF",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "67b6ef11503f19d465d2e4534baddb79fabaa083e01945675b5a9faba7fce3a1",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "proton-vpn",
+    "name": "Proton VPN",
+    "category_slug": "storage-vpn",
+    "website": "https://protonvpn.com/",
+    "logo": "logos/storage-vpn/proton-vpn.png",
+    "logo_sha256": "ddbfb09a17f97fbf8f59efd72bb49323d49404f3fdabaaa35d9819161e1c606f",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/protonvpn.svg",
+      "brand_source_url": "https://proton.me/media/kit",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#66DEB1",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "d6ba996e987cfef04a0f4aa765c1f2164096737d8f31551f552ce6c5d9f19f2b",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "mullvad-vpn",
+    "name": "Mullvad VPN",
+    "category_slug": "storage-vpn",
+    "website": "https://mullvad.net/",
+    "logo": "logos/storage-vpn/mullvad-vpn.png",
+    "logo_sha256": "75c338f231c6af387dac7726e50582858921a5d821f7963dc5430a83beb21cdc",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/mullvad.svg",
+      "brand_source_url": "https://mullvad.net/press#logos",
+      "guidelines_url": "https://mullvad.net/press",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#294D73",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bf228c15811759a3b1e5c28ee9f23d603c0ce5fe06982416d0105e0b154a128d",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "surfshark",
+    "name": "Surfshark",
+    "category_slug": "storage-vpn",
+    "website": "https://surfshark.com/",
+    "logo": "logos/storage-vpn/surfshark.png",
+    "logo_sha256": "155900813e8963fa45608278923b4365674cd9e06c6d21e93b03232569dfe36e",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/surfshark.svg",
+      "brand_source_url": "https://surfshark.com/press/assets",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#1EBFBF",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "5e217a88eb5bdd9a9ca882be4b6a7c0949fabd06465fae397b83f5792a3be308",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+{
+    "slug": "mistral-ai",
+    "name": "Mistral AI",
+    "category_slug": "ai",
+    "website": "https://mistral.ai/",
+    "logo": "logos/ai/mistral-ai.png",
+    "logo_sha256": "7bceacba5509760708721bbd591f9887716799943fb8b5e96b9d8a570c9c6260",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://mistral.ai/favicon.ico",
+      "publisher_site": "https://mistral.ai/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "c53880572313a65a001ce13b1932a174a45697df354b710f70c4ae1704d9e25f",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "lovable",
+    "name": "Lovable",
+    "category_slug": "ai",
+    "website": "https://lovable.dev/",
+    "logo": "logos/ai/lovable.png",
+    "logo_sha256": "890456afef4edc80d2841f17cd71c1f50cea7777ebea24aa5c0e284e17b64da6",
+    "logo_dimensions": [
+      73,
+      74
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://lovable.dev/favicon.ico",
+      "publisher_site": "https://lovable.dev/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6f4b7bd99e08cb749ce68642e66434022fe257edefba17bd38ad10dba17bb4a8",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "suno",
+    "name": "Suno",
+    "category_slug": "ai",
+    "website": "https://suno.com/",
+    "logo": "logos/ai/suno.png",
+    "logo_sha256": "5b55d29f0d192d1fe3160e809f2672112d9360d55d6ee9b9e7b336e9e6dc08df",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://cdn-o.suno.com/favicon-512x512.png",
+      "publisher_site": "https://suno.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "1c4720eaa1ae5beb6c87ec92f90a395bc17244a3e709f75301442444b398d350",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "character-ai",
+    "name": "Character.AI",
+    "category_slug": "ai",
+    "website": "https://character.ai/",
+    "logo": "logos/ai/character-ai.png",
+    "logo_sha256": "b78e32527fecfc5952bb6d1c46ebd5232cf3ca7e198b19e0f44f3ee5d0b6a3a9",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://character.ai/favicon.ico",
+      "publisher_site": "https://character.ai/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "3c412188b638f6547e331f8e541e209b03b45e4185f60cc60a5c72e28dc9194c",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "cohere",
+    "name": "Cohere",
+    "category_slug": "ai",
+    "website": "https://cohere.com/",
+    "logo": "logos/ai/cohere.png",
+    "logo_sha256": "d0a2f5b9ba046ceb9e7b5cd39ad537080bf54c59009d16297c6d58da3851651b",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://cohere.com/favicon.ico",
+      "publisher_site": "https://cohere.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "25600c594e0fe0350b96981293e59d482b4738ec4e72b21860575be999bfba29",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "movistar-plus",
+    "name": "Movistar Plus+",
+    "category_slug": "entertainment",
+    "website": "https://www.movistarplus.es/",
+    "logo": "logos/entertainment/movistar-plus.png",
+    "logo_sha256": "02c9bd14f7ce8667fda4b07e8a4192e322c859c2a4e7b00b5bfd88a066a617ba",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.movistarplus.es/favicon.ico",
+      "publisher_site": "https://www.movistarplus.es/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "a5f42ff3e7d91a4983ac885f6c4d8f16b1afb1bdf8c102b767664517a4c92815",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "atresplayer",
+    "name": "Atresplayer",
+    "category_slug": "entertainment",
+    "website": "https://www.atresplayer.com/",
+    "logo": "logos/entertainment/atresplayer.png",
+    "logo_sha256": "484ebfe290f9cfb10523f56847fde4197fbd20fe333fd42abf2ac8efc66f6ebe",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.atresplayer.com/favicon.ico",
+      "publisher_site": "https://www.atresplayer.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6b7488aa7112adca43e5bd94f46c78074cf61bcb4c9f6bd4efff28b12db282bd",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "rakuten-tv",
+    "name": "Rakuten TV",
+    "category_slug": "entertainment",
+    "website": "https://www.rakuten.tv/",
+    "logo": "logos/entertainment/rakuten-tv.png",
+    "logo_sha256": "9ba765edeabc39c4347439b7f3ed508339ee6bb8853f8d09ffc95152fcfa68ed",
+    "logo_dimensions": [
+      64,
+      64
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.rakuten.tv/favicon.ico",
+      "publisher_site": "https://www.rakuten.tv/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "c432f106ce8c0070b14fca19c9f9f1d37c7dcbadb9478606906357f39f1f01f7",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "paramount-plus",
+    "name": "Paramount+",
+    "category_slug": "entertainment",
+    "website": "https://www.paramountplus.com/",
+    "logo": "logos/entertainment/paramount-plus.png",
+    "logo_sha256": "9b180a62f5b84d29aed77f596914ef43763bf0e0d48ef76f6459aabc4901f549",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.paramountplus.com/favicon.ico",
+      "publisher_site": "https://www.paramountplus.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4eda41cc466c2cf43751be5271bb37716b319240dfae24e0d37e8cddf0b53099",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "fubo",
+    "name": "Fubo",
+    "category_slug": "entertainment",
+    "website": "https://www.fubo.tv/",
+    "logo": "logos/entertainment/fubo.png",
+    "logo_sha256": "560d9932c22ecb7af49df81e807f9ab9ceba3269b878924ba4f76c7404febfce",
+    "logo_dimensions": [
+      64,
+      64
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.fubo.tv/favicon.ico",
+      "publisher_site": "https://www.fubo.tv/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "dab234444c62059f7d61adef5b7a032a8207f0f4621667ea56123fa9ee9bd639",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "audible",
+    "name": "Audible",
+    "category_slug": "music",
+    "website": "https://www.audible.es/",
+    "logo": "logos/music/audible.png",
+    "logo_sha256": "c9207359b2a8df73506292bbb924f553b0d5483230fdece51bbe7f7b62deb1a3",
+    "logo_dimensions": [
+      64,
+      64
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.audible.es/favicon.ico",
+      "publisher_site": "https://www.audible.es/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "2d9c9ab5f76d17472159e558841dc0ff0c16c305e992bf347d3079cab8db447c",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "tunein",
+    "name": "TuneIn",
+    "category_slug": "music",
+    "website": "https://tunein.com/",
+    "logo": "logos/music/tunein.png",
+    "logo_sha256": "1c4aa31a82f98d04d7763ca5efd81e723c53a49a6537c8ae10bdf36c07faaf5d",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://tunein.com/favicon.ico",
+      "publisher_site": "https://tunein.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "481062879b5a6b3e3b145d0fc11ddeb0f30321d04dd42ac351d5c4d5f96912bd",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "siriusxm",
+    "name": "SiriusXM",
+    "category_slug": "music",
+    "website": "https://www.siriusxm.com/",
+    "logo": "logos/music/siriusxm.png",
+    "logo_sha256": "11a2de41bcc6f1c399497eba17df954c9555e06367335192f435f31970a3b758",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.siriusxm.com/favicon.ico",
+      "publisher_site": "https://www.siriusxm.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "915e9483fb70c1990cabf0aa643c4da6d9fe61cb93b057ba2589ca500fd9ac9d",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "world-of-warcraft",
+    "name": "World of Warcraft",
+    "category_slug": "gaming",
+    "website": "https://worldofwarcraft.blizzard.com/es-es/",
+    "logo": "logos/gaming/world-of-warcraft.png",
+    "logo_sha256": "bcbb3eda7c79256e1742fd572cdd957147dc4a2220a16078ccb79385ce598bb7",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "wikimedia_commons",
+      "asset_kind": "community_hosted_brand_logo",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/WoW_icon.svg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:WoW_icon.svg",
+      "author_as_listed": "Blizzard Entertainment (original), Aphax (vector)",
+      "license_status": "WTFPL v2 según Commons; trazado de tercero, no original oficial",
+      "license_url": "http://www.wtfpl.net/about/",
+      "note": "Información de licencia declarada por Commons; derechos de marca pendientes de revisión.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bffd6d6d659b58d6efe438e64a3aa7413bde4a79c1d3294a107ca9cb81c744b9",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "final-fantasy-xiv",
+    "name": "Final Fantasy XIV",
+    "category_slug": "gaming",
+    "website": "https://www.finalfantasyxiv.com/",
+    "logo": "logos/gaming/final-fantasy-xiv.png",
+    "logo_sha256": "c2398c6d5ce93ffb52e86fb89a1423280139543b659d6ee6baa81037ee79e048",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.finalfantasyxiv.com/favicon.ico",
+      "publisher_site": "https://www.finalfantasyxiv.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "e486fb99a22e95c55ba599d66b425097fd0911f92cdd3d4f87db99265420b40e",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "runescape",
+    "name": "RuneScape",
+    "category_slug": "gaming",
+    "website": "https://www.runescape.com/",
+    "logo": "logos/gaming/runescape.png",
+    "logo_sha256": "b13f64e4eca2bb00d112cfa35ddd8ede1b08f253208635f55339aa6782c81f8f",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.runescape.com/favicon.ico",
+      "publisher_site": "https://www.runescape.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "2cede6d42c37af16b3b35037436a8ddf6c1f2b17cd998def1f2048dadc11e651",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "chess-com",
+    "name": "Chess.com",
+    "category_slug": "gaming",
+    "website": "https://www.chess.com/",
+    "logo": "logos/gaming/chess-com.png",
+    "logo_sha256": "8f26a9e776970308a796f01d6eb4e2eae6b6adba13c463ba554a9e6f99302d6a",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.chess.com/favicon.ico",
+      "publisher_site": "https://www.chess.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "43177f058b22cbe22c84a82b5ecb0bfd7e76e6af55bc89fe3b592097f73bcac6",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "bitbucket",
+    "name": "Bitbucket",
+    "category_slug": "development",
+    "website": "https://bitbucket.org/",
+    "logo": "logos/development/bitbucket.png",
+    "logo_sha256": "63c6a5aebb848ba942c01dae8e3f99af5ef4615d260078a1cd61aa41f8ee88db",
+    "logo_dimensions": [
+      64,
+      64
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://bitbucket.org/favicon.ico",
+      "publisher_site": "https://bitbucket.org/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6cb4ae8d6d80ac631ee22d1a41e5a9d537bacd1989adc738ff7d277025b73bbc",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "jira",
+    "name": "Jira",
+    "category_slug": "development",
+    "website": "https://www.atlassian.com/software/jira",
+    "logo": "logos/development/jira.png",
+    "logo_sha256": "6c9e1a916188976dcc171e2e69fd18f75d7329693e35a1fb8306948829633b7b",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.atlassian.com/favicon.ico",
+      "publisher_site": "https://www.atlassian.com/software/jira",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "dd4c1ce8ebbcc82ff7b53c44ac31d56aa5d8930ad4a45dcc842ba72d9969e528",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "linear",
+    "name": "Linear",
+    "category_slug": "development",
+    "website": "https://linear.app/",
+    "logo": "logos/development/linear.png",
+    "logo_sha256": "fd4b2b7b094e98d4e95640741e93aef2be88e63a3f80aadfbd1cce784214db1b",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://linear.app/favicon.ico",
+      "publisher_site": "https://linear.app/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4fddde5fd2cd0b01d8b0c74f5a5c58f4e12dada3d5969988e3dcfd16379370ce",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "codepen",
+    "name": "CodePen",
+    "category_slug": "development",
+    "website": "https://codepen.io/",
+    "logo": "logos/development/codepen.png",
+    "logo_sha256": "b529e9bdb33cc6a637d32bc4f0cae19b2703d359bd3d1387498794ca25a11ec0",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "codepen-icon",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "e52db1991e0f69f6f81798ae4b09ec1f1edcf476d77bb28a77cb1950e953bfea",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "ngrok",
+    "name": "ngrok",
+    "category_slug": "development",
+    "website": "https://ngrok.com/",
+    "logo": "logos/development/ngrok.png",
+    "logo_sha256": "bfe0efa8751c9ece13b4968d9faa68970088fc93193dc87e89a26cd16f6ed2d6",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://ngrok.com/favicon.ico",
+      "publisher_site": "https://ngrok.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "23b53fa22d340710c6ea5e9cacab5245e14b196fe3330c31277d441fd73c49aa",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "monday-com",
+    "name": "monday.com",
+    "category_slug": "productivity",
+    "website": "https://monday.com/",
+    "logo": "logos/productivity/monday-com.png",
+    "logo_sha256": "bf5199a82fd058f9ebb465f0ca1378bd47e59d56517c3edd1bc0346d5bacdd55",
+    "logo_dimensions": [
+      192,
+      117
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "monday-icon",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bc0d32f338f7da4a94ec43e9717fe1d006908e8f32a81309d22b5e19d2a4da0a",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "miro",
+    "name": "Miro",
+    "category_slug": "productivity",
+    "website": "https://miro.com/",
+    "logo": "logos/productivity/miro.png",
+    "logo_sha256": "9c4c93ba146ab819d184b1ef795c28b88abafd26b286e62413b2cb9498124402",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://miro.com/favicon.ico",
+      "publisher_site": "https://miro.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "9debea1b8c931d5d07e74e32fa3f561deb8df8f2a1f16fbf3d1d06e6a331e62b",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "calendly",
+    "name": "Calendly",
+    "category_slug": "productivity",
+    "website": "https://calendly.com/",
+    "logo": "logos/productivity/calendly.png",
+    "logo_sha256": "58c08d507abe4e063a99b29a7157832337b3927e6f4938687ada4159e68d06da",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://calendly.com/media/favicon/icon.svg",
+      "publisher_site": "https://calendly.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "ef2004d8cc8278f8036e3a0a3f57aa1ce11a28289aa64f16356ae74712b7bcfd",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "docusign",
+    "name": "Docusign",
+    "category_slug": "productivity",
+    "website": "https://www.docusign.com/",
+    "logo": "logos/productivity/docusign.png",
+    "logo_sha256": "112066f6879805c752b66b225a95f7bc0c0e6f7f6c28ecb2a35d928d2eb61bd1",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.docusign.com/favicon.ico",
+      "publisher_site": "https://www.docusign.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "f08c54e256d744f0f2b8023ec873f0fe4151d5adf1b8e8476b3d6966a5fc01b0",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "n8n",
+    "name": "n8n",
+    "category_slug": "productivity",
+    "website": "https://n8n.io/",
+    "logo": "logos/productivity/n8n.png",
+    "logo_sha256": "26d030de2c719f5b8541856bd15f91978d8d15fcc146f2f8c65d24fcb58ac376",
+    "logo_dimensions": [
+      48,
+      48
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://n8n.io/favicon.ico",
+      "publisher_site": "https://n8n.io/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "e4c25595fd477244a0ae570860f9eccaf79a10954dd015f6ce5ecc495372669e",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "zapier",
+    "name": "Zapier",
+    "category_slug": "productivity",
+    "website": "https://zapier.com/",
+    "logo": "logos/productivity/zapier.png",
+    "logo_sha256": "4c91719fb27e3df86a81a22e334e1d23e07005e5a109608614474a0eea0fccca",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://zapier.com/favicon.ico",
+      "publisher_site": "https://zapier.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "446ece237f9529e5b5647c983b06492eebc27fd9b3d047d67c3dd2ab1ec9a817",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "make",
+    "name": "Make",
+    "category_slug": "productivity",
+    "website": "https://www.make.com/",
+    "logo": "logos/productivity/make.png",
+    "logo_sha256": "da4c0147f037ac468a960b0bfc382e493fa95a046dc412226cea3141b7495eeb",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/make.svg",
+      "brand_source_url": "https://www.make.com/en/press",
+      "guidelines_url": "https://www.make.com/en/press",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#6D00CC",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "3985e5ed42709d253a772f99e56c5436af98c35d45bebc36b0aef29a9c9e7828",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "linode",
+    "name": "Akamai Cloud (Linode)",
+    "category_slug": "hosting",
+    "website": "https://www.linode.com/",
+    "logo": "logos/hosting/linode.png",
+    "logo_sha256": "bb381ce6473581823bedb5df01e76ceeca5bb8eb82000ee29273cf1be723bcbe",
+    "logo_dimensions": [
+      64,
+      64
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://assets.linode.com/icons/favicon.ico",
+      "publisher_site": "https://www.linode.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "74d5510f71a7e268cf0ddb93d69974c0f8bef25e819e519326579fb89aff1feb",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "oracle-cloud",
+    "name": "Oracle Cloud",
+    "category_slug": "hosting",
+    "website": "https://www.oracle.com/cloud/",
+    "logo": "logos/hosting/oracle-cloud.png",
+    "logo_sha256": "316b90e9d2b8914e611f0651f32a946fa285d8606fc1deb7822e8c2b21ab8bd5",
+    "logo_dimensions": [
+      192,
+      25
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "svg_logos_iconify",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://github.com/gilbarbara/logos",
+      "collection_url": "https://cdn.jsdelivr.net/npm/@iconify-json/logos@latest/icons.json",
+      "collection_sha256": "802b86d7f2c1643e54062df9d1e27c8449771fefea8105f4308e823b4fcdaffe",
+      "icon_key": "oracle",
+      "license_status": "Colección CC0 según metadatos; derechos de marca no comprobados",
+      "note": "Representación de la biblioteca SVG Logos, distribuida por Iconify. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "8c31cc34cb7b0cc9200e07218c79cb22cf76508cf486b5dbd2386cd5b94353b6",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "scaleway",
+    "name": "Scaleway",
+    "category_slug": "hosting",
+    "website": "https://www.scaleway.com/",
+    "logo": "logos/hosting/scaleway.png",
+    "logo_sha256": "d22049870b4363f0dc995888d143bfe0d576464944378f0395c5723bd6a1a812",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/scaleway.svg",
+      "brand_source_url": "https://ultraviolet.scaleway.com",
+      "guidelines_url": "https://ultraviolet.scaleway.com",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#4F0599",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "4fc81081bd54878b20e05c9344f34d9e77df4a8f37844f4e29a7cfe99eaeea76",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "backblaze",
+    "name": "Backblaze",
+    "category_slug": "hosting",
+    "website": "https://www.backblaze.com/",
+    "logo": "logos/hosting/backblaze.png",
+    "logo_sha256": "c03b75a2e2e545c002d4366ad0f54f8282c8f4fb0048e9158baa74e3f7244f67",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://cdn.prod.website-files.com/63d32de856f6323a43a277f2/64b1ab4daf31e414a481b056_Webclip.png",
+      "publisher_site": "https://www.backblaze.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "cbbd0943f8f1e0b8d93b26c66250438188d0fadfb18b524c20aba53c952c4a59",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "1password",
+    "name": "1Password",
+    "category_slug": "storage-vpn",
+    "website": "https://1password.com/",
+    "logo": "logos/storage-vpn/1password.png",
+    "logo_sha256": "9d14661734eb99a717ca786bea4cfe9e1ccda552d2456d493ba65e402a0684bf",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://1password.com/favicon/icon-v2.svg",
+      "publisher_site": "https://1password.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "d97aaa5d344196b5fb08bcac4b60e25d4364be221719a9987de44d65439d16aa",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "bitwarden",
+    "name": "Bitwarden",
+    "category_slug": "storage-vpn",
+    "website": "https://bitwarden.com/",
+    "logo": "logos/storage-vpn/bitwarden.png",
+    "logo_sha256": "aeaa948bc67fd2f199d0484d28716e7abc4f83aa06609b71f4e7bb8d82942362",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://bitwarden.com/icons/icon-512x512.png",
+      "publisher_site": "https://bitwarden.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "dea92d1ec4ae65877fbb649d8549da8f438d80ed2bdb5c80dbcc0ec0e3c39cb0",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "expressvpn",
+    "name": "ExpressVPN",
+    "category_slug": "storage-vpn",
+    "website": "https://www.expressvpn.com/",
+    "logo": "logos/storage-vpn/expressvpn.png",
+    "logo_sha256": "7a29698d0fec80e4a4b9bfdc150eeaf37fafb174efeff5532780bba9c2825a01",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/expressvpn.svg",
+      "brand_source_url": "https://www.expressvpn.com/press",
+      "guidelines_url": "https://www.expressvpn.com/press",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#DA3940",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "7246dd7b5bfce370bc7aa627acc67de83acbb881b11fe9e73cb671b70a5bf208",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "proton-mail",
+    "name": "Proton Mail",
+    "category_slug": "storage-vpn",
+    "website": "https://proton.me/mail",
+    "logo": "logos/storage-vpn/proton-mail.png",
+    "logo_sha256": "89fb6c49cfea24270db78dc6e74af888e655b999489769192a292419ff1192dd",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://proton.me/favicons/apple-touch-icon.png",
+      "publisher_site": "https://proton.me/mail",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bcfcced2f261a90644fa56a2be5badcd8a28246b347a3d0f0389540efb822e16",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "malwarebytes",
+    "name": "Malwarebytes",
+    "category_slug": "storage-vpn",
+    "website": "https://www.malwarebytes.com/",
+    "logo": "logos/storage-vpn/malwarebytes.png",
+    "logo_sha256": "aad4ec2bff9237d9e3774a57a3fc0535e28e8d28079a8fd894d75002cf0dccd4",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.malwarebytes.com/wp-content/uploads/sites/2/2026/10/app.png?w=180",
+      "publisher_site": "https://www.malwarebytes.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "f7041acb809589cc64911f45a2adf5af669c5acb0467e50106f2981a77148972",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "duolingo",
+    "name": "Duolingo",
+    "category_slug": "lifestyle",
+    "website": "https://www.duolingo.com/",
+    "logo": "logos/lifestyle/duolingo.png",
+    "logo_sha256": "e6e8e63a0ec44969cbe00810caaaf68d9c42a35027b1841f4837e66ae19904e3",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/duolingo.svg",
+      "brand_source_url": "https://design.duolingo.com",
+      "guidelines_url": "https://design.duolingo.com",
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#58CC02",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "6c9afdf8d66ddfa9c2a40d09acf3b1b053f5d352a5817ff6fa0a4163eb4396e8",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "strava",
+    "name": "Strava",
+    "category_slug": "lifestyle",
+    "website": "https://www.strava.com/",
+    "logo": "logos/lifestyle/strava.png",
+    "logo_sha256": "4b91b3dd5398cadbec7e4dfef087921f11455d5598330d8ad19e5ff426570c87",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://d3nn82uaxijpm6.cloudfront.net/icon-strava-chrome-192.png?v=dLlWydWlG8",
+      "publisher_site": "https://www.strava.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "bac242933bced491b28d9ac1bf0684700a19c505346d3de84d46fa876fa30c8a",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "freeletics",
+    "name": "Freeletics",
+    "category_slug": "lifestyle",
+    "website": "https://www.freeletics.com/",
+    "logo": "logos/lifestyle/freeletics.png",
+    "logo_sha256": "2b4161366c1e7ba6d70dca2769a65c6aa78c890acdc1d3994eecc6962e2f72f8",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://assets.freeletics.net/images/favicon.ico",
+      "publisher_site": "https://www.freeletics.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "7faa59c9327808d36025e7f48f4b596ab979029f8deac79f582951c5543b367c",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "headspace",
+    "name": "Headspace",
+    "category_slug": "lifestyle",
+    "website": "https://www.headspace.com/",
+    "logo": "logos/lifestyle/headspace.png",
+    "logo_sha256": "0ee8ac4103bd4efdc11b784f9e8b714b9947e720dfcdcea310addb0890ed1639",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.headspace.com/favicon.ico",
+      "publisher_site": "https://www.headspace.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "ad8d38af3f47b3c40850eda357dfa9b85f58bb6cfa60f768fdc2e8a5539725bd",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "tinder",
+    "name": "Tinder",
+    "category_slug": "lifestyle",
+    "website": "https://tinder.com/",
+    "logo": "logos/lifestyle/tinder.png",
+    "logo_sha256": "ea88afb38037ab89ec5bd327c71776c7276ecfc0039b68126059bb94c0267a31",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "simple_icons",
+      "asset_kind": "third_party_brand_icon",
+      "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/tinder.svg",
+      "brand_source_url": "https://www.gotinder.com/press",
+      "guidelines_url": null,
+      "license_as_listed": null,
+      "license_status": "Colección CC0; revisar licencia individual y derechos de marca",
+      "note": "Icono de Simple Icons; color aplicado para visualización.",
+      "color_applied": "#FF6B6B",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "59cd6dc0b427704427a3c64801a56f9acdbd3315dd743321d1a5550a36380037",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "bumble",
+    "name": "Bumble",
+    "category_slug": "lifestyle",
+    "website": "https://bumble.com/",
+    "logo": "logos/lifestyle/bumble.png",
+    "logo_sha256": "2b66f2f5d4b019864a9b2fbf367733588344b82dd66a0e2ccffa27b541a77a0f",
+    "logo_dimensions": [
+      192,
+      42
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "wikimedia_commons",
+      "asset_kind": "community_hosted_brand_logo",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Bumble_Logo_2025.svg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bumble_Logo_2025.svg",
+      "author_as_listed": "Bumble Holding Limited",
+      "license_status": "Dominio público (PD-textlogo), según Commons",
+      "license_url": null,
+      "note": "Información de licencia declarada por Commons; derechos de marca pendientes de revisión.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "0163b8a5883a6c0f68eb08e2d83cf5522867b7bd1a40d861b100e610b82dc135",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "linkedin-premium",
+    "name": "LinkedIn Premium",
+    "category_slug": "lifestyle",
+    "website": "https://premium.linkedin.com/",
+    "logo": "logos/lifestyle/linkedin-premium.png",
+    "logo_sha256": "86f05af0d6cba99c059a7c505fedeef9b590a869ac63d2d842b774788a98b943",
+    "logo_dimensions": [
+      32,
+      32
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://content.linkedin.com/lem/static/etc.clientlibs/linkedin-experience-manager/clientlibs/clientlib-site/resources/icons/favicon.png",
+      "publisher_site": "https://premium.linkedin.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "00c42d3ac2183489db750c1318566229cd3e65935f9fd28726dad17d5fbbf73f",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "uber-one",
+    "name": "Uber One",
+    "category_slug": "lifestyle",
+    "website": "https://www.uber.com/es/es-es/uber-one/",
+    "logo": "logos/lifestyle/uber-one.png",
+    "logo_sha256": "7f97e501149daf9de37e91570f7d3eed941f84ee830e0d42e85b2cc4d6ac08e6",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://www.uber.com/_static/de0e97ed977ad313.png",
+      "publisher_site": "https://www.uber.com/es/es-es/uber-one/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "254d681089af88029238902368337f619673a2a40da357df115d83fca64fcbf3",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "glovo-prime",
+    "name": "Glovo Prime",
+    "category_slug": "lifestyle",
+    "website": "https://glovoapp.com/",
+    "logo": "logos/lifestyle/glovo-prime.png",
+    "logo_sha256": "019867a845783cdb0b5f39476b3d896d7e3567d22189f9a8399a5259fc0b588a",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://glovoapp.com/favicon.ico?de37b08259df3750",
+      "publisher_site": "https://glovoapp.com/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "cdfb459bf976f30c4be24635ac3bd14bae2b453a9bd3e5680081756f47a8db90",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "revolut-premium",
+    "name": "Revolut Premium",
+    "category_slug": "lifestyle",
+    "website": "https://www.revolut.com/es-ES/revolut-premium/",
+    "logo": "logos/lifestyle/revolut-premium.png",
+    "logo_sha256": "266ef53c3aa0ba06e50c6d760aa122086631bb590819b93678b91cff6bd62e4b",
+    "logo_dimensions": [
+      180,
+      180
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://assets.revolut.com/assets/favicons/apple-touch-icon.png",
+      "publisher_site": "https://www.revolut.com/es-ES/revolut-premium/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca. Puede representar la marca matriz o plataforma, no el distintivo exacto del plan.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "b99ab9e8e3b3145aebdbaadfc60d963479bc3e6c06d7ad381e2ce097e3dc5dbb",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "coursera",
+    "name": "Coursera",
+    "category_slug": "lifestyle",
+    "website": "https://www.coursera.org/",
+    "logo": "logos/lifestyle/coursera.png",
+    "logo_sha256": "b8cef7044cc8aec83794990e1bca96fad4e660be4cb25bce7af4b06850d284b2",
+    "logo_dimensions": [
+      192,
+      192
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "website",
+      "asset_kind": "website_published_icon",
+      "source_url": "https://d3njjcbhbojbot.cloudfront.net/web/images/favicons/favicon-v2-194x194.png",
+      "publisher_site": "https://www.coursera.org/",
+      "license_status": "No comprobada; revisar condiciones de la marca",
+      "note": "Icono publicado por la web del servicio, no necesariamente el recurso del manual de marca.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "d6c7f1ee5469c95f444d46da840cf6bbeed314585b0bfaaa2dea6c0c876d18d3",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  },
+  {
+    "slug": "el-pais",
+    "name": "El País",
+    "category_slug": "lifestyle",
+    "website": "https://elpais.com/",
+    "logo": "logos/lifestyle/el-pais.png",
+    "logo_sha256": "fa35a64b691252e1415b860a8aad222223b26f33193a474b058dc53691ae8c1b",
+    "logo_dimensions": [
+      192,
+      42
+    ],
+    "active": true,
+    "logo_approved": false,
+    "logo_review_status": "pending_brand_review",
+    "logo_source": {
+      "provider": "wikimedia_commons",
+      "asset_kind": "community_hosted_brand_logo",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/El_Pa%C3%ADs_logo.svg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:El_Pa%C3%ADs_logo.svg",
+      "author_as_listed": "Diario El País S.L.",
+      "license_status": "Dominio público (PD-textlogo), según Commons",
+      "license_url": null,
+      "note": "Información de licencia declarada por Commons; derechos de marca pendientes de revisión.",
+      "retrieved_on": "2026-12-22",
+      "input_sha256": "9a34d42d53e3983d1639963ff7a1a204307496d784115ffc85c66987067e6214",
+      "transformation": "PNG RGBA; rasterizado si procede, tamaño máximo 192 px; sin metadatos originales"
+    }
+  }
+]
