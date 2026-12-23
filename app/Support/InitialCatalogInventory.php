@@ -16,7 +16,7 @@ final class InitialCatalogInventory
         'fuentes-150.csv' => 'cc6bff0de6d533a9ea40645ed2596be55be778745cf0b0c5739e71c971410e20',
     ];
 
-    public function __construct(private ReadCatalogPng $reader, private InitialCatalogRights $rights) {}
+    public function __construct(private ReadCatalogPng $reader) {}
 
     public function readForProduction(string $path): array
     {
@@ -58,13 +58,13 @@ final class InitialCatalogInventory
             }
         }
 
-        $marks = $reserved = [];
+        $marks = [];
         foreach ($rows as $row) {
             $slug = $row['slug'];
             $entry = $distributed[$slug] ?? null;
             $source = $sources[$slug] ?? null;
             $origin = $row['logo_source'];
-            if (isset($marks[$slug]) || isset($reserved[$slug]) || $entry === null || $source === null || $entry['name'] !== $row['name']
+            if (isset($marks[$slug]) || $entry === null || $source === null || $entry['name'] !== $row['name']
                 || $entry['category_slug'] !== $row['category_slug'] || ! isset($categoryMap[$row['category_slug']])
                 || $source['servicio'] !== $row['name'] || $source['origen'] !== $origin['source_url']
                 || $source['proveedor'] !== $origin['provider'] || $source['tipo'] !== $origin['asset_kind']
@@ -107,28 +107,25 @@ final class InitialCatalogInventory
                     ], fn ($value) => filled($value)),
                 ],
             ];
-            // Both the rights decision and the expected digest come from the sealed inventory.
-            if ($production && $this->rights->decision($mark)['destinations']['production'] !== 'eligible_with_credit') {
-                $reserved[$slug] = $hash;
-                continue;
-            }
-
             $original = $this->readFile($this->file($root, $row['logo']), 262144);
             if (! hash_equals($hash, hash('sha256', $original))) {
                 throw new RuntimeException("Private PNG digest mismatch for {$slug}.");
             }
-            $bytes = $this->reader->readBytes($original);
+            $bytes = $this->reader->readBytes($original, preserveColorProfile: $production);
             if (array_slice(getimagesizefromstring($bytes), 0, 2) !== $mark['dimensions']) {
                 throw new RuntimeException("Private PNG dimensions do not match for {$slug}.");
             }
             $mark['sha256'] = hash('sha256', $bytes);
-            if ($production && $this->rights->decision($mark)['destinations']['production'] !== 'eligible_with_credit') {
-                throw new RuntimeException("The validated PNG is not approved for production: {$slug}.");
+            if ($production) {
+                if (! hash_equals($hash, $mark['sha256'])) {
+                    throw new RuntimeException("The validated PNG differs from the original for {$slug}.");
+                }
+                $mark['metadata']['provenance']['owner_authorization'] = InitialCatalogRights::restrictedApproval($slug, $hash);
             }
             $marks[$slug] = $mark + ['bytes' => $bytes];
         }
 
-        return ['catalog' => $catalog, 'marks' => $marks, 'reserved' => $reserved];
+        return ['catalog' => $catalog, 'marks' => $marks, 'reserved' => []];
     }
 
     private function json(string $bytes): array

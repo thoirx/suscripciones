@@ -6,6 +6,8 @@ final class InitialCatalogRights
 {
     public const DESTINATIONS = ['localhost', 'production'];
 
+    private const OWNER_RESTRICTED = 'owner_authorized_restricted';
+
     private const CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 
     private const CREDITED = [
@@ -53,12 +55,29 @@ final class InitialCatalogRights
         'vercel' => ['El kit oficial especifica símbolos y composiciones y pide no alterar la marca. Falta acreditar que el favicon transformado cumple el kit y sus condiciones.', 'https://vercel.com/geist/brands'],
     ];
 
+    public static function restrictedApproval(string $slug, string $sha256): array
+    {
+        return ['destination' => 'production', 'reference' => 'ADR-042 / FIX-0017', 'sha256' => $sha256, 'slug' => $slug];
+    }
+
+    public function allowsInstallation(array $decision, string $destination): bool
+    {
+        return in_array($decision['destinations'][$destination], ['eligible_with_credit', self::OWNER_RESTRICTED], true);
+    }
+
     public function decision(array $mark): array
     {
         $slug = $mark['slug'];
         $metadata = $mark['metadata'];
         $provenance = $metadata['provenance'];
         $provider = $provenance['provider'] ?? null;
+        $sha256 = $mark['sha256'];
+        $ownerApproval = self::restrictedApproval($slug, $sha256);
+        $recorded = (array) ($provenance['owner_authorization'] ?? []);
+        ksort($recorded);
+        $restricted = ($provenance['input_sha256'] ?? null) === $sha256
+            && $recorded === $ownerApproval;
+        $authority = $restricted ? ['owner_authorization' => $ownerApproval] : [];
         if (isset(self::CREDITED[$slug]) && $provider === 'wikimedia_commons'
             && ($provenance['terms_url'] ?? null) === self::CC_BY_SA
             && ($provenance['input_sha256'] ?? null) === self::CREDITED[$slug][2]
@@ -71,7 +90,7 @@ final class InitialCatalogRights
                 'evidence' => $source,
                 'credit' => ['author' => $author, 'source' => $source, 'license' => self::CC_BY_SA],
                 'destinations' => array_fill_keys(self::DESTINATIONS, 'eligible_with_credit'),
-            ];
+            ] + $authority;
         }
 
         [$reason, $evidence] = self::SPECIFIC[$slug] ?? match ($provider) {
@@ -96,11 +115,11 @@ final class InitialCatalogRights
         };
 
         return [
-            'publish' => false,
+            'publish' => $restricted,
             'reason' => $reason,
             'evidence' => $evidence,
-            'destinations' => array_fill_keys(self::DESTINATIONS, 'private_review'),
+            'destinations' => ['localhost' => 'private_review', 'production' => $restricted ? self::OWNER_RESTRICTED : 'private_review'],
             'alternative' => 'Mostrar el nombre e iniciales de '.$mark['name'].' y conservar el PNG en revisión privada. Aportar permiso para el uso concreto o una variante autorizada en una revisión posterior.',
-        ];
+        ] + $authority;
     }
 }

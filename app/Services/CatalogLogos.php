@@ -330,7 +330,8 @@ class CatalogLogos
             'service_id' => $service->id, 'slug' => $service->slug, 'sha256' => $logo->sha256,
             'input_sha256' => $logo->provenance['input_sha256'] ?? null, 'reference' => $reference,
             'previous_status' => $previousState, 'superseded_version' => $previous?->id, 'result' => 'approved',
-        ] + ($publication ? ['credit' => $publication['credit']] : []) + ($rollback ? ['rollback' => $rollback] : []));
+        ] + array_intersect_key($publication ?? [], array_flip(['credit', 'owner_authorization']))
+            + ($rollback ? ['rollback' => $rollback] : []));
     }
 
     private function initialState(CatalogLogo $logo): array
@@ -361,13 +362,13 @@ class CatalogLogos
         return [
             'batch' => InitialCatalogInventory::BATCH,
             'evidence' => $decision['evidence'],
-            'credit' => $decision['credit'],
+            'credit' => $decision['credit'] ?? null,
             'source' => $logo->source,
             'terms' => $logo->terms,
             'transformation' => $logo->provenance['transformation'] ?? null,
             'input_sha256' => $logo->provenance['input_sha256'],
             'output_sha256' => $logo->sha256,
-        ] + ($logo->provenance['publication'] ?? []);
+        ] + array_intersect_key($decision, ['owner_authorization' => true]) + ($logo->provenance['publication'] ?? []);
     }
 
     private function rejectVersion(CatalogLogo $logo, User $operator, string $reference): void

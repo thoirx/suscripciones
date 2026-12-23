@@ -22,40 +22,45 @@ class InitialCatalogPublicationTest extends TestCase
         'pcloud' => ['pCloud', 'https://commons.wikimedia.org/wiki/File:PCloud.svg'],
     ];
 
-    public function test_production_partial_package_needs_only_eligible_pngs_and_keeps_the_full_catalog(): void
+    public function test_restricted_production_requires_and_serves_every_exact_original(): void
     {
         $this->package();
         $operator = $this->account('administrator');
         $disk = Storage::disk('local');
         $directory = InitialCatalogInventory::DIRECTORY.'/';
         $rows = json_decode($disk->get($directory.'services-150.json'), true);
-        $required = [];
-        foreach ($rows as $row) {
-            $path = $directory.$row['logo'];
-            if (isset(self::CREDITS[$row['slug']])) {
-                $required[$row['slug']] = $path;
-            } else {
-                $disk->delete($path);
-            }
-        }
+        $paths = array_column($rows, 'logo', 'slug');
+        $nintendo = $directory.$paths['nintendo-switch-online'];
         $input = ['--publish-initial-as' => $operator->id, '--destination' => 'production', '--json' => true];
-        $original = $disk->get($required['filmin']);
-        $disk->delete($required['filmin']);
+        $original = $disk->get($nintendo);
+        $disk->delete($nintendo);
         $this->artisan('zanev:catalog-import', $input)->assertFailed();
-        $disk->put($required['filmin'], 'invalid PNG');
+        $disk->put($nintendo, $disk->get($directory.$paths['filmin']));
         $this->artisan('zanev:catalog-import', $input)->assertFailed();
         $this->assertDatabaseCount('catalog_services', 0);
 
-        $disk->put($required['filmin'], $original);
-        $this->artisan('zanev:catalog-import', $input)->expectsOutputToContain('"reserved_without_import":148')->assertSuccessful();
-        $this->artisan('zanev:catalog-import', $input)->expectsOutputToContain('"already_active":2')->assertSuccessful();
+        $disk->put($nintendo, $original);
+        $this->assertNotSame($original, app(\App\Support\ReadCatalogPng::class)->readBytes($original));
+        $this->artisan('zanev:catalog-import', $input)->expectsOutputToContain('"published":150')->assertSuccessful();
+        $this->artisan('zanev:catalog-import', $input)->expectsOutputToContain('"already_active":150')->assertSuccessful();
         $this->assertDatabaseCount('catalog_categories', 9);
         $this->assertDatabaseCount('catalog_services', 150);
-        $this->assertDatabaseCount('catalog_logos', 2);
+        $this->assertDatabaseCount('catalog_logos', 150);
         foreach (array_keys(self::CREDITS) as $slug) {
             $this->assertVersionCredit($slug, $this->service($slug)->approvedLogo, 'catalog.logo.publish_initial');
         }
-        $this->get(route('catalog.logo', $this->service('netflix')))->assertNotFound();
+        $service = $this->service('nintendo-switch-online');
+        $logo = $service->approvedLogo;
+        $this->assertSame($original, $this->get(route('catalog.logo', $service))->assertOk()->getContent());
+        $this->assertSame('ADR-042 / FIX-0017', $logo->provenance['publication']['owner_authorization']['reference']);
+        $this->assertNull($logo->provenance['publication']['credit']);
+        $this->loginAs($operator);
+        $this->delete(route('admin.services.logos.withdraw', $service), ['confirmed' => 1])->assertSessionHasNoErrors();
+        $this->artisan('zanev:catalog-import', $input)->expectsOutputToContain('"local_decision":1')->assertSuccessful();
+        $this->get(route('catalog.logo', $service))->assertNotFound();
+        $this->post(route('admin.services.logos.restore', [$service, $logo]), $this->approval($logo) + ['status' => 'withdrawn'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame($original, $this->get(route('catalog.logo', $service))->assertOk()->getContent());
     }
 
     public function test_direct_approval_withdrawal_and_restoration_share_the_credit_for_each_version(): void
@@ -116,10 +121,10 @@ class InitialCatalogPublicationTest extends TestCase
         $before = $this->snapshot();
         $this->artisan('zanev:catalog-import', ['--preview-initial-as' => null])->assertFailed();
         $this->artisan('zanev:catalog-import', ['--repair-initial-credits-as' => null])->assertFailed();
-        foreach (['localhost', 'production'] as $destination) {
-            $this->artisan('zanev:catalog-import', ['--preview-initial-as' => $operator->id, '--destination' => $destination])
-                ->expectsOutputToContain('"no_active_version":2')->expectsOutputToContain('"eligible_with_credit":2')->assertSuccessful();
-        }
+        $this->artisan('zanev:catalog-import', ['--preview-initial-as' => $operator->id, '--destination' => 'localhost'])
+            ->expectsOutputToContain('"no_active_version":2')->expectsOutputToContain('"eligible_with_credit":2')->assertSuccessful();
+        $this->artisan('zanev:catalog-import', ['--preview-initial-as' => $operator->id, '--destination' => 'production'])
+            ->expectsOutputToContain('"no_active_version":150')->expectsOutputToContain('"owner_authorized_restricted":148')->assertSuccessful();
         $this->assertSame($before, $this->snapshot());
 
         $this->install($operator)->assertSuccessful();

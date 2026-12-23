@@ -126,7 +126,7 @@ class ImportGlobalCatalog extends Command
         foreach ($input['marks'] as $mark) {
             $decision = $rights->decision($mark);
             $row = $this->publicationRow($mark, $decision);
-            $rows[] = $row + ($decision['destinations'][$destination] === 'eligible_with_credit'
+            $rows[] = $row + ($rights->allowsInstallation($decision, $destination)
                 ? $logos->initialCreditStatus($operator, $mark, $repair)
                 : ['result' => 'private_review']);
         }
@@ -163,7 +163,7 @@ class ImportGlobalCatalog extends Command
         foreach ($input['marks'] as $slug => $mark) {
             $decision = $rights->decision($mark);
             $entry = $this->publicationRow($mark, $decision);
-            $decision['publish'] = $decision['destinations'][$destination] === 'eligible_with_credit';
+            $decision['publish'] = $rights->allowsInstallation($decision, $destination);
 
             if ($incomplete) {
                 $results[] = $entry + ['result' => 'not_processed'];
