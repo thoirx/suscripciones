@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\AccountCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -43,8 +43,8 @@ class PublicRegistrationTest extends TestCase
             $this->assertSame($locale, $new->locale);
             $this->assertNull($new->email_verified_at);
             $this->assertSame($before, $existing->fresh()->getAttributes());
-            Notification::assertSentToTimes($new, VerifyEmail::class, 1);
-            Notification::assertNotSentTo($existing, VerifyEmail::class);
+            Notification::assertSentToTimes($new, AccountCode::class, 1);
+            Notification::assertNotSentTo($existing, AccountCode::class);
         }
     }
 

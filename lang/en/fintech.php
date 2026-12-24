@@ -70,7 +70,7 @@ return [
     'edit' => 'Edit',
     'save_changes' => 'Save changes',
     'access' => 'Sign in to your personal space.',
-    'forgot' => 'Receive a link to reset your password.',
+    'forgot' => 'Receive a code to reset your password.',
     'not_yet' => 'New here?',
     'sign_up' => 'Sign up',
     'back_login' => 'Back to sign in',

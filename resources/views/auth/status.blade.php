@@ -9,9 +9,14 @@
     <p>{{ __('account.'.$account->status->value.'_detail') }}</p>
     <p class="demoNote"><x-ui-icon name="shield-check" :size="16"/>{{ __('fintech.privacy') }}</p>
     @if($verify)
+        <form class="identity-form" method="POST" action="{{ route('verification.verify') }}">
+            @csrf
+            <x-account-code-field />
+            <button class="bt primary"><x-ui-icon name="arrow-right" :size="17"/>{{ __('account.verify_button') }}</button>
+        </form>
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
-            <button class="bt primary"><x-ui-icon name="arrow-right" :size="17"/>{{ __('account.resend') }}</button>
+            <button class="bt soft">{{ __('account.resend') }}</button>
         </form>
     @elseif ($account->status === \App\Enums\AccountStatus::Active)
         <a class="bt primary" href="{{ route('profile.edit') }}">{{ __('ui.profile') }}</a>

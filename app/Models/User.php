@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\AccountStatus;
 use App\Enums\Rank;
+use App\Services\AccountCodes;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -41,6 +42,11 @@ class User extends Authenticatable implements MustVerifyEmail, HasLocalePreferen
     public function preferredLocale(): string
     {
         return in_array($this->locale, config('app.supported_locales'), true) ? $this->locale : 'es';
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        app(AccountCodes::class)->send($this, AccountCodes::VERIFY);
     }
 
     public function hasAccessPermission(string $permission): bool

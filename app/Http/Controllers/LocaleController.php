@@ -15,6 +15,7 @@ class LocaleController extends Controller
         'login' => [],
         'register' => [],
         'password.request' => [],
+        'password.reset' => [],
         'account.status' => [],
         'verification.notice' => [],
         'catalog.credits' => [],
@@ -46,8 +47,6 @@ class LocaleController extends Controller
     public static function returnFields(Request $request): array
     {
         $name = match ($request->route()?->getName()) {
-            'password.reset' => 'password.request',
-            'verification.verify' => 'verification.notice',
             default => $request->route()?->getName(),
         };
         $name = isset(self::FILTERS[$name]) ? $name : 'home';

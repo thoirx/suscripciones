@@ -4,12 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Enums\AccountStatus;
 use App\Models\User;
+use App\Services\AccountCodes;
 use App\Services\AccessAudit;
 use App\Services\ManageAccountAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password as PasswordRule;
@@ -28,7 +28,7 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function update(Request $request, ManageAccountAccess $access, AccessAudit $audit): RedirectResponse
+    public function update(Request $request, ManageAccountAccess $access, AccessAudit $audit, AccountCodes $codes): RedirectResponse
     {
         $email = $request->input('email');
         if (is_string($email)) {
@@ -44,14 +44,14 @@ class ProfileController extends Controller
             'timezone' => ['required', 'timezone:all'],
             'current_password' => [Rule::requiredIf($request->input('email') !== $actor->email), 'nullable', 'current_password'],
         ]);
-        $pending = DB::transaction(function () use ($data, $actor, $access, $audit): ?User {
+        $pending = DB::transaction(function () use ($data, $actor, $access, $audit, $codes): ?User {
             $access->lockPolicy();
             $account = User::query()->lockForUpdate()->findOrFail($actor->id);
             abort_unless($account->status === AccountStatus::Active && $account->auth_version === $actor->auth_version, 403);
             $changed = $account->email !== $data['email'];
             if ($changed) {
                 $access->ensureSysOpSurvives($account);
-                Password::deleteToken($account);
+                $codes->revoke($account);
                 $account->forceFill([
                     'email_verified_at' => null, 'approved_at' => null,
                     'status' => AccountStatus::Verification,
@@ -76,17 +76,17 @@ class ProfileController extends Controller
         return to_route('profile.edit')->with('status', __('account.profile_saved'));
     }
 
-    public function password(Request $request, AccessAudit $audit): RedirectResponse
+    public function password(Request $request, AccessAudit $audit, AccountCodes $codes): RedirectResponse
     {
         $data = $request->validate([
             'current_password' => ['required', 'current_password'],
             'password' => ['required', 'confirmed', 'max:72', PasswordRule::min(12)],
         ]);
         $actor = $request->user();
-        $version = DB::transaction(function () use ($data, $actor, $audit): int {
+        $version = DB::transaction(function () use ($data, $actor, $audit, $codes): int {
             $account = User::query()->lockForUpdate()->findOrFail($actor->id);
             abort_unless($account->status === AccountStatus::Active && $account->auth_version === $actor->auth_version, 403);
-            Password::deleteToken($account);
+            $codes->revoke($account);
             $account->forceFill([
                 'password' => $data['password'],
                 'auth_version' => $account->auth_version + 1,

@@ -4,13 +4,8 @@ namespace App\Providers;
 
 use App\Enums\Rank;
 use App\Models\User;
-use App\Support\AccountMail;
-use App\Support\AccountOrigin;
-use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -24,21 +19,28 @@ class AppServiceProvider extends ServiceProvider
             Gate::define($permission, fn (User $user): bool => $user->hasAccessPermission($permission));
         }
 
-        VerifyEmail::createUrlUsing(fn (User $account): string => AccountOrigin::urls()->temporarySignedRoute(
-            'verification.verify',
-            now()->addMinutes(config('auth.verification.expire', 60)),
-            ['id' => $account->getKey(), 'hash' => sha1($account->getEmailForVerification())],
-        ));
-        VerifyEmail::toMailUsing(fn (User $account, string $url): MailMessage => AccountMail::make('verify', $url));
-        ResetPassword::toMailUsing(fn (User $account, string $token): MailMessage => AccountMail::make('reset', AccountOrigin::urls()->route('password.reset', [
-            'token' => $token, 'email' => $account->getEmailForPasswordReset(),
-        ])));
-
         RateLimiter::for('registration', fn (Request $request) => Limit::perMinute(6)->by($request->ip()));
         RateLimiter::for('telegram-start', fn (Request $request) => Limit::perMinutes(10, 4)->by($request->user()->id));
         RateLimiter::for('telegram-confirm', fn (Request $request) => Limit::perMinutes(10, 8)->by($request->user()->id));
         RateLimiter::for('telegram-test', fn (Request $request) => Limit::perMinutes(15, 1)->by($request->user()->id));
         RateLimiter::for('telegram-webhook', fn (Request $request) => Limit::perMinute(120)->by($request->ip()));
+
+        RateLimiter::for('reset-issue', fn (Request $request) => [
+            Limit::perMinute(6)->by('ip:'.$request->ip()),
+            Limit::perHour(5)->by($this->resetAccountKey($request)),
+        ]);
+        RateLimiter::for('reset-redeem', fn (Request $request) => [
+            Limit::perMinute(6)->by('ip:'.$request->ip()),
+            Limit::perMinutes(15, 8)->by($this->resetAccountKey($request)),
+        ]);
+        RateLimiter::for('verify-issue', fn (Request $request) => [
+            Limit::perMinute(3)->by('ip:'.$request->ip()),
+            Limit::perHour(5)->by('account:'.$request->user()->id),
+        ]);
+        RateLimiter::for('verify-redeem', fn (Request $request) => [
+            Limit::perMinute(6)->by('ip:'.$request->ip()),
+            Limit::perMinutes(15, 8)->by('account:'.$request->user()->id),
+        ]);
 
         RateLimiter::for('login', function (Request $request): array {
             $email = $request->input('email');
@@ -49,5 +51,13 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perMinute(5)->by('account:'.$normalized.'|'.$request->ip()),
             ];
         });
+    }
+
+    private function resetAccountKey(Request $request): string
+    {
+        $email = $request->isJson() ? $request->json('email') : ($request->request->all()['email'] ?? null);
+        $normalized = is_string($email) ? Str::lower(trim(substr($email, 0, 1024))) : '';
+
+        return 'account:'.hash_hmac('sha256', $normalized, config('app.key'));
     }
 }

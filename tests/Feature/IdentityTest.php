@@ -5,15 +5,11 @@ namespace Tests\Feature;
 use App\Enums\AccountStatus;
 use App\Enums\Rank;
 use App\Models\User;
-use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\AccountCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class IdentityTest extends TestCase
@@ -38,13 +34,15 @@ class IdentityTest extends TestCase
         $this->assertSame(AccountStatus::Verification, $account->status);
         $this->assertSame(0, $account->auth_version);
         $this->assertSame('en', $account->locale);
-        Notification::assertSentTo($account, VerifyEmail::class);
+        $code = $this->code($account, 'verify');
         $this->post('/login', ['email' => $account->email, 'password' => self::SYNTHETIC_PASSWORD])->assertRedirect('/account/status');
         $this->get('/profile')->assertRedirect('/account/status');
-        $this->get($this->verifyLink($account, now()->subMinute()))->assertForbidden();
-        $this->get($this->verifyLink($account, now()->addMinute()))->assertRedirect('/account/status');
+        $this->get('/verify-email')->assertOk()->assertSee('One-time code');
+        $this->assertSame(AccountStatus::Verification, $account->fresh()->status);
+        $this->post('/verify-email', ['account_code' => $code])->assertRedirect('/account/status');
         $this->assertSame(AccountStatus::Approval, $account->fresh()->status);
         $this->get('/account/status')->assertSee('Awaiting approval');
+        $this->post('/verify-email', ['account_code' => $code])->assertSessionHasErrors('account_code');
         $this->post('/logout')->assertRedirect('/');
         $this->get('/')->assertSee('lang="es"', false);
 
@@ -62,17 +60,19 @@ class IdentityTest extends TestCase
         $account = $this->active();
         $this->post('/forgot-password', ['email' => 'absent@example.test'])->assertSessionHas('status');
         $this->post('/forgot-password', ['email' => $account->email])->assertSessionHas('status');
-        Notification::assertSentTo($account, ResetPassword::class);
+        $expired = $this->code($account, 'reset');
+        $this->travel(30)->minutes();
+        $newPassword = 'replacement-test-password';
+        $base = ['email' => $account->email, 'password' => $newPassword, 'password_confirmation' => $newPassword];
+        $this->post('/reset-password', $base + ['account_code' => $expired])->assertSessionHasErrors('account_code')
+            ->assertSessionMissing('_old_input');
 
-        $expired = Password::createToken($account);
-        DB::table('password_reset_tokens')->where('email', $account->email)->update(['created_at' => now()->subDay()]);
-        $base = ['email' => $account->email, 'password' => self::SYNTHETIC_PASSWORD, 'password_confirmation' => self::SYNTHETIC_PASSWORD];
-        $this->post('/reset-password', $base + ['token' => $expired])->assertSessionHasErrors('email');
-
-        $token = Password::createToken($account);
-        $this->post('/reset-password', $base + ['token' => $token])->assertRedirect('/login');
-        $this->post('/reset-password', $base + ['token' => $token])->assertSessionHasErrors('email');
-        $this->assertTrue(Hash::check(self::SYNTHETIC_PASSWORD, $account->fresh()->password));
+        $this->post('/forgot-password', ['email' => $account->email])->assertRedirect('/forgot-password');
+        $code = $this->code($account, 'reset');
+        $this->assertNotSame($expired, $code);
+        $this->post('/reset-password', $base + ['account_code' => strtoupper($code)])->assertRedirect('/login');
+        $this->post('/reset-password', $base + ['account_code' => $code])->assertSessionHasErrors('account_code');
+        $this->assertTrue(Hash::check($newPassword, $account->fresh()->password));
         $this->assertSame(1, $account->fresh()->auth_version);
         $this->assertDatabaseMissing('password_reset_tokens', ['email' => $account->email]);
     }
@@ -88,14 +88,12 @@ class IdentityTest extends TestCase
         $this->post('/locale', ['locale' => 'en']);
         $this->assertDatabaseHas('users', ['id' => $account->id, 'rank' => 'user', 'currency' => 'USD', 'timezone' => 'America/New_York', 'locale' => 'en']);
 
-        $oldLink = $this->verifyLink($account, now()->addMinutes(10));
         $change = ['name' => 'Private Name', 'email' => 'new@example.test', 'currency' => 'USD', 'timezone' => 'America/New_York'];
         $this->patch('/profile', $change)->assertSessionHasErrors('current_password');
         $this->patch('/profile', $change + ['current_password' => self::SYNTHETIC_PASSWORD])->assertRedirect('/account/status');
         $this->assertSame(AccountStatus::Verification, $account->fresh()->status);
         $this->assertFalse($account->fresh()->hasVerifiedEmail());
-        Notification::assertSentTo($account, VerifyEmail::class);
-        $this->get($oldLink)->assertForbidden();
+        $this->assertNotEmpty($this->code($account, 'verify'));
         $this->get('/profile')->assertRedirect('/account/status');
     }
 
@@ -155,11 +153,9 @@ class IdentityTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'user.bootstrap-sysop', 'target_id' => $account->id]);
     }
 
-    private function verifyLink(User $account, $expires): string
+    private function code(User $account, string $purpose): string
     {
-        return URL::temporarySignedRoute('verification.verify', $expires, [
-            'id' => $account->id, 'hash' => sha1($account->email),
-        ]);
+        return Notification::sent($account, AccountCode::class, fn (AccountCode $mail) => $mail->purpose === $purpose)->last()->code;
     }
 
     private function active(Rank $rank = Rank::User): User

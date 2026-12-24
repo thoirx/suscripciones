@@ -30,14 +30,14 @@ class TurnstileTest extends TestCase
     {
         Notification::fake();
         Http::fake();
-        foreach (['/register', '/login', '/forgot-password', '/reset-password'] as $path) {
+        foreach (['/register', '/login', '/forgot-password', '/reset-password/challenge'] as $path) {
             $this->postJson($path, ['email' => 'fixture@example.test'])->assertUnprocessable()
                 ->assertJsonValidationErrors('cf-turnstile-response');
         }
         Http::assertNothingSent();
         Notification::assertNothingSent();
         $this->assertDatabaseCount('users', 0);
-        $this->assertDatabaseCount('password_reset_tokens', 0);
+        $this->assertDatabaseCount('account_codes', 0);
         $this->assertGuest();
     }
 
@@ -65,12 +65,11 @@ class TurnstileTest extends TestCase
     public function test_network_error_retries_without_flashing_turnstile_or_reset_token(): void
     {
         Http::fake([self::API => Http::failedConnection()]);
-        $this->from('/reset-password/fixture')->post('/reset-password', [
+        $this->from('/reset-password')->post('/reset-password/challenge', [
             'email' => 'fixture@example.test', 'cf-turnstile-response' => 'fixture-response',
-            'token' => 'fixture-secret', 'password' => 'Synthetic!12345',
-        ])->assertRedirect('/reset-password/fixture')->assertSessionHasErrors('cf-turnstile-response')
-            ->assertSessionMissing('_old_input.cf-turnstile-response')->assertSessionMissing('_old_input.token')
-            ->assertSessionMissing('_old_input.password');
+            'account_code' => 'fixture-secret', 'password' => 'Synthetic!12345',
+        ])->assertRedirect('/reset-password')->assertSessionHasErrors('cf-turnstile-response')
+            ->assertSessionMissing('_old_input')->assertSessionMissing('password_challenge_until');
     }
 
     public function test_timeout_and_provider_outage_block_reset_mail_until_a_valid_retry(): void
@@ -90,13 +89,13 @@ class TurnstileTest extends TestCase
             $this->postJson('/forgot-password', [
                 'email' => 'recovery-fixture@example.test', 'cf-turnstile-response' => "challenge-$attempt",
             ])->assertUnprocessable()->assertJsonValidationErrors('cf-turnstile-response');
-            $this->assertDatabaseCount('password_reset_tokens', 0);
+            $this->assertDatabaseCount('account_codes', 0);
             Notification::assertNothingSent();
         }
         $this->post('/forgot-password', [
             'email' => 'recovery-fixture@example.test', 'cf-turnstile-response' => 'valid-retry',
         ])->assertSessionHasNoErrors();
-        $this->assertDatabaseCount('password_reset_tokens', 1);
+        $this->assertDatabaseCount('account_codes', 1);
         Notification::assertCount(1);
     }
 

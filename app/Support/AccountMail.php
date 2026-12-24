@@ -9,12 +9,12 @@ use Symfony\Component\Mime\Part\File;
 
 class AccountMail
 {
-    public static function make(string $kind, string $url): MailMessage
+    public static function make(string $kind, string $url, #[\SensitiveParameter] ?string $code = null): MailMessage
     {
-        return self::branded(__("account.{$kind}_subject"), __("account.{$kind}_line"), __("account.{$kind}_button"), $url);
+        return self::branded(__("account.{$kind}_subject"), __("account.{$kind}_line"), __("account.{$kind}_button"), $url, $code);
     }
 
-    public static function branded(string $subject, string $line, string $button, string $url): MailMessage
+    public static function branded(string $subject, string $line, string $button, string $url, #[\SensitiveParameter] ?string $code = null): MailMessage
     {
         $cid = 'zanevspace-brand@local.zanevspace';
         $data = [
@@ -23,6 +23,7 @@ class AccountMail
             'button' => $button,
             'url' => $url,
             'brandSrc' => 'cid:'.$cid,
+            'code' => $code,
         ];
 
         return (new MailMessage)->subject($subject)

@@ -1,45 +1,48 @@
 @extends('layouts.identity')
 
-@section('title', __('account.'.$mode))
-@section('section', __('account.'.$mode))
+@php
+    $challenge = $mode === 'reset-challenge';
+    $label = $challenge ? 'reset' : $mode;
+@endphp
+@section('title', __('account.'.$label))
+@section('section', __('account.'.$label))
 
 @section('meta')
-    @if(\App\Http\Middleware\VerifyTurnstile::siteKey())
+    @if($mode !== 'reset' && \App\Http\Middleware\VerifyTurnstile::siteKey())
         <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com">
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endif
 @endsection
 
 @section('identity-content')
-        <h1>{{ __('account.'.match ($mode) { 'login' => 'login_heading', 'register' => 'register_heading', default => $mode }) }}</h1>
-        <p>{{ __($mode === 'register' ? 'account.register_intro' : 'fintech.'.($mode === 'login' ? 'access' : $mode)) }}</p>
+        <h1>{{ __('account.'.match ($mode) { 'login' => 'login_heading', 'register' => 'register_heading', default => $label }) }}</h1>
+        <p>{{ __(match ($mode) { 'register' => 'account.register_intro', 'login' => 'fintech.access', 'reset-challenge' => 'account.reset_challenge', 'reset' => 'account.reset_intro', default => 'fintech.'.$mode }) }}</p>
         @php
             $action = match ($mode) {
                 'forgot' => route('password.email'),
                 'reset' => route('password.update'),
+                'reset-challenge' => route('password.challenge'),
                 default => route($mode),
             };
         @endphp
         <form id="auth" class="identity-form" method="POST" action="{{ $action }}">
             @csrf
-            @if ($mode === 'reset')
-                <input type="hidden" name="token" value="{{ $token }}">
-            @endif
             @if ($mode === 'register')
                 <div class="field">
                     <span><label for="name">{{ __('account.name') }}</label></span>
                     <input id="name" name="name" value="{{ old('name') }}" placeholder="Alex" autocomplete="name" maxlength="120" required>
                 </div>
             @endif
-            @if($mode === 'reset' && !empty($email))
-                <input type="hidden" name="email" value="{{ $email }}">
-            @else
+            @unless ($challenge)
             <div class="field">
                 <span><label for="email">{{ __('account.email') }}</label></span>
-                <input id="email" name="email" placeholder="alex@example.test" type="email" value="{{ old('email', $email ?? null) }}" maxlength="254" autocomplete="email" required>
+                <input id="email" name="email" placeholder="alex@example.test" type="email" @if(in_array($mode, ['login', 'register'], true)) value="{{ old('email') }}" @endif maxlength="254" autocomplete="email" required>
             </div>
+            @endunless
+            @if ($mode === 'reset')
+                <x-account-code-field />
             @endif
-            @if ($mode !== 'forgot')
+            @if (in_array($mode, ['login', 'register', 'reset'], true))
                 <div class="field">
                     <span><label for="password">{{ __('account.password') }}</label></span>
                     <span class="password">
@@ -60,14 +63,21 @@
             @if($mode==='login')
                 <a class="more" href="{{ route('password.request') }}">{{ __('fintech.faq_pass') }}</a>
             @endif
-            <x-turnstile :mode="$mode" />
+            @if ($mode !== 'reset')
+                <x-turnstile :mode="$label" />
+            @endif
             <p class="demoNote"><x-ui-icon name="shield-check" :size="17"/>{{ __('fintech.privacy') }}</p>
-            <button type="submit" class="bt primary"><x-ui-icon name="arrow-right" :size="17"/>{{ __('account.'.$mode) }}</button>
+            <button type="submit" class="bt primary"><x-ui-icon name="arrow-right" :size="17"/>{{ $challenge ? __('account.continue_to_code') : __('account.'.$mode) }}</button>
         </form>
         <div class="authlinks">
             @if ($mode === 'login')
                 {{ __('fintech.not_yet') }} <a class="more" href="{{ route('register') }}">{{ __('fintech.sign_up') }}</a>
             @else
+                @if ($mode === 'forgot')
+                    <a class="more" href="{{ route('password.reset') }}">{{ __('account.have_code') }}</a>
+                @elseif ($label === 'reset')
+                    <a class="more" href="{{ route('password.request') }}">{{ __('account.request_code') }}</a>
+                @endif
                 <a class="more" href="{{ route('login') }}">{{ __('fintech.back_login') }}</a>
             @endif
         </div>

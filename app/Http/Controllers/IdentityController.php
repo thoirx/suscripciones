@@ -3,26 +3,30 @@
 namespace App\Http\Controllers;
 
 use App\Enums\AccountStatus;
+use App\Http\Middleware\VerifyTurnstile;
 use App\Models\User;
 use App\Services\AccessAudit;
+use App\Services\AccountCodes;
 use App\Services\ManageAccountAccess;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Support\Timebox;
 use Illuminate\Validation\Rules\Password as PasswordRule;
-use Illuminate\View\View;
 
 use function Illuminate\Support\defer;
 
 class IdentityController extends Controller
 {
+    private const RESET_PROOF = 'password_challenge_until';
+
     public function register(Request $request): RedirectResponse
     {
         abort_unless(ManageAccountAccess::registrationOpen(), 403);
@@ -76,34 +80,20 @@ class IdentityController extends Controller
         return to_route('home');
     }
 
-    public function status(Request $request): View
+    public function status(Request $request): Response
     {
-        return view('auth.status', ['account' => $request->user()]);
+        return $this->codePage('auth.status', ['account' => $request->user()]);
     }
 
-    public function verify(Request $request, string $id, string $hash, ManageAccountAccess $access, AccessAudit $audit): RedirectResponse
+    public function verify(Request $request, AccountCodes $codes): RedirectResponse
     {
-        abort_unless((string) $request->user()->getKey() === $id, 403);
-        $verified = DB::transaction(function () use ($id, $hash, $access, $audit): ?User {
-            $manual = $access->lockPolicy();
-            $user = User::query()->lockForUpdate()->findOrFail($id);
-            abort_unless(hash_equals(sha1($user->getEmailForVerification()), $hash) && ! $user->status->restricted(), 403);
-            if ($user->hasVerifiedEmail()) {
-                return null;
-            }
-
-            abort_unless($user->status === AccountStatus::Verification, 403);
-            $user->forceFill([
-                'email_verified_at' => now(),
-                'status' => $manual ? AccountStatus::Approval : AccountStatus::Active,
-            ])->save();
-            $audit->record($user, 'user.verify', 'user', $user->id);
-
-            return $user;
-        }, 3);
-        if ($verified) {
-            event(new Verified($verified));
+        $input = Validator::make($this->body($request), ['account_code' => ['required', 'string', 'regex:'.AccountCodes::FORMAT]]);
+        $account = $input->fails() ? null : $codes->verify($request->user(), $input->validated()['account_code']);
+        if (! $account) {
+            return to_route('verification.notice')->withErrors(['account_code' => __('account.invalid_code')]);
         }
+
+        event(new Verified($account));
 
         return to_route('account.status');
     }
@@ -117,40 +107,82 @@ class IdentityController extends Controller
         return to_route('account.status')->with('status', __('account.mail_requested'));
     }
 
-    public function forgot(Request $request): RedirectResponse
+    public function forgot(Request $request, AccountCodes $codes): RedirectResponse
     {
-        $this->normalizeEmail($request);
-        $data = $request->validate(['email' => ['required', 'email:rfc', 'max:254']]);
-        Password::sendResetLink($data);
+        $input = Validator::make($this->body($request), ['email' => ['required', 'email:rfc', 'max:254']]);
+        if ($input->fails()) {
+            return to_route('password.request')->withErrors($input);
+        }
 
-        return back()->with('status', __('account.reset_requested'));
+        $email = $input->validated()['email'];
+        defer(fn () => $codes->requestReset($email));
+
+        return to_route('password.request')->with('status', __('account.reset_requested'));
     }
 
-    public function reset(Request $request, AccessAudit $audit): RedirectResponse
+    public function resetForm(Request $request): Response
     {
-        $this->normalizeEmail($request);
-        $data = $request->validate([
+        if (! $this->hasResetProof($request)) {
+            return response()->view('auth.form', ['mode' => 'reset-challenge'], 200, [
+                'Cache-Control' => 'private, no-store', 'Referrer-Policy' => 'no-referrer',
+            ]);
+        }
+
+        return $this->codePage('auth.form', ['mode' => 'reset']);
+    }
+
+    public function resetChallenge(Request $request): RedirectResponse
+    {
+        $request->session()->put(self::RESET_PROOF, now()->addMinutes(5)->timestamp);
+
+        return to_route('password.reset');
+    }
+
+    public function reset(Request $request, AccountCodes $codes, Timebox $timebox): RedirectResponse
+    {
+        if (! $this->hasResetProof($request)) {
+            return to_route('password.reset');
+        }
+
+        $input = Validator::make($this->body($request), [
             'email' => ['required', 'email:rfc', 'max:254'],
-            'token' => ['required', 'string'],
+            'account_code' => ['required', 'string', 'regex:'.AccountCodes::FORMAT],
             'password' => ['required', 'confirmed', 'max:72', PasswordRule::min(12)],
         ]);
+        if ($input->fails()) {
+            return to_route('password.reset')->withErrors($input);
+        }
+        $request->session()->forget(self::RESET_PROOF);
+        $data = $input->validated();
+        $reset = $timebox->call(fn () => $codes->reset($data['email'], $data['account_code'], $data['password']), 200_000);
 
-        $result = DB::transaction(function () use ($data, $audit): string {
-            User::query()->where('email', $data['email'])->lockForUpdate()->first();
-
-            return Password::reset($data, function (User $account, string $password) use ($audit): void {
-                $account->forceFill([
-                    'password' => Hash::make($password),
-                    'auth_version' => $account->auth_version + 1,
-                    'remember_token' => null,
-                ])->save();
-                $audit->record($account, 'user.reset-password', 'user', $account->id);
-            });
-        }, 3);
-
-        return $result === Password::PASSWORD_RESET
+        return $reset
             ? to_route('login')->with('status', __('account.password_changed'))
-            : back()->withErrors(['email' => __('account.invalid_reset')])->onlyInput('email');
+            : to_route('password.reset')->withErrors(['account_code' => __('account.invalid_code')]);
+    }
+
+    private function hasResetProof(Request $request): bool
+    {
+        return ! VerifyTurnstile::enabled() || $request->session()->get(self::RESET_PROOF, 0) > now()->timestamp;
+    }
+
+    private function body(Request $request): array
+    {
+        $body = $request->isJson() ? $request->json()->all() : $request->request->all();
+        if (is_string($body['email'] ?? null)) {
+            $body['email'] = Str::lower(trim($body['email']));
+        }
+
+        return $body;
+    }
+
+    private function codePage(string $view, array $data): Response
+    {
+        return response()->view($view, $data, 200, [
+            'Cache-Control' => 'private, no-store',
+            'Content-Security-Policy' => "script-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'",
+            'Referrer-Policy' => 'no-referrer',
+        ]);
     }
 
     private function normalizeEmail(Request $request): void

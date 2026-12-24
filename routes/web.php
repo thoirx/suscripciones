@@ -18,7 +18,6 @@ use App\Http\Controllers\WorkspaceSearchController;
 use App\Http\Middleware\CheckAccountSession;
 use App\Http\Middleware\RequireActiveAccount;
 use App\Http\Middleware\VerifyTurnstile;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->middleware(CheckAccountSession::class)->name('home');
@@ -34,21 +33,23 @@ Route::middleware('guest')->group(function (): void {
     Route::view('/login', 'auth.form', ['mode' => 'login'])->name('login');
     Route::post('/login', [IdentityController::class, 'login'])->middleware(['throttle:login', VerifyTurnstile::class.':login']);
     Route::view('/forgot-password', 'auth.form', ['mode' => 'forgot'])->name('password.request');
-    Route::post('/forgot-password', [IdentityController::class, 'forgot'])->middleware(['throttle:6,1', VerifyTurnstile::class.':forgot'])->name('password.email');
-    Route::get('/reset-password/{token}', fn (Request $request, string $token) =>
-        view('auth.form', ['mode' => 'reset', 'token' => $token, 'email' => $request->query('email')])
-    )->name('password.reset');
-    Route::post('/reset-password', [IdentityController::class, 'reset'])->middleware(['throttle:6,1', VerifyTurnstile::class.':reset'])->name('password.update');
+    Route::post('/forgot-password', [IdentityController::class, 'forgot'])
+        ->middleware(['throttle:reset-issue', VerifyTurnstile::class.':forgot'])->name('password.email');
+    Route::get('/reset-password', [IdentityController::class, 'resetForm'])->name('password.reset');
+    Route::post('/reset-password/challenge', [IdentityController::class, 'resetChallenge'])
+        ->middleware(['throttle:6,1', VerifyTurnstile::class.':reset'])->block()->name('password.challenge');
+    Route::post('/reset-password', [IdentityController::class, 'reset'])
+        ->middleware('throttle:reset-redeem')->block()->name('password.update');
 });
 
 Route::middleware(['auth', CheckAccountSession::class])->group(function (): void {
     Route::post('/logout', [IdentityController::class, 'logout'])->name('logout');
     Route::get('/account/status', [IdentityController::class, 'status'])->name('account.status');
     Route::get('/verify-email', [IdentityController::class, 'status'])->name('verification.notice');
-    Route::get('/verify-email/{id}/{hash}', [IdentityController::class, 'verify'])
-        ->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+    Route::post('/verify-email', [IdentityController::class, 'verify'])
+        ->middleware('throttle:verify-redeem')->name('verification.verify');
     Route::post('/verify-email/resend', [IdentityController::class, 'resend'])
-        ->middleware('throttle:3,1')->name('verification.send');
+        ->middleware('throttle:verify-issue')->name('verification.send');
 
     Route::middleware(RequireActiveAccount::class)->group(function (): void {
         Route::get('/search', WorkspaceSearchController::class)->name('search.index');

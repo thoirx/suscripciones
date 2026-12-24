@@ -76,10 +76,10 @@ class LocaleTest extends TestCase
     {
         $reset = route('password.reset', ['token' => 'fixture-marker', 'email' => 'fixture@example.test']);
         $fields = $this->returnFields($reset);
-        $this->assertSame(['return_route' => 'password.request'], $fields);
-        $this->post('/locale', $fields + ['locale' => 'en'])->assertRedirect(route('password.request'));
+        $this->assertSame(['return_route' => 'password.reset'], $fields);
+        $this->post('/locale', $fields + ['locale' => 'en'])->assertRedirect(route('password.reset'));
 
-        foreach (['https://elsewhere.test/', 'catalog.logo', 'verification.verify', 'password.reset'] as $target) {
+        foreach (['https://elsewhere.test/', 'catalog.logo', 'verification.verify', 'password.challenge'] as $target) {
             $this->from($reset)->post('/locale', ['locale' => 'es', 'return_route' => $target])
                 ->assertRedirect(route('home'));
         }

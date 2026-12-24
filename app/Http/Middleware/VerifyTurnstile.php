@@ -96,6 +96,10 @@ class VerifyTurnstile
     {
         $errors = ['cf-turnstile-response' => __('account.'.$message)];
 
+        if (! $request->expectsJson() && $request->routeIs('password.email', 'password.challenge')) {
+            return to_route($request->routeIs('password.email') ? 'password.request' : 'password.reset')->withErrors($errors);
+        }
+
         return $request->expectsJson()
             ? response()->json(['errors' => $errors], 422)
             : back()->withErrors($errors)->withInput($request->only('name', 'email'));

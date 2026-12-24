@@ -10,6 +10,10 @@
         <tr><td>
             <h1 style="font-size:24px">{{ $subject }}</h1>
             <p>{{ $line }}</p>
+            @if ($code)
+                <p><strong style="font-family:monospace">{{ $code }}</strong></p>
+                <p>{{ __('account.code_valid_for', ['minutes' => \App\Services\AccountCodes::MINUTES]) }}</p>
+            @endif
             <p><a style="color:#5ce2b0" href="{{ $url }}">{{ $button }}</a></p>
         </td></tr>
     </table>

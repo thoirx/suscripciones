@@ -70,7 +70,7 @@ return [
     'edit' => 'Editar',
     'save_changes' => 'Guardar cambios',
     'access' => 'Accede a tu espacio personal.',
-    'forgot' => 'Recibe un enlace para recuperar el acceso.',
+    'forgot' => 'Recibe un código para recuperar el acceso.',
     'not_yet' => '¿Sin cuenta?',
     'sign_up' => 'Regístrate',
     'back_login' => 'Volver a iniciar sesión',
