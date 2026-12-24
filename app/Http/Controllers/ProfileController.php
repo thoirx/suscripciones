@@ -80,7 +80,8 @@ class ProfileController extends Controller
     {
         $data = $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', 'max:72', PasswordRule::min(12)],
+            'password' => ['required', 'max:72', PasswordRule::min(12)],
+            'password_confirmation' => ['required', 'string', 'same:password'],
         ]);
         $actor = $request->user();
         $version = DB::transaction(function () use ($data, $actor, $audit, $codes): int {

@@ -37,7 +37,7 @@ class InboxController extends Controller
         abort_if($id === null, 404);
         DB::table('alert_deliveries')->where('id', $id)->update(['read_at' => $request->boolean('read') ? now() : null]);
 
-        return back();
+        return to_route('inbox.index');
     }
 
     public function readAll(Request $request, AlertPreferences $preferences): RedirectResponse
@@ -47,7 +47,7 @@ class InboxController extends Controller
         DB::table('alert_deliveries')->whereIn('subscription_alert_id', $alerts)->where(['channel' => 'web', 'status' => 'sent'])
             ->whereNull('read_at')->update(['read_at' => now()]);
 
-        return back();
+        return to_route('inbox.index');
     }
 
     public function settings(Request $request, AlertPreferences $preferences, TelegramAlerts $telegram): View
@@ -66,7 +66,7 @@ class InboxController extends Controller
         abort_unless($preferences->available(), 404);
         $preferences->updateUser($request);
 
-        return back()->with('status', __('alerts.saved'));
+        return to_route('inbox.settings')->with('status', __('alerts.saved'));
     }
 
     public function saveSubscription(Request $request, Subscription $subscription, AlertPreferences $preferences): RedirectResponse
@@ -75,6 +75,6 @@ class InboxController extends Controller
         Gate::authorize('update', $subscription);
         $preferences->updateSubscription($request, $subscription);
 
-        return back()->with('status', __('alerts.saved'));
+        return to_route('subscriptions.show', $subscription)->with('status', __('alerts.saved'));
     }
 }

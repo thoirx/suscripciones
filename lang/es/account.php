@@ -10,6 +10,7 @@ return [
     'register_intro' => 'Empieza a organizar tus suscripciones.',
     'no_pending' => 'Sin altas pendientes',
     'turnstile_required' => 'Completa de nuevo la comprobación de seguridad.',
+    'turnstile_expired' => 'La comprobación caducó o ya se utilizó. Vuelve a completarla.',
     'turnstile_unavailable' => 'La comprobación de seguridad no está disponible. Inténtalo de nuevo.',
     'login' => 'Iniciar sesión',
     'register' => 'Crear cuenta',

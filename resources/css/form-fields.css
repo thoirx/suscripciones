@@ -1,0 +1,92 @@
+/* Incorporar tras los estilos del formulario. Respetar los textos del servidor. */
+.zs-issues,
+.zs-message,
+.zs-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.zs-issues,
+.zs-check {
+  background: #ff657111;
+  color: #ffacb7;
+  border: 1px solid #783e50;
+  border-radius: 11px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  font-size: 13px;
+  font-weight: 540;
+}
+.zs-issues svg,
+.zs-check svg,
+.zs-message svg {
+  flex: none;
+}
+.zs-issues svg,
+.zs-check svg {
+  margin-top: 1px;
+}
+.zs-issues:focus-visible {
+  outline: 2px solid #ffacb7;
+  outline-offset: 3px;
+}
+.zs-message {
+  color: #ff94a4;
+  font-size: 12.5px;
+  line-height: 1.48;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.zs-message svg {
+  margin-top: 2px;
+  width: 14px;
+  height: 14px;
+}
+.zs-field input[aria-invalid='true'],
+.zs-field textarea[aria-invalid='true'],
+.zs-field select[aria-invalid='true'] {
+  border-color: #eb7288;
+  background: #211822;
+  box-shadow: 0 0 0 1px #ff839408;
+}
+.zs-field input[aria-invalid='true']:focus-visible,
+.zs-field textarea[aria-invalid='true']:focus-visible,
+.zs-field select[aria-invalid='true']:focus-visible {
+  outline: 2px solid #ff9aab;
+  outline-offset: 3px;
+}
+.zs-check {
+  background: #2b231a;
+  color: #ffcc90;
+  border-color: #694b2f;
+  gap: 10px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 540;
+}
+.zs-check button {
+  margin-left: auto;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 660;
+  flex-shrink: 0;
+  min-height: 28px;
+}
+.zs-issues[hidden],
+.zs-message[hidden],
+.zs-check[hidden] {
+  display: none;
+}
+@media (max-width: 415px) {
+  .zs-check {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .zs-check > span {
+    width: calc(100% - 28px);
+  }
+  .zs-check button {
+    margin-left: 26px;
+  }
+}

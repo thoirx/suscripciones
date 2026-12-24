@@ -400,7 +400,7 @@ class SubscriptionController extends Controller
             ? to_route('subscriptions.edit', $item)
             : to_route('subscriptions.create', array_filter(['service' => $item->catalogService?->slug]));
 
-        return $route->withInput($request->except(['_token', 'preview_renewal']))
+        return $route->withInput(FormFeedback::retainedInput($request))
             ->with('subscription_summary', $summary);
     }
 

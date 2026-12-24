@@ -7,6 +7,7 @@ use App\Models\Subscription;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ExpenseCategoryController extends Controller
@@ -44,7 +45,7 @@ class ExpenseCategoryController extends Controller
     {
         abort_unless($expenseCategory->user_id === $request->user()->id, 403);
         if (Subscription::query()->where('expense_category_id', $expenseCategory->id)->exists()) {
-            return back()->withErrors(['name' => __('subscriptions.category_in_use')]);
+            throw ValidationException::withMessages(['name' => __('subscriptions.category_in_use')]);
         }
         $expenseCategory->delete();
 

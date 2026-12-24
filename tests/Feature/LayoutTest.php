@@ -24,11 +24,16 @@ class LayoutTest extends TestCase
 
     public function test_official_brand_and_local_icons_are_present_on_main_surfaces(): void
     {
-        foreach (['/','/login','/register','/forgot-password','/nonexistent-brand-test'] as $path) {
-            $this->get($path)->assertStatus($path === '/nonexistent-brand-test' ? 404 : 200)
+        foreach (['/', '/login', '/register', '/forgot-password'] as $path) {
+            $this->get($path)->assertOk()
                 ->assertSee('/images/branding/header.png', false)
                 ->assertSee('/images/branding/favicon-32.png', false)
-                ->assertSee('>ZanevSpace</span>', false);
+                ->assertSee('Zanev<em>Space</em>', false);
         }
+
+        $this->get('/nonexistent-brand-test')->assertNotFound()
+            ->assertSee('/zs-errors/header.png', false)
+            ->assertSee('/zs-errors/errors.css', false)
+            ->assertSee('Zanev<em>Space</em>', false);
     }
 }

@@ -3,4 +3,39 @@
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @import './dark-fintech.css';
 @import './workspace.css';
+@import './form-fields.css';
 @source inline("sr-only block w-full min-w-0 flex-wrap gap-2 grid gap-1 whitespace-pre-wrap underline");
+
+[data-form-feedback] ul {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.notice-success { border-color: #43735e; }
+.notice-warning { color: #ffe4a0; border-color: #90774b; }
+.notice-info { color: #b7d9ff; border-color: #4a6686; }
+
+[data-turnstile-retry][hidden] { display: none; }
+.zs-message { overflow-wrap: anywhere; }
+
+/* Approved registration states, scoped so existing form geometry stays intact in the normal state. */
+.identity-form .zs-check { margin-top: 18px; }
+
+[data-turnstile-state='verified'] .zs-check {
+    background: #10302b;
+    color: #7bf0d0;
+    border-color: #205548;
+}
+
+.identity-form .zs-field input[aria-invalid='true'] {
+    color: #f4f7fc;
+    font-size: 14px;
+    line-height: 1.48;
+    padding: 10px 13px;
+}
+
+.identity-form .zs-field .password input[aria-invalid='true'] { padding-right: 48px; }
+
+@media (max-width: 900px) {
+    .identity-form .zs-field input[aria-invalid='true'] { font-size: 16px; }
+}

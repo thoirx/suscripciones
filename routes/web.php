@@ -17,11 +17,18 @@ use App\Http\Controllers\TelegramAlertsController;
 use App\Http\Controllers\WorkspaceSearchController;
 use App\Http\Middleware\CheckAccountSession;
 use App\Http\Middleware\RequireActiveAccount;
+use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\VerifyTurnstile;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/', HomeController::class)->middleware(CheckAccountSession::class)->name('home');
-Route::get('/catalog/images/{service}', [ManageCatalogController::class, 'logo'])->name('catalog.logo');
+Route::get('/catalog/images/{service}', [ManageCatalogController::class, 'logo'])
+    // Public, read-only media must not mutate browser session history or flash state.
+    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class, SetLocale::class])
+    ->name('catalog.logo');
 Route::get('/catalog/credits', [CatalogController::class, 'credits'])->name('catalog.credits');
 Route::post('/locale', LocaleController::class)->middleware(CheckAccountSession::class)->name('locale.update');
 Route::post('/integrations/telegram', [TelegramAlertsController::class, 'webhook'])
@@ -29,9 +36,9 @@ Route::post('/integrations/telegram', [TelegramAlertsController::class, 'webhook
 
 Route::middleware('guest')->group(function (): void {
     Route::view('/register', 'auth.form', ['mode' => 'register'])->name('register');
-    Route::post('/register', [IdentityController::class, 'register'])->middleware(['throttle:registration', VerifyTurnstile::class.':register']);
+    Route::post('/register', [IdentityController::class, 'register'])->middleware(['throttle:registration', VerifyTurnstile::class.':register'])->name('register.store');
     Route::view('/login', 'auth.form', ['mode' => 'login'])->name('login');
-    Route::post('/login', [IdentityController::class, 'login'])->middleware(['throttle:login', VerifyTurnstile::class.':login']);
+    Route::post('/login', [IdentityController::class, 'login'])->middleware(['throttle:login', VerifyTurnstile::class.':login'])->name('login.store');
     Route::view('/forgot-password', 'auth.form', ['mode' => 'forgot'])->name('password.request');
     Route::post('/forgot-password', [IdentityController::class, 'forgot'])
         ->middleware(['throttle:reset-issue', VerifyTurnstile::class.':forgot'])->name('password.email');

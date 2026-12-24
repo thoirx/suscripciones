@@ -229,7 +229,7 @@ class ManageCatalogController extends Controller
         }, $data['selection']);
         $logos->applySelection($selection, $request->user(), $data['operation'], $data['reference']);
 
-        return back()->with('status', trans_choice('catalog.logo_batch_saved', count($selection)));
+        return to_route('admin.services.index')->with('status', trans_choice('catalog.logo_batch_saved', count($selection)));
     }
 
     public function logo(CatalogService $service): Response

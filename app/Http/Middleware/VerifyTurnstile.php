@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\FormFeedback;
 use Closure;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
@@ -50,7 +51,8 @@ class VerifyTurnstile
             return $next($request);
         }
 
-        $token = $request->input('cf-turnstile-response');
+        $input = $request->isJson() ? $request->json() : $request->request;
+        $token = $input->all()['cf-turnstile-response'] ?? null;
         $request->request->remove('cf-turnstile-response');
         $request->query->remove('cf-turnstile-response');
         if ($request->isJson()) {
@@ -86,7 +88,9 @@ class VerifyTurnstile
             ? ($payload['hostname'] ?? null) === 'example.com' && ! isset($payload['action'])
             : ($payload['hostname'] ?? null) === $configuredHost && ($payload['action'] ?? null) === $action;
         if (! $payload['success'] || ! $identityMatches) {
-            return $this->retry($request, 'turnstile_required');
+            $errors = $payload['error-codes'] ?? [];
+            return $this->retry($request, is_array($errors) && in_array('timeout-or-duplicate', $errors, true)
+                ? 'turnstile_expired' : 'turnstile_required');
         }
 
         return $next($request);
@@ -94,14 +98,6 @@ class VerifyTurnstile
 
     private function retry(Request $request, string $message): Response
     {
-        $errors = ['cf-turnstile-response' => __('account.'.$message)];
-
-        if (! $request->expectsJson() && $request->routeIs('password.email', 'password.challenge')) {
-            return to_route($request->routeIs('password.email') ? 'password.request' : 'password.reset')->withErrors($errors);
-        }
-
-        return $request->expectsJson()
-            ? response()->json(['errors' => $errors], 422)
-            : back()->withErrors($errors)->withInput($request->only('name', 'email'));
+        return FormFeedback::reject($request, ['cf-turnstile-response' => __('account.'.$message)]);
     }
 }

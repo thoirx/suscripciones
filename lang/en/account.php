@@ -10,6 +10,7 @@ return [
     'register_intro' => 'Start tracking your subscriptions.',
     'no_pending' => 'No pending registrations',
     'turnstile_required' => 'Complete the security check again.',
+    'turnstile_expired' => 'The security check expired or was already used. Complete it again.',
     'turnstile_unavailable' => 'The security check is unavailable. Try again.',
     'login' => 'Log in',
     'register' => 'Create account',

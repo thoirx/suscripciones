@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\AccessAudit;
 use App\Services\AccountCodes;
 use App\Services\ManageAccountAccess;
+use Closure;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -16,10 +17,14 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Support\Timebox;
 use Illuminate\Validation\Rules\Password as PasswordRule;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 use function Illuminate\Support\defer;
 
@@ -27,48 +32,79 @@ class IdentityController extends Controller
 {
     private const RESET_PROOF = 'password_challenge_until';
 
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request, ManageAccountAccess $access): RedirectResponse
     {
         abort_unless(ManageAccountAccess::registrationOpen(), 403);
-        $this->normalizeEmail($request);
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email:rfc', 'max:254'],
-            'password' => ['required', 'confirmed', 'max:72', PasswordRule::min(12)],
-        ]);
-        $user = new User($data);
+        $input = $this->body($request);
         $locale = $request->session()->get('locale');
-        if (in_array($locale, config('app.supported_locales'), true)) {
-            $user->locale = $locale;
-        }
+
         try {
-            $user->save();
+            $user = DB::transaction(function () use ($access, $input, $locale): User {
+                $access->lockPolicy();
+                abort_unless(ManageAccountAccess::registrationOpen(), 403);
+
+                $data = $this->validateRegistration($input);
+                $user = new User([
+                    'name' => trim($data['name']),
+                    'email' => $data['email'],
+                    'password' => $data['password'],
+                ]);
+                if (in_array($locale, config('app.supported_locales'), true)) {
+                    $user->locale = $locale;
+                }
+                $user->save();
+
+                return $user;
+            }, 3);
         } catch (UniqueConstraintViolationException $exception) {
-            if (! User::query()->useWritePdo()->where('email', $user->email)->exists()) {
-                throw $exception;
+            $email = $input['email'] ?? null;
+            if (is_string($email) && User::query()->useWritePdo()->where('email', $email)->exists()) {
+                throw ValidationException::withMessages(['email' => __('feedback.email_taken')]);
             }
+
+            throw $exception;
         }
 
-        if ($user->exists) {
-            DB::afterCommit(fn () => defer(fn () => event(new Registered($user))));
-        }
+        DB::afterCommit(fn () => defer(fn () => event(new Registered($user))));
 
         return to_route('login')->with('status', __('account.registration_received'));
     }
 
-    public function login(Request $request, AccessAudit $audit): RedirectResponse
+    private function validateRegistration(array $input): array
     {
-        $this->normalizeEmail($request);
-        $data = $request->validate(['email' => ['required', 'email:rfc', 'max:254'], 'password' => ['required', 'string', 'max:72']]);
+        return Validator::make($input, [
+            'name' => ['bail', 'required', 'string', 'max:120', function (string $attribute, string $value, Closure $fail): void {
+                if (User::query()->whereRaw('LOWER(TRIM(name)) = LOWER(?)', [trim($value)])->exists()) {
+                    $fail('feedback.name_taken')->translate();
+                }
+            }],
+            'email' => ['bail', 'required', 'email:rfc', 'max:254', Rule::unique(User::class)],
+            'password' => ['required', 'max:72', PasswordRule::min(12)],
+            'password_confirmation' => ['required', 'string', 'same:password'],
+        ], [
+            'name.required' => __('feedback.name_required'),
+            'email.required' => __('feedback.email_required'),
+            'email.email' => __('feedback.email_format'),
+            'email.unique' => __('feedback.email_taken'),
+            'password.required' => __('feedback.password_required'),
+            'password.min' => __('feedback.password_minimum'),
+            'password.max' => __('feedback.password_maximum'),
+            'password_confirmation.required' => __('feedback.confirmation_required'),
+            'password_confirmation.same' => __('feedback.confirmation'),
+        ])->validate();
+    }
+
+    public function login(Request $request, AccessAudit $audit): HttpResponse
+    {
+        $data = Validator::make($this->body($request), ['email' => ['required', 'email:rfc', 'max:254'],
+            'password' => ['required', 'string', 'max:72']])->validate();
         if (! Auth::attemptWhen($data, fn (User $user): bool => ! $user->status->restricted())) {
-            return back()->withErrors(['email' => __('account.credentials')])->onlyInput('email');
+            return FormFeedback::reject($request, ['email' => [__('account.credentials')]]);
         }
         $request->session()->regenerate();
         $audit->record($request->user(), 'user.login', 'user', $request->user()->id);
 
-        $fallback = $request->user()->status === AccountStatus::Active ? 'home' : 'account.status';
-
-        return redirect()->intended(route($fallback));
+        return to_route($this->loginDestination($request));
     }
 
     public function logout(Request $request): RedirectResponse
@@ -85,12 +121,12 @@ class IdentityController extends Controller
         return $this->codePage('auth.status', ['account' => $request->user()]);
     }
 
-    public function verify(Request $request, AccountCodes $codes): RedirectResponse
+    public function verify(Request $request, AccountCodes $codes): HttpResponse
     {
         $input = Validator::make($this->body($request), ['account_code' => ['required', 'string', 'regex:'.AccountCodes::FORMAT]]);
         $account = $input->fails() ? null : $codes->verify($request->user(), $input->validated()['account_code']);
         if (! $account) {
-            return to_route('verification.notice')->withErrors(['account_code' => __('account.invalid_code')]);
+            return FormFeedback::reject($request, ['account_code' => [__('account.invalid_code')]]);
         }
 
         event(new Verified($account));
@@ -107,11 +143,11 @@ class IdentityController extends Controller
         return to_route('account.status')->with('status', __('account.mail_requested'));
     }
 
-    public function forgot(Request $request, AccountCodes $codes): RedirectResponse
+    public function forgot(Request $request, AccountCodes $codes): HttpResponse
     {
         $input = Validator::make($this->body($request), ['email' => ['required', 'email:rfc', 'max:254']]);
         if ($input->fails()) {
-            return to_route('password.request')->withErrors($input);
+            return FormFeedback::reject($request, $input->errors()->toArray());
         }
 
         $email = $input->validated()['email'];
@@ -138,7 +174,7 @@ class IdentityController extends Controller
         return to_route('password.reset');
     }
 
-    public function reset(Request $request, AccountCodes $codes, Timebox $timebox): RedirectResponse
+    public function reset(Request $request, AccountCodes $codes, Timebox $timebox): HttpResponse
     {
         if (! $this->hasResetProof($request)) {
             return to_route('password.reset');
@@ -147,10 +183,11 @@ class IdentityController extends Controller
         $input = Validator::make($this->body($request), [
             'email' => ['required', 'email:rfc', 'max:254'],
             'account_code' => ['required', 'string', 'regex:'.AccountCodes::FORMAT],
-            'password' => ['required', 'confirmed', 'max:72', PasswordRule::min(12)],
+            'password' => ['required', 'max:72', PasswordRule::min(12)],
+            'password_confirmation' => ['required', 'string', 'same:password'],
         ]);
         if ($input->fails()) {
-            return to_route('password.reset')->withErrors($input);
+            return FormFeedback::reject($request, $input->errors()->toArray());
         }
         $request->session()->forget(self::RESET_PROOF);
         $data = $input->validated();
@@ -158,7 +195,7 @@ class IdentityController extends Controller
 
         return $reset
             ? to_route('login')->with('status', __('account.password_changed'))
-            : to_route('password.reset')->withErrors(['account_code' => __('account.invalid_code')]);
+            : FormFeedback::reject($request, ['account_code' => [__('account.invalid_code')]]);
     }
 
     private function hasResetProof(Request $request): bool
@@ -185,10 +222,37 @@ class IdentityController extends Controller
         ]);
     }
 
-    private function normalizeEmail(Request $request): void
+    private function loginDestination(Request $request): string
     {
-        if (is_string($request->input('email'))) {
-            $request->merge(['email' => Str::lower(trim($request->input('email')))]);
+        $intended = $request->session()->pull('url.intended');
+        if ($request->user()->status !== AccountStatus::Active) {
+            if ($request->user()->status === AccountStatus::Verification
+                && in_array($intended, [route('verification.notice'), route('verification.notice', absolute: false)], true)) {
+                return 'verification.notice';
+            }
+
+            return 'account.status';
         }
+        if (! is_string($intended)) {
+            return 'home';
+        }
+
+        $path = strcspn($intended, '?#');
+        $destination = substr($intended, 0, $path);
+        $routes = [
+            'home' => null, 'dashboard' => null, 'calendar' => null, 'catalog.index' => null,
+            'subscriptions.index' => null, 'subscriptions.create' => null, 'profile.edit' => null,
+            'inbox.index' => null, 'inbox.settings' => null, 'expense-categories.index' => null,
+            'admin.users.index' => 'manage-users', 'admin.services.index' => 'manage-catalog',
+            'admin.permissions.index' => 'manage-ranks',
+        ];
+        foreach ($routes as $route => $permission) {
+            if (in_array($destination, [route($route), route($route, absolute: false)], true)
+                && ($permission === null || Gate::allows($permission))) {
+                return $route;
+            }
+        }
+
+        return 'home';
     }
 }

@@ -1,11 +1,15 @@
 <?php
 
+use App\Http\Controllers\ErrorResponse;
+use App\Http\Controllers\FormFeedback;
 use App\Http\Middleware\RequireTrustedHost;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 $basePath = dirname(__DIR__);
 $app = Application::configure(basePath: $basePath)
@@ -20,13 +24,16 @@ $app = Application::configure(basePath: $basePath)
         $middleware->validateCsrfTokens(except: ['integrations/telegram']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['token', 'account_code', 'cf-turnstile-response', 'telegram_code']);
+        $exceptions->dontFlash(['_token', 'token', 'account_code', 'cf-turnstile-response', 'telegram_code', 'signature']);
+        $exceptions->render(static fn (ValidationException $error, Request $request) => FormFeedback::validation($error, $request));
+        $exceptions->render(static fn (Throwable $error, Request $request) => ErrorResponse::render($error, $request));
         $exceptions->report(function (Throwable $error): ?bool {
-            if (! app()->bound('request') || ! request()->routeIs('password.*', 'verification.*')) {
+            if (! app()->bound('request') || (app()->runningInConsole() && request()->route() === null)
+                || (config('app.debug') && ! FormFeedback::identity(request()))) {
                 return null;
             }
 
-            Log::error('Account recovery or verification failed.', ['type' => $error::class]);
+            Log::error('HTTP request failed.', ['type' => $error::class, 'reference' => ErrorResponse::reference(request())]);
 
             return false;
         });

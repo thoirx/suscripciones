@@ -16,8 +16,8 @@ class ValidationCoverageTest extends TestCase
     public function test_both_locales_validate_real_forms_with_localized_labels(): void
     {
         foreach ([
-            'es'=>['correo electrónico válida','intervalo de recurrencia debe ser como mínimo 1'],
-            'en'=>['email address field must be a valid email address','recurrence interval field must be at least 1'],
+            'es'=>['Escribe una dirección completa','intervalo de recurrencia debe ser como mínimo 1'],
+            'en'=>['Enter a complete email address','recurrence interval field must be at least 1'],
         ] as $locale=>[$email,$interval]) {
             $this->post('/locale',['locale'=>$locale])->assertRedirect();
             $this->from('/register')->post('/register',[

@@ -16,7 +16,7 @@ class TelegramAlertsController extends Controller
     {
         abort_unless($telegram->available(), 404);
 
-        return back()->with('telegram_start', $telegram->start($request->user(), $request->session()->getId()));
+        return to_route('inbox.settings')->with('telegram_start', $telegram->start($request->user(), $request->session()->getId()));
     }
 
     public function confirm(Request $request, TelegramAlerts $telegram): RedirectResponse
@@ -29,7 +29,7 @@ class TelegramAlertsController extends Controller
             throw ValidationException::withMessages(['telegram_code' => __('alerts.telegram_invalid')]);
         }
 
-        return back()->with('status', __('alerts.telegram_linked'));
+        return to_route('inbox.settings')->with('status', __('alerts.telegram_linked'));
     }
 
     public function revoke(Request $request, TelegramAlerts $telegram): RedirectResponse
@@ -37,7 +37,7 @@ class TelegramAlertsController extends Controller
         abort_unless(\Illuminate\Support\Facades\Schema::hasTable('telegram_alert_links'), 404);
         $telegram->revoke($request->user());
 
-        return back()->with('status', __('alerts.telegram_revoked'));
+        return to_route('inbox.settings')->with('status', __('alerts.telegram_revoked'));
     }
 
     public function test(Request $request, TelegramAlerts $telegram): RedirectResponse
@@ -46,10 +46,10 @@ class TelegramAlertsController extends Controller
         try {
             $telegram->test($request->user());
         } catch (AlertDeliveryException) {
-            return back()->withErrors(['telegram' => __('alerts.telegram_delivery_failed')]);
+            throw ValidationException::withMessages(['telegram' => __('alerts.telegram_delivery_failed')]);
         }
 
-        return back()->with('status', __('alerts.telegram_delivered'));
+        return to_route('inbox.settings')->with('status', __('alerts.telegram_delivered'));
     }
 
     public function webhook(Request $request, TelegramAlerts $telegram): Response

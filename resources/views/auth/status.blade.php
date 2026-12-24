@@ -9,10 +9,11 @@
     <p>{{ __('account.'.$account->status->value.'_detail') }}</p>
     <p class="demoNote"><x-ui-icon name="shield-check" :size="16"/>{{ __('fintech.privacy') }}</p>
     @if($verify)
-        <form class="identity-form" method="POST" action="{{ route('verification.verify') }}">
+        <form class="identity-form" method="POST" action="{{ route('verification.verify') }}" data-processing="{{ __('feedback.processing') }}">
             @csrf
-            <x-account-code-field />
-            <button class="bt primary"><x-ui-icon name="arrow-right" :size="17"/>{{ __('account.verify_button') }}</button>
+            <x-form-feedback form="verification.verify" :fields="['account_code' => ['account-code', __('account.code')]]" />
+            <x-account-code-field form="verification.verify" />
+            <button class="bt primary"><x-ui-icon name="arrow-right" :size="17"/><span data-submit-label>{{ __('account.verify_button') }}</span></button>
         </form>
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf

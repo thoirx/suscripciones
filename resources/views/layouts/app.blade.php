@@ -11,6 +11,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <template id="zs-form-error-icon"
+        data-required="{{ __('feedback.client_required') }}" data-email="{{ __('feedback.email_format') }}"
+        data-invalid="{{ __('feedback.client_invalid') }}"><x-validation-icon /></template>
     <a class="skip" href="#main">{{ __('ui.skip') }}</a>
     <div id="app">
     @if($landing)
