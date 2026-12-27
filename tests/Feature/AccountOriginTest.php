@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Comprueba que los correos conservan el origen canónico. */
+
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -32,6 +34,8 @@ class AccountOriginTest extends TestCase
                 fn (AccountCode $mail): bool => $mail->purpose === 'verify'
                     && $mail->toMail()->viewData['url'] === 'http://127.0.0.1:8095/verify-email');
             $this->post("http://$alias:8095/logout")->assertRedirect();
+            // El segundo alias prueba otra emisión legítima, pasada la separación mínima.
+            $this->travel(60)->seconds();
         }
     }
 

@@ -1,3 +1,4 @@
+/* Nota de aprendizaje. Punto de entrada de estilos y feedback. Las reglas conservan la paleta del tema. */
 /* Only opt-in utilities. Preflight and earlier page styles change the ZIP defaults. */
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
@@ -15,18 +16,9 @@
 .notice-warning { color: #ffe4a0; border-color: #90774b; }
 .notice-info { color: #b7d9ff; border-color: #4a6686; }
 
-[data-turnstile-retry][hidden] { display: none; }
 .zs-message { overflow-wrap: anywhere; }
 
 /* Approved registration states, scoped so existing form geometry stays intact in the normal state. */
-.identity-form .zs-check { margin-top: 18px; }
-
-[data-turnstile-state='verified'] .zs-check {
-    background: #10302b;
-    color: #7bf0d0;
-    border-color: #205548;
-}
-
 .identity-form .zs-field input[aria-invalid='true'] {
     color: #f4f7fc;
     font-size: 14px;

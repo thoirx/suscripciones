@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Actualiza preferencias y credenciales del titular. El cambio de correo exige volver a verificar la cuenta. */
+
 namespace App\Http\Controllers;
 
 use App\Enums\AccountStatus;
@@ -68,7 +70,8 @@ class ProfileController extends Controller
         if ($pending) {
             $request->session()->put('auth_version', $pending->auth_version);
             $request->session()->regenerate();
-            $pending->sendEmailVerificationNotification();
+            // Se pasa la IP efectiva antes de salir del flujo de cambio de correo.
+            $pending->sendEmailVerificationNotification($request->ip());
 
             return to_route('account.status');
         }

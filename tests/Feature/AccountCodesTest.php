@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Comprueba vigencia, aislamiento, transporte y canje de códigos. */
+
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -18,6 +20,30 @@ class AccountCodesTest extends TestCase
 
     private const NEW_PASSWORD = 'new-synthetic-password';
 
+    public function test_all_identity_forms_share_the_http_policy_and_code_pages_keep_private_headers(): void
+    {
+        // La política se emite por HTTP para cubrir también frame-ancestors.
+        $original = null;
+        foreach (['/login', '/register', '/forgot-password', '/reset-password'] as $path) {
+            $response = $this->get($path)->assertOk()->assertDontSee('http-equiv="Content-Security-Policy"', false);
+            $header = $response->headers->all('Content-Security-Policy');
+            $this->assertCount(1, $header);
+            $original ??= $header[0];
+            $this->assertSame($original, $header[0]);
+            if ($path === '/reset-password') {
+                $response->assertHeader('Referrer-Policy', 'no-referrer');
+                $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+            }
+        }
+        foreach (["script-src 'self'", "frame-src 'none'", "frame-ancestors 'none'", "form-action 'self'"] as $directive) {
+            $this->assertContains($directive, explode('; ', $original));
+        }
+        $this->assertStringNotContainsString('unsafe-inline', $original);
+        $response = $this->asAccount(User::factory()->unverified()->create())->get('/verify-email')->assertOk()
+            ->assertHeader('Content-Security-Policy', $original)->assertHeader('Referrer-Policy', 'no-referrer');
+        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+    }
+
     public function test_mail_logging_and_failover_cannot_receive_account_codes(): void
     {
         Notification::fake();
@@ -34,6 +60,7 @@ class AccountCodesTest extends TestCase
     public function test_resend_expiry_purpose_and_holder_for_verification(): void
     {
         Notification::fake();
+        $this->freezeSecond();
         $alice = User::factory()->unverified()->create();
         $bob = User::factory()->unverified()->create();
         $alice->sendEmailVerificationNotification();
@@ -45,7 +72,7 @@ class AccountCodesTest extends TestCase
         $this->asAccount($bob)->post('/verify-email', ['account_code' => $first])->assertSessionHasErrors('account_code');
         $this->assertFalse($bob->fresh()->hasVerifiedEmail());
         $this->asAccount($alice)->post('/verify-email', ['account_code' => $reset])->assertSessionHasErrors('account_code');
-        $this->post('/verify-email/resend')->assertRedirect('/account/status');
+        $this->post('/verify-email/resend')->assertTooManyRequests()->assertHeader('Retry-After', '60');
         Notification::assertSentToTimes($alice, AccountCode::class, 2);
 
         $this->travel(61)->seconds();
@@ -103,7 +130,8 @@ class AccountCodesTest extends TestCase
                     ->assertRedirect('/forgot-password')->assertSessionHas('status', __('account.reset_requested'));
             }
             $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.50'])
-                ->post('/forgot-password', ['email' => $email])->assertTooManyRequests();
+                ->post('/forgot-password', ['email' => $email])->assertRedirect('/forgot-password')
+                ->assertSessionHas('status', __('account.reset_requested'));
         }
         Notification::assertCount(1);
         $code = $this->code($alice, 'reset');
@@ -137,7 +165,7 @@ class AccountCodesTest extends TestCase
         $this->app->instance('env', 'local');
         $user = User::factory()->unverified()->create();
         try {
-            foreach (['/forgot-password', '/reset-password/challenge', '/reset-password'] as $path) {
+            foreach (['/forgot-password', '/reset-password'] as $path) {
                 $this->post($path)->assertStatus(419);
             }
             $this->asAccount($user)->post('/verify-email')->assertStatus(419);
@@ -149,32 +177,21 @@ class AccountCodesTest extends TestCase
         }
     }
 
-    public function test_turnstile_is_completed_before_showing_the_code_form_and_is_single_submit(): void
+    public function test_generic_form_redeems_only_in_post_and_calls_no_external_http(): void
     {
+        // El correo se captura en memoria y se comprueba que no hay HTTP saliente.
+        Http::preventStrayRequests();
+        Http::fake();
         Notification::fake();
         $alice = User::factory()->create();
         $this->post('/forgot-password', ['email' => $alice->email])->assertRedirect();
         $code = $this->code($alice, 'reset');
-        $api = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-        Http::preventStrayRequests();
-        $hostname = parse_url(config('app.url'), PHP_URL_HOST);
-        Http::fake([$api => Http::response(['success' => true, 'hostname' => $hostname, 'action' => 'reset'])]);
-        config(['services.turnstile' => [
-            'enabled' => true, 'mode' => 'live', 'site_key' => 'fixture-public', 'secret_key' => 'fixture-private', 'hostname' => $hostname,
-        ]]);
-        $this->get('/reset-password')->assertSee('challenges.cloudflare.com')->assertDontSee('name="account_code"', false);
-        $this->post('/reset-password', $this->resetForm($alice->email, $code))->assertRedirect('/reset-password');
-        $this->assertSame(0, $alice->fresh()->auth_version);
-        $this->post('/reset-password/challenge', ['cf-turnstile-response' => 'fixture-response', 'account_code' => $code])
-            ->assertRedirect('/reset-password')->assertSessionHas('password_challenge_until');
         $this->get('/reset-password')->assertOk()->assertSee('name="account_code"', false)
-            ->assertDontSee('challenges.cloudflare.com')->assertHeader('Content-Security-Policy', "script-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'");
-        $this->post('/reset-password', $this->resetForm($alice->email, $code))->assertRedirect('/login')
-            ->assertSessionMissing('password_challenge_until');
-        Http::assertSentCount(1);
-        Http::assertSent(fn ($request) => $request->url() === $api && $request->data() === [
-            'secret' => 'fixture-private', 'response' => 'fixture-response',
-        ]);
+            ->assertDontSee('challenges.cloudflare.com')->assertHeader('Referrer-Policy', 'no-referrer');
+        $this->post('/reset-password/challenge')->assertNotFound();
+        $this->assertSame(0, $alice->fresh()->auth_version);
+        $this->post('/reset-password', $this->resetForm($alice->email, $code))->assertRedirect('/login');
+        Http::assertNothingSent();
     }
 
     private function code(User $account, string $purpose): string

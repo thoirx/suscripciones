@@ -1,25 +1,16 @@
+{{-- Nota de aprendizaje. El modo enlaza el formulario de identidad a su POST con CSRF. --}}
 @extends('layouts.identity')
 
-@php
-    $challenge = $mode === 'reset-challenge';
-    $label = $challenge ? 'reset' : $mode;
-@endphp
-@section('title', __('account.'.$label))
-@section('section', __('account.'.$label))
-
-@section('meta')
-    @if($mode !== 'reset' && \App\Http\Middleware\VerifyTurnstile::siteKey())
-        <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com">
-    @endif
-@endsection
+{{-- El modo selecciona el POST correspondiente y los campos de su formulario. --}}
+@section('title', __('account.'.$mode))
+@section('section', __('account.'.$mode))
 
 @section('identity-content')
-        <h1>{{ __('account.'.match ($mode) { 'login' => 'login_heading', 'register' => 'register_heading', default => $label }) }}</h1>
-        <p>{{ __(match ($mode) { 'register' => 'account.register_intro', 'login' => 'fintech.access', 'reset-challenge' => 'account.reset_challenge', 'reset' => 'account.reset_intro', default => 'fintech.'.$mode }) }}</p>
+        <h1>{{ __('account.'.match ($mode) { 'login' => 'login_heading', 'register' => 'register_heading', default => $mode }) }}</h1>
+        <p>{{ __(match ($mode) { 'register' => 'account.register_intro', 'login' => 'fintech.access', 'reset' => 'account.reset_intro', default => 'fintech.'.$mode }) }}</p>
         @php
             $formId = match ($mode) {
                 'forgot' => 'password.email', 'reset' => 'password.update',
-                'reset-challenge' => 'password.challenge',
                 'register' => 'register.store', 'login' => 'login.store',
             };
             $hasError = fn ($name) => session('feedback_form') === $formId && $errors->has($name);
@@ -31,7 +22,6 @@
                 'name' => ['name', __('account.name')], 'email' => ['email', __('account.email')],
                 'password' => ['password', __('account.password')],
                 'password_confirmation' => ['password-confirmation', __('account.confirm_password')], 'account_code' => ['account-code', __('account.code')],
-                'cf-turnstile-response' => ['turnstile-check', __('feedback.security_check')],
             ]" />
             @if ($mode === 'register')
                 <div class="field zs-field">
@@ -41,14 +31,12 @@
                     <x-field-feedback name="name" id="name" :form="$formId" />
                 </div>
             @endif
-            @unless ($challenge)
             <div class="field zs-field">
                 <span><label for="email">{{ __('account.email') }}</label></span>
                 <input id="email" name="email" placeholder="alex@example.test" type="email" @if(in_array($mode, ['login', 'register'], true)) value="{{ old('email') }}" @endif maxlength="254" autocomplete="email" required
                     @if ($hasError('email')) aria-invalid="true" aria-describedby="email-error" @endif>
                 <x-field-feedback name="email" id="email" :form="$formId" />
             </div>
-            @endunless
             @if ($mode === 'reset')
                 <x-account-code-field :form="$formId" />
             @endif
@@ -82,11 +70,8 @@
             @if($mode==='login')
                 <a class="more" href="{{ route('password.request') }}">{{ __('fintech.faq_pass') }}</a>
             @endif
-            @if ($mode !== 'reset')
-                <x-turnstile :mode="$label" :form="$formId" />
-            @endif
             <p class="demoNote"><x-ui-icon name="shield-check" :size="17"/>{{ __('fintech.privacy') }}</p>
-            <button type="submit" class="bt primary"><x-ui-icon name="arrow-right" :size="17"/><span data-submit-label>{{ $challenge ? __('account.continue_to_code') : __('account.'.$mode) }}</span></button>
+            <button type="submit" class="bt primary"><x-ui-icon name="arrow-right" :size="17"/><span data-submit-label>{{ __('account.'.$mode) }}</span></button>
         </form>
         <div class="authlinks">
             @if ($mode === 'login')
@@ -94,7 +79,7 @@
             @else
                 @if ($mode === 'forgot')
                     <a class="more" href="{{ route('password.reset') }}">{{ __('account.have_code') }}</a>
-                @elseif ($label === 'reset')
+                @elseif ($mode === 'reset')
                     <a class="more" href="{{ route('password.request') }}">{{ __('account.request_code') }}</a>
                 @endif
                 <a class="more" href="{{ route('login') }}">{{ __('fintech.back_login') }}</a>

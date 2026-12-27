@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Mensajes de identidad y validación. Ambos idiomas comparten las claves. */
+
 return [
     'review' => 'Check the highlighted fields to continue.',
     'name_required' => 'Enter your name.',
@@ -16,12 +18,4 @@ return [
     'processing' => 'Submitting…',
     'password_length' => 'Use between 12 and 72 characters.',
     'confirmation' => 'The passwords must match.',
-    'security_check' => 'Security check',
-    'pending' => 'Security check pending.',
-    'verified' => 'Security check ready to submit.',
-    'error' => 'The check failed. You can try again.',
-    'expired' => 'The check expired. Complete it again.',
-    'timeout' => 'The security check timed out.',
-    'unavailable' => 'The security check could not load.',
-    'retry' => 'Retry security check',
 ];

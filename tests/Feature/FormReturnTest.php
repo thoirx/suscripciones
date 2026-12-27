@@ -1,10 +1,11 @@
 <?php
 
+/* Nota de aprendizaje. Comprueba destinos internos y exclusión de secretos del flash. */
+
 namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class FormReturnTest extends TestCase
@@ -51,22 +52,14 @@ class FormReturnTest extends TestCase
         }
     }
 
-    public function test_turnstile_returns_to_named_forms_and_uses_body_only(): void
+    public function test_retired_fields_never_enter_flash(): void
     {
-        config(['services.turnstile' => [
-            'enabled' => true, 'mode' => 'live', 'site_key' => 'fixture-public',
-            'secret_key' => 'fixture-private', 'hostname' => '127.0.0.1',
-        ]]);
-        Http::fake();
-
-        $this->withHeader('Referer', 'http://127.0.0.1/catalog/images/16')->post('/register?cf-turnstile-response=synthetic', [
-            'name' => 'Fixture', 'password' => 'synthetic-password', 'email' => 'register-fixture@example.test',
-        ])->assertRedirect('/register')->assertSessionHasErrors('cf-turnstile-response')
-            ->assertSessionHas('_old_input', ['name' => 'Fixture', 'email' => 'register-fixture@example.test']);
-
-        $this->post('/forgot-password', ['email' => 'private-fixture@example.test', 'account_code' => 'synthetic-code'])
-            ->assertRedirect('/forgot-password')->assertSessionHasErrors('cf-turnstile-response')->assertSessionMissing('_old_input');
-        Http::assertNothingSent();
-        $this->assertDatabaseCount('account_codes', 0);
+        // Un navegador antiguo aún puede enviar campos retirados.
+        $this->from('/catalog/images/16')->post('/register', [
+            'name' => 'Fixture', 'email' => 'malformed', 'password' => 'synthetic-password',
+            'cf-turnstile-response' => 'retired-fixture', 'account_code' => 'synthetic-code',
+        ])->assertRedirect('/register')->assertSessionHasErrors('email')
+            ->assertSessionHas('_old_input', ['name' => 'Fixture', 'email' => 'malformed']);
+        $this->assertDatabaseCount('users', 0);
     }
 }

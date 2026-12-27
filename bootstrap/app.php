@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Configura middleware y excepciones. También protege campos sensibles de clientes antiguos. */
+
 use App\Http\Controllers\ErrorResponse;
 use App\Http\Controllers\FormFeedback;
 use App\Http\Middleware\RequireTrustedHost;
@@ -24,6 +26,7 @@ $app = Application::configure(basePath: $basePath)
         $middleware->validateCsrfTokens(except: ['integrations/telegram']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // El campo del widget retirado sigue excluido para clientes con una página antigua.
         $exceptions->dontFlash(['_token', 'token', 'account_code', 'cf-turnstile-response', 'telegram_code', 'signature']);
         $exceptions->render(static fn (ValidationException $error, Request $request) => FormFeedback::validation($error, $request));
         $exceptions->render(static fn (Throwable $error, Request $request) => ErrorResponse::render($error, $request));

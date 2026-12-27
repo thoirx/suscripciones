@@ -1,13 +1,8 @@
 <?php
 
+/* Nota de aprendizaje. Agrupa configuraciones de servicios externos vigentes. */
+
 return [
-    'turnstile' => [
-        'enabled' => env('TURNSTILE_ENABLED', false),
-        'mode' => env('TURNSTILE_MODE', 'live'),
-        'site_key' => env('TURNSTILE_SITE_KEY'),
-        'secret_key' => env('TURNSTILE_SECRET_KEY'),
-        'hostname' => env('TURNSTILE_HOSTNAME'),
-    ],
 
 
     /*

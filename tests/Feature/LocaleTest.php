@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Comprueba que el selector de idioma vuelve solo a pantallas permitidas. */
+
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -79,7 +81,7 @@ class LocaleTest extends TestCase
         $this->assertSame(['return_route' => 'password.reset'], $fields);
         $this->post('/locale', $fields + ['locale' => 'en'])->assertRedirect(route('password.reset'));
 
-        foreach (['https://elsewhere.test/', 'catalog.logo', 'verification.verify', 'password.challenge'] as $target) {
+        foreach (['https://elsewhere.test/', 'catalog.logo', 'verification.verify', 'password.update'] as $target) {
             $this->from($reset)->post('/locale', ['locale' => 'es', 'return_route' => $target])
                 ->assertRedirect(route('home'));
         }

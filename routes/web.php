@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Asocia los POST de identidad a su cuota por IP. Las rutas de lectura solo presentan recursos. */
+
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\DashboardController;
@@ -18,7 +20,7 @@ use App\Http\Controllers\WorkspaceSearchController;
 use App\Http\Middleware\CheckAccountSession;
 use App\Http\Middleware\RequireActiveAccount;
 use App\Http\Middleware\SetLocale;
-use App\Http\Middleware\VerifyTurnstile;
+use App\Http\Middleware\IdentityThrottle;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
@@ -35,18 +37,16 @@ Route::post('/integrations/telegram', [TelegramAlertsController::class, 'webhook
     ->middleware('throttle:telegram-webhook')->name('telegram.webhook');
 
 Route::middleware('guest')->group(function (): void {
-    Route::view('/register', 'auth.form', ['mode' => 'register'])->name('register');
-    Route::post('/register', [IdentityController::class, 'register'])->middleware(['throttle:registration', VerifyTurnstile::class.':register'])->name('register.store');
-    Route::view('/login', 'auth.form', ['mode' => 'login'])->name('login');
-    Route::post('/login', [IdentityController::class, 'login'])->middleware(['throttle:login', VerifyTurnstile::class.':login'])->name('login.store');
-    Route::view('/forgot-password', 'auth.form', ['mode' => 'forgot'])->name('password.request');
+    Route::get('/register', [IdentityController::class, 'publicForm'])->defaults('mode', 'register')->name('register');
+    Route::post('/register', [IdentityController::class, 'register'])->middleware(IdentityThrottle::class.':register')->name('register.store');
+    Route::get('/login', [IdentityController::class, 'publicForm'])->defaults('mode', 'login')->name('login');
+    Route::post('/login', [IdentityController::class, 'login'])->middleware(IdentityThrottle::class.':login')->name('login.store');
+    Route::get('/forgot-password', [IdentityController::class, 'publicForm'])->defaults('mode', 'forgot')->name('password.request');
     Route::post('/forgot-password', [IdentityController::class, 'forgot'])
-        ->middleware(['throttle:reset-issue', VerifyTurnstile::class.':forgot'])->name('password.email');
+        ->middleware(IdentityThrottle::class.':reset-mail')->name('password.email');
     Route::get('/reset-password', [IdentityController::class, 'resetForm'])->name('password.reset');
-    Route::post('/reset-password/challenge', [IdentityController::class, 'resetChallenge'])
-        ->middleware(['throttle:6,1', VerifyTurnstile::class.':reset'])->block()->name('password.challenge');
     Route::post('/reset-password', [IdentityController::class, 'reset'])
-        ->middleware('throttle:reset-redeem')->block()->name('password.update');
+        ->middleware(IdentityThrottle::class.':reset-code')->block()->name('password.update');
 });
 
 Route::middleware(['auth', CheckAccountSession::class])->group(function (): void {
@@ -54,9 +54,9 @@ Route::middleware(['auth', CheckAccountSession::class])->group(function (): void
     Route::get('/account/status', [IdentityController::class, 'status'])->name('account.status');
     Route::get('/verify-email', [IdentityController::class, 'status'])->name('verification.notice');
     Route::post('/verify-email', [IdentityController::class, 'verify'])
-        ->middleware('throttle:verify-redeem')->name('verification.verify');
+        ->middleware(IdentityThrottle::class.':verify-code')->name('verification.verify');
     Route::post('/verify-email/resend', [IdentityController::class, 'resend'])
-        ->middleware('throttle:verify-issue')->name('verification.send');
+        ->middleware(IdentityThrottle::class.':verify-mail')->name('verification.send');
 
     Route::middleware(RequireActiveAccount::class)->group(function (): void {
         Route::get('/search', WorkspaceSearchController::class)->name('search.index');

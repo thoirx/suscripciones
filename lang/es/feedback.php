@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Mensajes de identidad y validación. Ambos idiomas comparten las claves. */
+
 return [
     'review' => 'Revisa los campos marcados para continuar.',
     'name_required' => 'Escribe tu nombre.',
@@ -16,12 +18,4 @@ return [
     'processing' => 'Enviando…',
     'password_length' => 'Usa entre 12 y 72 caracteres.',
     'confirmation' => 'Las contraseñas no coinciden.',
-    'security_check' => 'Comprobación de seguridad',
-    'pending' => 'Comprobación de seguridad pendiente.',
-    'verified' => 'Comprobación lista para enviar.',
-    'error' => 'La comprobación falló. Puedes reintentar.',
-    'expired' => 'La comprobación caducó. Vuelve a completarla.',
-    'timeout' => 'Se agotó el tiempo de la comprobación.',
-    'unavailable' => 'No se pudo cargar la comprobación de seguridad.',
-    'retry' => 'Reintentar comprobación',
 ];

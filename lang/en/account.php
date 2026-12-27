@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Mensajes de identidad y validación. Ambos idiomas comparten las claves. */
+
 return [
     'identity_heading' => 'Everything you pay for,',
     'identity_heading_end' => 'in one place.',
@@ -9,9 +11,6 @@ return [
     'login_intro' => 'Sign in to manage your subscriptions.',
     'register_intro' => 'Start tracking your subscriptions.',
     'no_pending' => 'No pending registrations',
-    'turnstile_required' => 'Complete the security check again.',
-    'turnstile_expired' => 'The security check expired or was already used. Complete it again.',
-    'turnstile_unavailable' => 'The security check is unavailable. Try again.',
     'login' => 'Log in',
     'register' => 'Create account',
     'forgot' => 'Recover password',
@@ -41,9 +40,7 @@ return [
     'code_valid_for' => 'The code expires in :minutes minutes.',
     'have_code' => 'I have a code',
     'request_code' => 'Request a new code',
-    'reset_challenge' => 'Complete the check to continue to the code form.',
     'reset_intro' => 'Enter the code from your email and choose a new password.',
-    'continue_to_code' => 'Continue',
     'password_changed' => 'Password updated.',
     'profile_details' => 'Account details',
     'currency' => 'Currency',

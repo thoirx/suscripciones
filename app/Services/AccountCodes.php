@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Emite, envía y canjea códigos con reglas de titular y finalidad. */
+
 namespace App\Services;
 
 use App\Enums\AccountStatus;
@@ -8,6 +10,7 @@ use App\Notifications\AccountCode;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
 
 class AccountCodes
@@ -17,9 +20,21 @@ class AccountCodes
     public const MINUTES = 30;
     public const FORMAT = '/\A[a-f0-9]{32}\z/iD';
 
-    private const MAX_ATTEMPTS = 5;
+    public function __construct(private AccessAudit $audit, private ManageAccountAccess $access, private IdentityLimits $limits) {}
 
-    public function __construct(private AccessAudit $audit, private ManageAccountAccess $access) {}
+    /** Alta y reverificación usan el mismo presupuesto que el reenvío explícito. */
+    public function automaticVerification(User $recipient, ?string $origin): void
+    {
+        try {
+            $this->limits->ip('verify-mail', $origin);
+            $this->send($recipient, self::VERIFY);
+        } catch (HttpException $error) {
+            // El titular permanece pendiente y puede pedir un nuevo correo desde su sesión.
+            if (! in_array($error->getStatusCode(), [429, 503], true)) {
+                throw $error;
+            }
+        }
+    }
 
     public function requestReset(#[\SensitiveParameter] string $email): void
     {
@@ -29,7 +44,7 @@ class AccountCodes
         }
     }
 
-    public function send(User $recipient, string $purpose): void
+    public function send(User $recipient, string $purpose, bool $interactive = false): void
     {
         try {
             $mailer = config('mail.default');
@@ -49,10 +64,16 @@ class AccountCodes
 
                 $row = $this->entry($account, $purpose);
                 $existing = $row->first();
-                if ($existing && now()->diffInSeconds($existing->issued_at, true) < 60) {
-                    return null;
+                if ($existing) {
+                    // Respeta también las emisiones previas al cambio de versión.
+                    $remaining = config('identity.mail_spacing') - (now()->timestamp - strtotime($existing->issued_at));
+                    if ($remaining > 0) {
+                        throw new HttpException(429, headers: ['Retry-After' => (string) $remaining]);
+                    }
                 }
 
+                // La reserva y la emisión quedan en la misma transacción; SMTP ocurre después.
+                $this->limits->mail($purpose, $account->email);
                 $code = bin2hex(random_bytes(16));
                 $row->updateOrInsert(['user_id' => $account->id, 'purpose' => $purpose], [
                     'digest' => $this->digest($account, $purpose, $code),
@@ -69,17 +90,24 @@ class AccountCodes
                 [$account, $code] = $issued;
                 $account->notify(new AccountCode($purpose, $code));
             }
+        } catch (HttpException $error) {
+            if ($interactive) {
+                throw $error;
+            }
         } catch (Throwable $error) {
-            // Delivery exceptions can contain the message body or recipient.
+            // El fallo de transporte puede contener el destinatario o el cuerpo del correo.
             Log::warning('Account code issuance did not finish.', ['purpose' => $purpose, 'type' => $error::class]);
         }
     }
 
     public function reset(#[\SensitiveParameter] string $email, #[\SensitiveParameter] string $code, #[\SensitiveParameter] string $password): bool
     {
-        return DB::transaction(function () use ($email, $code, $password): bool {
-            $account = User::where('email', $email)->lockForUpdate()->first();
-            if (! $account || ! $this->redeem($account, self::RESET, $code)) {
+        // El límite acumulado vive fuera de la fila de emisión, incluso cuando se sustituye el código.
+        $id = User::query()->useWritePdo()->where('email', $email)->value('id');
+        $identifier = $id === null ? 'email:'.$email : 'id:'.$id;
+        return $this->limits->code(self::RESET, $identifier, fn () => DB::transaction(function () use ($id, $email, $code, $password): bool {
+            $account = $id === null ? null : User::lockForUpdate()->find($id);
+            if (! $account || $account->email !== $email || ! $this->redeem($account, self::RESET, $code)) {
                 return false;
             }
 
@@ -91,12 +119,12 @@ class AccountCodes
             $this->audit->record($account, 'user.reset-password', 'user', $account->id);
 
             return true;
-        }, 3);
+        }, 3));
     }
 
     public function verify(User $actor, #[\SensitiveParameter] string $code): ?User
     {
-        return DB::transaction(function () use ($actor, $code): ?User {
+        return $this->limits->code(self::VERIFY, (string) $actor->id, fn () => DB::transaction(function () use ($actor, $code): ?User {
             $manual = $this->access->lockPolicy();
             $account = User::lockForUpdate()->find($actor->id);
             if (! $account || $account->auth_version !== $actor->auth_version || ! $this->redeem($account, self::VERIFY, $code)) {
@@ -110,7 +138,7 @@ class AccountCodes
             $this->audit->record($account, 'user.verify', 'user', $account->id);
 
             return $account;
-        }, 3);
+        }, 3));
     }
 
     /** Call under the same user row lock as the credential change. */
@@ -127,7 +155,7 @@ class AccountCodes
 
         $entry = $this->entry($account, $purpose);
         $row = $entry->whereNull('consumed_at')->where('expires_at', '>', now())
-            ->where('attempts', '<', self::MAX_ATTEMPTS)->first();
+            ->where('attempts', '<', config('identity.code_attempts'))->first();
         if (! $row) {
             return false;
         }

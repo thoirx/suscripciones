@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Separa el almacén persistente de identidad del elegido por la aplicación. */
+
 use Illuminate\Support\Str;
 
 return [
@@ -33,6 +35,13 @@ return [
     */
 
     'stores' => [
+
+        // Usa la misma conexión que las transacciones de identidad y tablas ya migradas.
+        'identity' => [
+            'driver' => 'database',
+            'table' => 'cache',
+            'lock_table' => 'cache_locks',
+        ],
 
         'array' => [
             'driver' => 'array',

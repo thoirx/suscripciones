@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Representa al titular y conecta la notificación de Laravel con el presupuesto de verificación. */
+
 namespace App\Models;
 
 use App\Enums\AccountStatus;
@@ -44,9 +46,10 @@ class User extends Authenticatable implements MustVerifyEmail, HasLocalePreferen
         return in_array($this->locale, config('app.supported_locales'), true) ? $this->locale : 'es';
     }
 
-    public function sendEmailVerificationNotification(): void
+    // Laravel invoca este método desde Registered en el contexto de la petición de alta.
+    public function sendEmailVerificationNotification(?string $origin = null): void
     {
-        app(AccountCodes::class)->send($this, AccountCodes::VERIFY);
+        app(AccountCodes::class)->automaticVerification($this, $origin ?? request()->ip());
     }
 
     public function hasAccessPermission(string $permission): bool

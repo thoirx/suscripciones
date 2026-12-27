@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Relaciona cada operación con su formulario de retorno y preserva solo campos expresos. */
+
 namespace App\Http\Controllers;
 
 use App\Models\CatalogService;
@@ -22,7 +24,6 @@ final class FormFeedback
         'register.store' => ['register'],
         'login.store' => ['login'],
         'password.email' => ['password.request'],
-        'password.challenge' => ['password.reset'],
         'password.update' => ['password.reset'],
         'verification.verify' => ['verification.notice'],
         'verification.send' => ['account.status'],
@@ -62,7 +63,6 @@ final class FormFeedback
         'register.store' => ['name' => 120, 'email' => 254],
         'login.store' => ['email' => 254],
         'password.email' => [],
-        'password.challenge' => [],
         'password.update' => [],
         'verification.verify' => [],
         'verification.send' => [],

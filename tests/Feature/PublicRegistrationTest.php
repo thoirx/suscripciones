@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Comprueba duplicados autorizados, repoblado selectivo y rechazo al agotar la cuota. */
+
 namespace Tests\Feature;
 
 use App\Models\User;
@@ -91,10 +93,11 @@ class PublicRegistrationTest extends TestCase
             ->assertSessionHasErrors(['email', 'name', 'password']);
         $fields = $this->fields('rate@example.test');
         $this->post('/register', $fields)->assertRedirect('/login');
-        for ($i = 1; $i <= 4; $i++) {
+        for ($i = 1; $i <= 2; $i++) {
             $this->post('/register', $fields)->assertRedirect('/register')->assertSessionHasErrors(['name', 'email']);
         }
-        $this->post('/register', $this->fields('limited@example.test'))->assertTooManyRequests();
+        // El límite del correo no impide que otra persona use la misma red.
+        $this->post('/register', $fields)->assertTooManyRequests();
         $this->assertDatabaseCount('users', 1);
         $this->assertGuest();
         Notification::assertCount(1);

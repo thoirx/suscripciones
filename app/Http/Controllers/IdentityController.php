@@ -1,12 +1,14 @@
 <?php
 
+/* Nota de aprendizaje. Coordina alta, acceso, emisiones y canjes. Delega cuotas al servicio y recibe códigos por POST. */
+
 namespace App\Http\Controllers;
 
 use App\Enums\AccountStatus;
-use App\Http\Middleware\VerifyTurnstile;
 use App\Models\User;
 use App\Services\AccessAudit;
 use App\Services\AccountCodes;
+use App\Services\IdentityLimits;
 use App\Services\ManageAccountAccess;
 use Closure;
 use Illuminate\Auth\Events\Registered;
@@ -30,12 +32,34 @@ use function Illuminate\Support\defer;
 
 class IdentityController extends Controller
 {
-    private const RESET_PROOF = 'password_challenge_until';
+    // Huellas de los atributos de estilo fijos de brand-orbit, catalog-mark y brand-logo.
+    // Mantienen la geometría aprobada sin autorizar estilos en línea arbitrarios.
+    private const IDENTITY_STYLE_HASHES = [
+        '9Sqk/oOAK4ms3GnlmlwgrvOb8gvaLeXrTfrE60fZFz4=', '+Kw4YfI+K0QifweQEirY8P2Faq9mcgvV5ytmeMdMlkM=',
+        'Tpu8jc44VpKSbQspwpMoHmTfqA7gG46SYhqLa0vdvb8=', '1YU1MpjIgi+zvgLa8tQHYtO2g6Rzt4yC5bdXqXcLuPQ=',
+        'S9LSK5vz+FOoHrFW9vl66eDS6VFhD+MHhI4zIfuRTVw=', 'DaROCc43ddNwssrLLmxCCSI7qWLQn28NnQGjpKR5uSQ=',
+        'XFrKCzTgzNegswzy5ZH3tuaICP07SBo80/NiG8qVZ6k=', 'GYiSyWllR0AkYkMzZc2iUXw72A9NaGoFB1bUg9w8xcU=',
+        'Y/JVIvfExTBdvIVUuP2kAFbMFw9SsuwZeVc0UjCPn+k=', 't0kB+kY+gNM/RxbK6aoetYqcXR564PkEKne+GY09GfA=',
+        'IrQp45dr9iyWf7yORVW9Y9MNCK07NHN4eaT54q305qs=', 'km22QdC4Lv73C5b4IaOCfzx/WKdFvbkc/aOgh6g9g8o=',
+        'sNztQT/sifsrc0Scd5A8wnRUM2vrh9vBpA4LKUq4D+U=', 'IPZFcRfcDGhBAgACIr+uoWM1nnEKcOt/hWP0bTlsUeY=',
+        'T6AAKdWxO6p6GZVyzGAJDSLhOoPuuoZ6LlqMX153CvM=', 'RDBBRk0ImKLrxhBFFgvgiifiqenVYvHS8h4I6W1tndk=',
+    ];
 
-    public function register(Request $request, ManageAccountAccess $access): RedirectResponse
+    /** El modo lo fija la ruta GET. La consulta del navegador queda fuera de esta decisión. */
+    public function publicForm(string $mode): Response
+    {
+        return $this->identityPage('auth.form', ['mode' => $mode]);
+    }
+
+    public function register(Request $request, ManageAccountAccess $access, IdentityLimits $limits): RedirectResponse
     {
         abort_unless(ManageAccountAccess::registrationOpen(), 403);
         $input = $this->body($request);
+        // Los errores en otros campos no conceden intentos extra al mismo correo válido.
+        $email = Validator::make($input, ['email' => ['required', 'email:rfc', 'max:254']]);
+        if ($email->passes()) {
+            $limits->registration($email->validated()['email']);
+        }
         $locale = $request->session()->get('locale');
 
         try {
@@ -94,11 +118,29 @@ class IdentityController extends Controller
         ])->validate();
     }
 
-    public function login(Request $request, AccessAudit $audit): HttpResponse
+    public function login(Request $request, AccessAudit $audit, IdentityLimits $limits): HttpResponse
     {
         $data = Validator::make($this->body($request), ['email' => ['required', 'email:rfc', 'max:254'],
             'password' => ['required', 'string', 'max:72']])->validate();
-        if (! Auth::attemptWhen($data, fn (User $user): bool => ! $user->status->restricted())) {
+        $guard = Auth::guard();
+        // El proveedor resuelve la igualdad según la colación efectiva. La cuota sigue al titular.
+        $owner = $guard->getProvider()->retrieveByCredentials(['email' => $data['email']]);
+        $key = $owner === null ? 'email:'.$data['email'] : 'account:'.$owner->getAuthIdentifier();
+        // Limitar la segunda consulta a esa misma identidad, incluso si el correo cambia entretanto.
+        // Una clave primaria nula asegura que una identidad ausente no se autentique con otro cupo.
+        $credentials = $data + [($owner ?? new User)->getAuthIdentifierName() => $owner?->getAuthIdentifier()];
+        $signedIn = $limits->password($key, function () use ($guard, $credentials): array {
+            $validPassword = false;
+            // La guardia conserva su temporización, el rehash y los eventos de autenticación.
+            $signedIn = $guard->attemptWhen($credentials, function (User $user) use (&$validPassword): bool {
+                $validPassword = true;
+
+                return ! $user->status->restricted();
+            });
+
+            return [$signedIn, $validPassword];
+        });
+        if (! $signedIn) {
             return FormFeedback::reject($request, ['email' => [__('account.credentials')]]);
         }
         $request->session()->regenerate();
@@ -134,10 +176,10 @@ class IdentityController extends Controller
         return to_route('account.status');
     }
 
-    public function resend(Request $request): RedirectResponse
+    public function resend(Request $request, AccountCodes $codes): RedirectResponse
     {
         if ($request->user()->status === AccountStatus::Verification) {
-            $request->user()->sendEmailVerificationNotification();
+            $codes->send($request->user(), AccountCodes::VERIFY, interactive: true);
         }
 
         return to_route('account.status')->with('status', __('account.mail_requested'));
@@ -156,30 +198,14 @@ class IdentityController extends Controller
         return to_route('password.request')->with('status', __('account.reset_requested'));
     }
 
-    public function resetForm(Request $request): Response
+    public function resetForm(): Response
     {
-        if (! $this->hasResetProof($request)) {
-            return response()->view('auth.form', ['mode' => 'reset-challenge'], 200, [
-                'Cache-Control' => 'private, no-store', 'Referrer-Policy' => 'no-referrer',
-            ]);
-        }
-
+        // El enlace genérico solo muestra el formulario. El canje exige POST y CSRF.
         return $this->codePage('auth.form', ['mode' => 'reset']);
-    }
-
-    public function resetChallenge(Request $request): RedirectResponse
-    {
-        $request->session()->put(self::RESET_PROOF, now()->addMinutes(5)->timestamp);
-
-        return to_route('password.reset');
     }
 
     public function reset(Request $request, AccountCodes $codes, Timebox $timebox): HttpResponse
     {
-        if (! $this->hasResetProof($request)) {
-            return to_route('password.reset');
-        }
-
         $input = Validator::make($this->body($request), [
             'email' => ['required', 'email:rfc', 'max:254'],
             'account_code' => ['required', 'string', 'regex:'.AccountCodes::FORMAT],
@@ -189,18 +215,12 @@ class IdentityController extends Controller
         if ($input->fails()) {
             return FormFeedback::reject($request, $input->errors()->toArray());
         }
-        $request->session()->forget(self::RESET_PROOF);
         $data = $input->validated();
         $reset = $timebox->call(fn () => $codes->reset($data['email'], $data['account_code'], $data['password']), 200_000);
 
         return $reset
             ? to_route('login')->with('status', __('account.password_changed'))
             : FormFeedback::reject($request, ['account_code' => [__('account.invalid_code')]]);
-    }
-
-    private function hasResetProof(Request $request): bool
-    {
-        return ! VerifyTurnstile::enabled() || $request->session()->get(self::RESET_PROOF, 0) > now()->timestamp;
     }
 
     private function body(Request $request): array
@@ -215,10 +235,19 @@ class IdentityController extends Controller
 
     private function codePage(string $view, array $data): Response
     {
-        return response()->view($view, $data, 200, [
+        return $this->identityPage($view, $data, [
             'Cache-Control' => 'private, no-store',
-            'Content-Security-Policy' => "script-src 'self'; frame-src 'none'; form-action 'self'; base-uri 'self'",
             'Referrer-Policy' => 'no-referrer',
+        ]);
+    }
+
+    /** La política HTTP también controla quién puede enmarcar estas pantallas. */
+    private function identityPage(string $view, array $data, array $headers = []): Response
+    {
+        $styleHashes = implode(' ', array_map(fn (string $hash) => "'sha256-$hash'", self::IDENTITY_STYLE_HASHES));
+
+        return response()->view($view, $data, 200, $headers + [
+            'Content-Security-Policy' => "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-hashes' $styleHashes; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'",
         ]);
     }
 

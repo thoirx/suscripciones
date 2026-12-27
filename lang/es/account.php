@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Mensajes de identidad y validación. Ambos idiomas comparten las claves. */
+
 return [
     'identity_heading' => 'Todo lo que pagas,',
     'identity_heading_end' => 'en un solo lugar.',
@@ -9,9 +11,6 @@ return [
     'login_intro' => 'Accede a tu cuenta para gestionar tus suscripciones.',
     'register_intro' => 'Empieza a organizar tus suscripciones.',
     'no_pending' => 'Sin altas pendientes',
-    'turnstile_required' => 'Completa de nuevo la comprobación de seguridad.',
-    'turnstile_expired' => 'La comprobación caducó o ya se utilizó. Vuelve a completarla.',
-    'turnstile_unavailable' => 'La comprobación de seguridad no está disponible. Inténtalo de nuevo.',
     'login' => 'Iniciar sesión',
     'register' => 'Crear cuenta',
     'forgot' => 'Recuperar contraseña',
@@ -41,9 +40,7 @@ return [
     'code_valid_for' => 'El código caduca en :minutes minutos.',
     'have_code' => 'Ya tengo un código',
     'request_code' => 'Solicitar un código nuevo',
-    'reset_challenge' => 'Completa la comprobación para continuar al formulario del código.',
     'reset_intro' => 'Introduce el código del correo y elige una contraseña nueva.',
-    'continue_to_code' => 'Continuar',
     'password_changed' => 'Contraseña actualizada.',
     'profile_details' => 'Datos de la cuenta',
     'currency' => 'Moneda',
