@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Cambia la preferencia de idioma y limita la navegación a rutas del proyecto. */
+
 namespace App\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Model;
@@ -78,6 +80,17 @@ class LocaleController extends Controller
         }
 
         return redirect()->to($target);
+    }
+
+    /** Si el cambio de idioma caducó, solo devuelve el GET conocido, sin filtros ni identificadores. */
+    public static function expiredReturn(Request $request): string
+    {
+        $name = $request->request->all()['return_route'] ?? null;
+        if (! is_string($name) || ! isset(self::FILTERS[$name]) || isset(self::ID_PARAMETERS[$name])) {
+            $name = 'home';
+        }
+
+        return route($name, absolute: false);
     }
 
     private function returnUrl(Request $request): string

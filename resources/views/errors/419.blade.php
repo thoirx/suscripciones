@@ -12,6 +12,10 @@
         <p><span lang="es" @if($zsEn) hidden @endif>Vuelve a abrir el formulario antes de enviar tus datos. Si te lo pedimos, inicia sesión de nuevo.</span><span lang="en" @unless($zsEn) hidden @endunless>Open the form again before submitting your details. Sign in again if prompted.</span></p>
         <div class="z-action">
           @switch(request()->path())
+            @case('locale')
+              {{-- El POST de idioma se rechazó. Esta acción abre solo la página GET conocida. --}}
+              <a class="z-btn z-main" href="{{ \App\Http\Controllers\LocaleController::expiredReturn(request()) }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span lang="es" @if($zsEn) hidden @endif>Volver a la página</span><span lang="en" @unless($zsEn) hidden @endunless>Return to the page</span></a>
+              @break
             @case('register')
               <a class="z-btn z-main" href="/register"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span lang="es" @if($zsEn) hidden @endif>Volver al registro</span><span lang="en" @unless($zsEn) hidden @endunless>Back to sign up</span></a>
               <a class="z-btn" href="/"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span lang="es" @if($zsEn) hidden @endif>Volver al inicio</span><span lang="en" @unless($zsEn) hidden @endunless>Go home</span></a>

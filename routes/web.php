@@ -19,6 +19,7 @@ use App\Http\Controllers\TelegramAlertsController;
 use App\Http\Controllers\WorkspaceSearchController;
 use App\Http\Middleware\CheckAccountSession;
 use App\Http\Middleware\RequireActiveAccount;
+use App\Http\Middleware\RequireFreshForm;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\IdentityThrottle;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -32,13 +33,14 @@ Route::get('/catalog/images/{service}', [ManageCatalogController::class, 'logo']
     ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class, SetLocale::class])
     ->name('catalog.logo');
 Route::get('/catalog/credits', [CatalogController::class, 'credits'])->name('catalog.credits');
-Route::post('/locale', LocaleController::class)->middleware(CheckAccountSession::class)->name('locale.update');
+Route::post('/locale', LocaleController::class)->middleware([RequireFreshForm::class, CheckAccountSession::class])->name('locale.update');
 Route::post('/integrations/telegram', [TelegramAlertsController::class, 'webhook'])
     ->middleware('throttle:telegram-webhook')->name('telegram.webhook');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/register', [IdentityController::class, 'publicForm'])->defaults('mode', 'register')->name('register');
-    Route::post('/register', [IdentityController::class, 'register'])->middleware(IdentityThrottle::class.':register')->name('register.store');
+    Route::post('/register', [IdentityController::class, 'register'])
+        ->middleware([RequireFreshForm::class, IdentityThrottle::class.':register'])->name('register.store');
     Route::get('/login', [IdentityController::class, 'publicForm'])->defaults('mode', 'login')->name('login');
     Route::post('/login', [IdentityController::class, 'login'])->middleware(IdentityThrottle::class.':login')->name('login.store');
     Route::get('/forgot-password', [IdentityController::class, 'publicForm'])->defaults('mode', 'forgot')->name('password.request');

@@ -1,7 +1,13 @@
 <?php
 
+/* Nota de aprendizaje.
+ * Adapta los errores HTTP a HTML, JSON o texto. La respuesta 419 recupera
+ * el idioma sin retener los datos del formulario que se rechazó.
+ */
+
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\SetLocale;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
@@ -33,6 +39,18 @@ final class ErrorResponse
     public static function forStatus(Request $request, int $status, array $headers = [], ?Throwable $exception = null): Response
     {
         $reference = $status >= 500 ? self::reference($request) : null;
+
+        if ($status === 419) {
+            // CSRF puede rechazar antes de SetLocale. Al vencer la sesión, el navegador aporta su idioma.
+            $locale = SetLocale::resolve($request, $request->getPreferredLanguage(config('app.supported_locales')));
+            app()->setLocale($locale);
+            if (! $request->expectsJson() && $request->hasSession() && ! $request->session()->has('locale')) {
+                // El siguiente GET conserva esta preferencia, sin guardar los campos rechazados.
+                $request->session()->put('locale', $locale);
+            }
+            $headers['Cache-Control'] = 'private, no-store';
+            $headers['Content-Language'] = $locale;
+        }
 
         if ($request->expectsJson()) {
             $title = 'brand.title_'.$status;
