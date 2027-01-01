@@ -1,7 +1,13 @@
+{{-- Conserva el disparador del módulo y el cierre nativo, con la superficie de Nova. --}}
 @props(['id', 'title', 'trigger'])
-<button type="button" @class(['bt', 'danger'=>$id==='delete-subscription', 'soft'=>$id!=='delete-subscription']) data-dialog="{{ $id }}">@if($id==='delete-subscription' || $id==='cancel-subscription')<x-ui-icon :name="$id==='delete-subscription' ? 'trash-2' : 'circle-x'" :size="17"/>@endif{{ $trigger }}</button>
-<dialog id="{{ $id }}" aria-labelledby="{{ $id }}-title" class="panel action-dialog">
-    <h2 id="{{ $id }}-title">{{ $title }}</h2>
+<x-ui-button :variant="$id === 'delete-subscription' ? 'danger' : null" data-dialog="{{ $id }}"
+    aria-haspopup="dialog" aria-controls="{{ $id }}">
+    @if($id === 'delete-subscription' || $id === 'cancel-subscription')
+        <x-ui-icon :name="$id === 'delete-subscription' ? 'trash-2' : 'circle-x'" :size="17" />
+    @endif
+    {{ $trigger }}
+</x-ui-button>
+<x-nova-dialog :id="$id" :title="$title" class="action-dialog">
     {{ $slot }}
-    <form method="dialog"><button class="button" autofocus>{{ __('ui.cancel') }}</button></form>
-</dialog>
+    <form method="dialog"><x-ui-button type="submit">{{ __('ui.cancel') }}</x-ui-button></form>
+</x-nova-dialog>

@@ -1,4 +1,6 @@
-@extends('layouts.app')
+{{-- Nota de aprendizaje.
+Presenta las páginas y registros hallados dentro de los permisos del titular.
+--}}@extends('layouts.app')
 @section('title', __('v2.search_heading'))
 @section('content')
     <header class="pagehead"><h1>{{ __('v2.search_heading') }}</h1></header>
@@ -15,13 +17,7 @@
             <x-panel :title="__($title)" class="spaced">
                 <ul class="search-results">
                     @foreach($results as $result)
-                        <li><a class="finderitem" data-search-result href="{{ $result['url'] }}">
-                            @isset($result['service'])<x-catalog-mark :service="$result['service']" :size="29" />@endisset
-                            @isset($result['icon'])<x-ui-icon :name="$result['icon']" />@endisset
-                            {{ $result['title'] }}
-                            @isset($result['price'])<small>{{ $result['price'] }}</small>@endisset
-                            @if($title==='catalog.title')<small>{{ __('fintech.add') }}</small>@endif
-                        </a></li>
+                        <li>@include('search.result', ['quick' => false])</li>
                     @endforeach
                 </ul>
             </x-panel>

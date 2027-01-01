@@ -46,7 +46,7 @@ class IdentityTest extends TestCase
         $this->post('/logout')->assertRedirect('/');
         $this->get('/')->assertSee('lang="es"', false);
 
-        $this->asAccount($this->active(Rank::Administrator))->patch('/admin/users/'.$account->id, ['action' => 'approve'])
+        $this->asAccount($this->active(Rank::Administrator))->patch('/admin/users/'.$account->id, ['expected_version'=>$account->auth_version, 'action' => 'approve'])
             ->assertRedirect('/admin/users');
         $this->post('/logout');
         $this->post('/login', ['email' => $account->email, 'password' => self::SYNTHETIC_PASSWORD])->assertRedirect('/');
@@ -109,9 +109,9 @@ class IdentityTest extends TestCase
         $admin = $this->active(Rank::Administrator);
         $member = $this->active();
         $this->asAccount($moderator)->get('/admin/users')->assertOk();
-        $this->patch('/admin/users/'.$admin->id, ['action' => 'suspend'])->assertForbidden();
-        $this->patch('/admin/users/'.$member->id, ['action' => 'rank', 'rank' => 'sysop'])->assertForbidden();
-        $this->patch('/admin/users/'.$member->id, ['action' => 'suspend'])->assertRedirect('/admin/users');
+        $this->patch('/admin/users/'.$admin->id, ['expected_version'=>$admin->auth_version, 'action' => 'suspend'])->assertForbidden();
+        $this->patch('/admin/users/'.$member->id, ['expected_version'=>$member->auth_version, 'action' => 'rank', 'rank' => 'sysop'])->assertForbidden();
+        $this->patch('/admin/users/'.$member->id, ['expected_version'=>$member->auth_version, 'action' => 'suspend'])->assertRedirect('/admin/users');
 
         $this->asAccount($member)->get('/profile')->assertRedirect('/login');
         $this->assertGuest();
@@ -119,10 +119,24 @@ class IdentityTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'user.suspend', 'target_id' => $member->id]);
     }
 
+    public function test_revoked_session_keeps_only_the_language_for_the_next_sign_in(): void
+    {
+        $member = $this->active();
+        $member->forceFill(['locale' => 'en'])->save();
+        $this->asAccount($member)->withSession(['private_example' => 'synthetic']);
+        $member->increment('auth_version');
+
+        // El idioma ayuda a entender el retorno al login sin conservar datos de la sesión anterior.
+        $this->get('/dashboard')->assertRedirect('/login')->assertSessionHas('locale', 'en')
+            ->assertSessionMissing('private_example')->assertSessionMissing('auth_version');
+        $this->assertGuest();
+        $this->get('/login')->assertSee('<html lang="en">', false)->assertSee('Your session ended. Sign in again.');
+    }
+
     public function test_last_sysop_is_protected_and_login_is_throttled(): void
     {
         $sysop = $this->active(Rank::SysOp);
-        $this->asAccount($sysop)->patch('/admin/users/'.$sysop->id, ['action' => 'suspend'])->assertForbidden();
+        $this->asAccount($sysop)->patch('/admin/users/'.$sysop->id, ['expected_version'=>$sysop->auth_version, 'action' => 'suspend'])->assertForbidden();
         $this->patch('/profile', [
             'name' => 'Supervisor', 'email' => 'changed@example.test', 'currency' => 'EUR',
             'timezone' => 'Europe/Madrid', 'current_password' => self::SYNTHETIC_PASSWORD,

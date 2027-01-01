@@ -1,6 +1,17 @@
 <?php
 
 return [
+    // Etiquetas de la navegación compartida de Nova.
+    'menu_toggle' => 'Alternar menú',
+    'menu_close' => 'Cerrar menú',
+    'account_menu' => 'Menú de cuenta',
+    'modules' => 'Módulos de administración',
+    'more_modules' => 'Más módulos',
+    'less_modules' => 'Ver menos',
+    'help_shortcuts' => 'Ayuda y atajos',
+    'trademark_notice' => 'Aviso de marcas',
+    'homepage' => 'Portada',
+    'search_workspace' => 'Buscar en ZanevSpace…',
     'brands' => 'Gestión de marcas',
     'users' => 'Gestión de usuarios',
     'signed_up' => 'Registro',
@@ -40,6 +51,12 @@ return [
     'export' => 'Exportar CSV',
     'search_heading' => 'Buscar en ZanevSpace',
     'search_hint' => 'Busca servicios, categorías, suscripciones y páginas.',
+    'quick_hint' => 'Vistas, suscripciones, servicios…',
+    'quick_pages' => 'Vistas',
+    'quick_loading' => 'Buscando…',
+    'quick_error' => 'La búsqueda rápida no está disponible. Pulsa Intro para abrir la búsqueda completa.',
+    'quick_results' => 'Resultados: :count',
+    'open_inbox' => 'Abrir la bandeja',
     'results' => 'Resultados',
     'pages' => 'Páginas',
     'no_results' => 'No se encontraron resultados.',

@@ -1,34 +1,125 @@
+/* Nota de aprendizaje. Coordina el menú responsive y los desplegables de la cuenta.
+   El servidor decide los enlaces renderizados y la autorización de sus destinos. */
 const menu = document.querySelector('.menu-toggle');
 const sidebar = document.querySelector('#workspace-menu');
-const stage = document.querySelector('.stage');
-const narrow = matchMedia('(max-width: 1130px)');
+const stage = document.querySelector('.z-frame');
+const narrow = matchMedia('(max-width: 1000px)');
 
-function toggleMenu(open) {
-    document.body.classList.toggle('menuOpen', open);
-    menu.setAttribute('aria-expanded', String(open));
-    stage.inert = open;
-    sidebar.inert = narrow.matches && !open;
-    if (open) sidebar.querySelector('[data-close-menu]').focus();
+// Las preferencias de presentación se guardan por navegador y solo contienen booleanos.
+function readShellPreference(key) {
+    try {
+        return localStorage.getItem('nova.shell.' + key) === 'true';
+    } catch {
+        return false;
+    }
+}
+
+function saveShellPreference(key, value) {
+    try {
+        localStorage.setItem('nova.shell.' + key, String(value));
+    } catch {
+        // El menú sigue operativo cuando el navegador prohíbe el almacenamiento.
+    }
 }
 
 if (menu && sidebar && stage) {
-    toggleMenu(false);
-    narrow.addEventListener('change', () => toggleMenu(false));
-    menu.addEventListener('click', () => toggleMenu(true));
+    const closer = sidebar.querySelector('[data-close-menu]');
+    const accountButton = sidebar.querySelector('[data-shell-account]');
+    const accountPanel = document.getElementById(accountButton.getAttribute('aria-controls'));
+    const modulesButton = sidebar.querySelector('[data-shell-modules]');
+
+    function toggleAccount(open, returnFocus = false) {
+        accountPanel.hidden = !open;
+        accountButton.setAttribute('aria-expanded', String(open));
+        if (open) accountPanel.querySelector('button').focus();
+        if (returnFocus) accountButton.focus();
+    }
+
+    function toggleDrawer(open) {
+        document.body.classList.toggle('z-open', open);
+        menu.setAttribute('aria-expanded', String(narrow.matches ? open : !document.body.classList.contains('z-mini')));
+        stage.inert = open;
+        sidebar.inert = narrow.matches && !open;
+        if (open) {
+            // Espera al primer pintado visible del cajón antes de mover el foco.
+            requestAnimationFrame(() => {
+                if (!sidebar.inert && !sidebar.contains(document.activeElement)) closer.focus({ preventScroll: true });
+            });
+        } else {
+            toggleAccount(false);
+        }
+    }
+
+    document.body.classList.toggle('z-mini', readShellPreference('compact'));
+    toggleDrawer(false);
+    narrow.addEventListener('change', () => {
+        // Si un control va a ocultarse, conserva su origen antes de cerrar el cajón y Cuenta.
+        const focused = document.activeElement;
+        const fromAccount = accountPanel.contains(focused);
+        // El navegador puede retirar el foco del cierre al ocultarlo antes de entregar el cambio de ancho.
+        const blurredDrawer = focused === document.body && document.body.classList.contains('z-open');
+        const losesFocus = fromAccount || focused === closer || blurredDrawer || (narrow.matches && sidebar.contains(focused));
+        toggleDrawer(false);
+        if (!losesFocus) return;
+
+        // En escritorio, el disparador de Cuenta continúa la secuencia de Tab del panel.
+        const accountAvailable = !narrow.matches && fromAccount && !accountButton.disabled
+            && accountButton.getClientRects().length > 0 && getComputedStyle(accountButton).visibility === 'visible';
+        (accountAvailable ? accountButton : menu).focus();
+    });
+    menu.addEventListener('click', () => {
+        if (narrow.matches) {
+            toggleDrawer(true);
+        } else {
+            saveShellPreference('compact', document.body.classList.toggle('z-mini'));
+            toggleDrawer(false);
+        }
+    });
     for (const trigger of document.querySelectorAll('[data-close-menu]')) {
         trigger.addEventListener('click', () => {
-            toggleMenu(false);
+            toggleDrawer(false);
             menu.focus();
         });
     }
-    document.addEventListener('keydown', (event) => {
-        if (document.querySelector('dialog[open]') || !document.body.classList.contains('menuOpen')) return;
-        if (event.key === 'Escape') {
-            toggleMenu(false);
-            menu.focus();
+
+    if (modulesButton) {
+        const modules = document.getElementById(modulesButton.getAttribute('aria-controls'));
+        const toggleModules = open => {
+            modules.hidden = !open;
+            modulesButton.setAttribute('aria-expanded', String(open));
+        };
+        toggleModules(modules.hasAttribute('data-active-module') || readShellPreference('modules'));
+        modulesButton.addEventListener('click', () => {
+            const open = modules.hidden;
+            toggleModules(open);
+            saveShellPreference('modules', open);
+            if (open) modulesButton.scrollIntoView({ block: 'nearest' });
+        });
+        sidebar.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+    }
+
+    accountButton.addEventListener('click', () => toggleAccount(accountPanel.hidden));
+    document.addEventListener('click', event => {
+        if (!accountPanel.hidden && !accountPanel.contains(event.target) && !accountButton.contains(event.target)) {
+            toggleAccount(false);
         }
-        if (event.key === 'Tab') {
-            const focusable = [...sidebar.querySelectorAll('a[href], button:not([disabled])')];
+    });
+
+    document.addEventListener('keydown', event => {
+        if (document.querySelector('dialog[open]')) return;
+        const drawerOpen = document.body.classList.contains('z-open');
+        if (event.key === 'Escape') {
+            if (!accountPanel.hidden) {
+                toggleAccount(false, true);
+            } else if (drawerOpen) {
+                toggleDrawer(false);
+                menu.focus();
+            }
+        }
+        // Un cajón abierto contiene el foco. Los enlaces de módulos ocultos quedan fuera del ciclo.
+        if (drawerOpen && event.key === 'Tab') {
+            const focusable = [...sidebar.querySelectorAll('a[href], button:not([disabled])')]
+                .filter(element => element.getClientRects().length > 0);
             const first = focusable[0];
             const last = focusable.at(-1);
             if (event.shiftKey && document.activeElement === first) {
@@ -63,14 +154,19 @@ for (const date of document.querySelectorAll('[data-user-zone]')) {
 const finder = document.querySelector('[data-workspace-search]');
 document.addEventListener('keydown', (event) => {
     if (document.querySelector('dialog[open]')) return;
-    if (finder && !document.body.classList.contains('menuOpen') && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    if (finder && !document.body.classList.contains('z-open') && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         finder.click();
     }
-    const add = document.querySelector('[data-new-subscription]') || document.querySelector('a[href$="/subscriptions/create"]');
-    if (add && !event.repeat && event.altKey && event.key.toLowerCase() === 'n' && !event.target.matches('input, textarea, select, [contenteditable]')) {
+    if (!event.altKey || event.repeat || document.body.classList.contains('z-open')
+        || event.target.matches('input, textarea, select, [contenteditable]')) return;
+    const shortcut = event.key.toLowerCase();
+    const target = shortcut === 'n'
+        ? document.querySelector('[data-new-subscription], a[href$="/subscriptions/create"]')
+        : (shortcut === 'c' ? document.querySelector('[data-shell-calendar]') : null);
+    if (target) {
         event.preventDefault();
-        add.click();
+        target.click();
     }
 });
 
@@ -99,23 +195,16 @@ for (const button of document.querySelectorAll('[data-password-toggle]')) {
         const visible = field.type === 'password';
         field.type = visible ? 'text' : 'password';
         button.setAttribute('aria-label', visible ? button.dataset.hide : button.dataset.show);
+        // El botón de identidad conserva foco, acción anunciada e icono al alternar la visibilidad.
+        if (button.hasAttribute('aria-pressed')) {
+            button.setAttribute('aria-pressed', String(visible));
+            button.querySelector('[data-lucide="eye"]').toggleAttribute('hidden', visible);
+            button.querySelector('[data-lucide="eye-off"]').toggleAttribute('hidden', !visible);
+        }
     });
 }
 
-document.addEventListener('click', event => {
-    const trigger = event.target.closest('[data-dialog], [data-brand-dialog]');
-    if (!trigger) return;
-    const dialog = document.getElementById(trigger.dataset.dialog || trigger.dataset.brandDialog);
-    if (!(dialog instanceof HTMLDialogElement)) return;
-    if (trigger.dataset.brandDialog) event.preventDefault();
-    dialog.showModal();
-    dialog.addEventListener('close', () => trigger.focus(), {once:true});
-});
-
 for (const form of document.querySelectorAll('[data-subscription-form]')) {
-    form.elements.currency.addEventListener('change', () => {
-        form.querySelector('[data-price-unit]').textContent = form.elements.currency.value;
-    });
     const presets = form.querySelector('[data-frequency-presets]');
     const unit = form.elements.namedItem('frequency_unit');
     const interval = form.elements.namedItem('frequency_interval');
@@ -146,6 +235,8 @@ const billingSummary = document.querySelector('[data-subscription-summary]');
 if (billingForm && billingSummary) {
     const message = billingSummary.querySelector('[data-summary-message]');
     const fields = [...billingSummary.querySelectorAll('[data-summary]')];
+    const forecast = billingSummary.querySelector('[data-forecast]');
+    const category = billingSummary.querySelector('[data-preview-category]');
     let scheduled;
     let pending;
 
@@ -154,13 +245,17 @@ if (billingForm && billingSummary) {
             if (field.dataset.summary !== 'name') field.textContent = '—';
             if (['trial', 'end'].includes(field.dataset.summary)) field.parentElement.hidden = true;
         }
+        forecast.hidden = true;
+        message.hidden = false;
         message.textContent = reason;
     }
 
     async function updateSummary() {
         const name = billingForm.elements.namedItem('name').value;
         billingSummary.querySelector('[data-summary=name]').textContent = name || '—';
-        if (!billingForm.checkValidity()) {
+        category.textContent = billingForm.elements.namedItem('plan')?.value || category.dataset.category;
+        // Consultar validity no dispara los avisos nativos mientras se escribe.
+        if ([...billingForm.elements].some(control => control.willValidate && !control.validity.valid)) {
             clearSummary(message.dataset.incomplete);
             return;
         }
@@ -175,6 +270,7 @@ if (billingForm && billingSummary) {
                 body: data,
                 signal: request.signal,
             });
+            if (request.signal.aborted) return;
             if (!response.ok) {
                 clearSummary(message.dataset.unavailable);
                 return;
@@ -186,7 +282,20 @@ if (billingForm && billingSummary) {
                 field.textContent = value ?? '—';
                 if (['trial', 'end'].includes(field.dataset.summary)) field.parentElement.hidden = !value;
             }
-            message.textContent = '';
+            forecast.hidden = !result.forecast;
+            message.hidden = Boolean(result.forecast);
+            message.textContent = message.dataset.noCharges;
+            if (result.forecast) {
+                forecast.querySelector('[data-forecast-total]').textContent = result.forecast.total;
+                forecast.querySelectorAll('[data-forecast-month]').forEach((button,index) => {
+                    const month = result.forecast.months[index];
+                    const caption = month.label + ' · ' + month.amount;
+                    button.dataset.caption = caption;
+                    button.setAttribute('aria-label',caption);
+                    button.querySelector('i').style.height = month.height + '%';
+                    button.querySelector('b').textContent = month.initial;
+                });
+            }
         } catch (error) {
             if (error.name !== 'AbortError') clearSummary(message.dataset.unavailable);
         }

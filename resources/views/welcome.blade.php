@@ -1,9 +1,14 @@
-@extends('layouts.app')
+@extends('public.shell')
+@section('public_home', '1')
 
-@section('layout', 'landing')
 @section('title', __('landing.title'))
 
 @section('meta')
+    {{-- Bootstrap invisible para la portada pública. La captura permanece desactivada por entorno. --}}
+    @if(config('monitor.enabled') && config('monitor.vital_sample_percent') > 0)
+        <meta name="monitor-vitals" content="{{ route('monitor.vitals', absolute: false) }}"
+            data-percent="{{ min(100, config('monitor.vital_sample_percent')) }}" data-token="{{ csrf_token() }}">
+    @endif
     <meta name="description" content="{{ __('landing.description') }}">
     <link rel="canonical" href="https://zanevspace.es/">
     @unless(app()->environment('production'))<meta name="robots" content="noindex, nofollow">@endunless
@@ -20,22 +25,81 @@
     <meta property="og:image:height" content="512">
 @endsection
 
-@section('content')
-<div class="landing">
-<header class="landingnav"><x-brand-logo /><nav id="site-nav" aria-label="{{ __('ui.navigation') }}"><a aria-controls="site-nav" href="#funciones">{{ __('fintech.features') }}</a><a href="#como">{{ __('fintech.how') }}</a><a href="#preguntas">{{ __('fintech.faq') }}</a></nav><div class="landright"><x-locale-selector compact />@guest <a class="bt bare" href="{{ route('login') }}">{{ __('fintech.login') }}</a> @endguest <a class="bt primary" href="{{ route($target) }}">{{ auth()->check() ? __('fintech.dashboard') : __('fintech.signup') }}</a></div></header>
- <main id="main" tabindex="-1"><x-page-feedback />
-<section class="hero"><div><h1>{{ __('fintech.headline') }}<br><em>{{ __('fintech.control') }}</em></h1><p>{{ __('fintech.lead') }}</p>
- <div class="actions"><a class="bt primary flip" href="{{ route($target) }}"><x-ui-icon name="arrow-right" :size="17" />{{ auth()->check() ? __('fintech.dashboard') : __('fintech.start') }}</a><a class="bt soft" href="{{ route('dashboard') }}"><x-ui-icon name="play" :size="17" />{{ __('fintech.dashboard') }}</a></div></div><x-brand-orbit :marks="$marks" /></section>
- <div class="brandlist"><span><x-catalog-mark :service="$marks['spotify']" :size="31" />Spotify</span><span><x-catalog-mark :service="$marks['netflix']" :size="31" />Netflix</span><span><x-catalog-mark :service="$marks['figma']" :size="31" />Figma</span><span><x-catalog-mark :service="$marks['chatgpt']" :size="31" />ChatGPT</span><span><x-catalog-mark :service="$marks['youtube-premium']" :size="31" />YouTube Premium</span><span><x-catalog-mark :service="$marks['disney-plus']" :size="31" />Disney+</span></div>
- <section id="funciones" class="landsection"><h2>{{ __('fintech.overview') }}</h2><div class="featuregrid">
-    <a class="card" href="{{ route('dashboard') }}" style="--h:#47ebc1"><span class="ibox"><x-ui-icon name="chart-pie" :size="24" /></span><h3>{{ __('fintech.clear') }}</h3><p>{{ __('fintech.clear_copy') }}</p><x-ui-icon name="arrow-up-right" :size="18" /></a>
-    <a class="card" href="{{ route('calendar') }}" style="--h:#b099fc"><span class="ibox"><x-ui-icon name="calendar-days" :size="24" /></span><h3>{{ __('fintech.calendar') }}</h3><p>{{ __('fintech.calendar_copy') }}</p><x-ui-icon name="arrow-up-right" :size="18" /></a>
-    <a class="card" href="{{ route('inbox.index') }}" style="--h:#68a5ff"><span class="ibox"><x-ui-icon name="bell-ring" :size="24" /></span><h3>{{ __('fintech.alerts') }}</h3><p>{{ __('fintech.alerts_copy') }}</p><x-ui-icon name="arrow-up-right" :size="18" /></a></div></section>
- <section id="como" class="landsection"><h2>{{ __('fintech.how_title') }}</h2><div class="steps"><p><b>1</b>{{ __('fintech.step1') }}</p><p><b>2</b>{{ __('fintech.step2') }}</p><p><b>3</b>{{ __('fintech.step3') }}</p></div></section>
- <section id="preguntas" class="landsection"><h2>{{ __('fintech.questions') }}</h2>
-    <details><summary>{{ __('fintech.bank') }}<x-ui-icon name="chevron-down" :size="18" /></summary><p>{{ __('fintech.bank_copy') }}</p></details>
-    <details><summary>{{ __('fintech.missing') }}<x-ui-icon name="chevron-down" :size="18" /></summary><p>{{ __('fintech.missing_copy') }}</p></details>
-    <details><summary>{{ __('fintech.payment') }}<x-ui-icon name="chevron-down" :size="18" /></summary><p>{{ __('fintech.payment_copy') }}</p></details></section></main>
- <div class="footlinks"><x-brand-logo /><a class="more" href="{{ route('catalog.credits') }}">{{ __('fintech.credits') }}<x-ui-icon name="arrow-up-right" :size="16" /></a></div>
-</div>
+@section('public.content')
+    {{-- La órbita y los ejemplos usan importes en céntimos y no dependen de la sesión. --}}
+    @php($total = array_sum(array_column($examples, 'amount')))
+    <section class="pub-hero pub-limit">
+        <div class="pub-pitch">
+            <div class="pub-eyebrow"><span class="pub-dash"></span>{{ __('nova-public.manager') }}</div>
+            <h1>{{ __('nova-public.headline') }}<br><em>{{ __('nova-public.control') }}</em></h1>
+            <p>{{ __('nova-public.lead') }}</p>
+            <div class="pub-buttons">
+                <a class="btn primary" href="{{ route($target) }}">{{ auth()->check() ? __('fintech.dashboard') : __('nova-public.start') }}<x-ui-icon name="arrow-right" :size="17" /></a>
+                <a class="btn pub-altbtn" href="{{ route('demo.show', ['language'=>app()->getLocale()]) }}"><x-ui-icon name="circle-play" :size="20" />{{ __('nova-public.demo') }}</a>
+            </div>
+            <div class="pub-reassure"><x-ui-icon name="shield-check" :size="16" />{{ __('nova-public.reassure') }}</div>
+        </div>
+        <div class="pub-sky">@include('public.orbit')</div>
+    </section>
+    <section class="pub-band pub-limit" id="funciones">
+        @foreach (__('nova-public.features_cards') as [$heading, $copy])
+            <div class="pub-feature">
+                <span class="pub-cue"><x-ui-icon :name="['chart-no-axes-combined', 'calendar-days', 'bell-ring'][$loop->index]" :size="21" /></span>
+                <h2>{{ $heading }}</h2>
+                <p>{{ $copy }}</p>
+                @if ($loop->first)
+                    <div class="pub-chart" aria-hidden="true">
+                        <div><strong>{{ \App\Support\MoneyAmount::display($total, 'EUR') }}</strong><small>{{ __('nova-public.months_sample') }}</small></div>
+                        <svg viewBox="0 0 200 68" preserveAspectRatio="none" fill="none">
+                            <defs><linearGradient id="pub-chart" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#59efc2" stop-opacity=".38"/><stop offset="1" stop-color="#59efc2" stop-opacity="0"/></linearGradient>
+                                <path id="pub-linegraph" d="M1 56C19 56 19 27 37 32S62 50 75 40S92 12 111 19S126 41 143 35S175 4 196 6"/></defs>
+                            <path d="M1 56C19 56 19 27 37 32S62 50 75 40S92 12 111 19S126 41 143 35S175 4 196 6V68H1Z" fill="url(#pub-chart)"/>
+                            <use href="#pub-linegraph" stroke="#59efc2" stroke-width="2.4"/><circle cx="196" cy="6" r="4" fill="#59efc2"/>
+                        </svg>
+                    </div>
+                @elseif ($loop->index === 1)
+                    <div class="pub-week" aria-hidden="true">
+                        @foreach (explode(' ', __('nova-public.week')) as $day)
+                            <span><small>{{ $day }}</small>
+                                @if ($loop->iteration === 3 || $loop->iteration === 6)
+                                    @php($slug = $loop->iteration === 3 ? 'netflix' : 'spotify')
+                                    <x-catalog-mark :service="$marks->get($slug)" :name="$examples[$slug]['name']" :size="25" />
+                                @else
+                                    {{ $loop->iteration }}
+                                @endif
+                            </span>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="pub-note" aria-hidden="true">
+                        <x-catalog-mark :service="$marks->get('chatgpt')" name="ChatGPT" :size="35" />
+                        <div><strong>ChatGPT</strong><small>{{ __('nova-public.tomorrow') }}</small></div>
+                        <b>{{ \App\Support\MoneyAmount::display($examples['chatgpt']['amount'], 'EUR') }}</b>
+                    </div>
+                @endif
+            </div>
+        @endforeach
+    </section>
+    <section class="pub-walk pub-limit" id="como">
+        <div class="pub-eyebrow"><span class="pub-dash"></span>{{ __('nova-public.how') }}</div>
+        <h2>{{ __('nova-public.steps_title') }}</h2>
+        <div class="pub-how">
+            @foreach (__('nova-public.steps') as [$heading, $copy])
+                <a href="{{ route('demo.show', ['language'=>app()->getLocale()]) }}#{{ ['services','billing','reminders'][$loop->index] }}">
+                    <span>0{{ $loop->iteration }}</span><x-ui-icon name="arrow-up-right" :size="21" />
+                    <h3>{{ $heading }}</h3><p>{{ $copy }}</p>
+                </a>
+            @endforeach
+        </div>
+    </section>
+    <section id="preguntas" class="pub-faq pub-limit">
+        <div><h2>{{ __('nova-public.faq_title') }}</h2>
+            <a class="btn ghost" href="{{ route('demo.show', ['language'=>app()->getLocale()]) }}">{{ __('nova-public.try_demo') }}<x-ui-icon name="arrow-up-right" :size="17" /></a>
+        </div>
+        <div>
+            @foreach (__('nova-public.faq_items') as [$question, $answer])
+                <details><summary>{{ $question }}<x-ui-icon name="plus" :size="21" /></summary><p>{{ $answer }}</p></details>
+            @endforeach
+        </div>
+    </section>
 @endsection

@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. El trabajador de operaciones usa una conexión y una cola dedicadas sobre la misma base que la reserva. */
+
 return [
 
     /*
@@ -41,6 +43,16 @@ return [
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
             'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
+            'after_commit' => false,
+        ],
+
+        // Comparte la transacción y la tabla jobs con el registro del ciclo. El lector CLI es exclusivo de esta cola.
+        'operations' => [
+            'driver' => 'database',
+            'connection' => null,
+            'table' => 'jobs',
+            'queue' => 'zanevspace-operations',
+            'retry_after' => 600,
             'after_commit' => false,
         ],
 

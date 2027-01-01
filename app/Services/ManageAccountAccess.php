@@ -15,6 +15,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 class ManageAccountAccess
 {
     public const POLICY = 'manual_approval';
+    public const REGISTRATION = 'registration_open';
 
     public function __construct(private AccessAudit $audit) {}
 
@@ -25,44 +26,109 @@ class ManageAccountAccess
 
     public static function registrationOpen(): bool
     {
-        return DB::table('settings')->where('key', 'registration_open')->value('value') !== '0';
+        return DB::table('settings')->where('key', self::REGISTRATION)->value('value') !== '0';
     }
 
-    public function setRegistration(User $actor, bool $enabled): void
+    /** Lee las dos políticas del resumen en una sola consulta para que coincidan formulario y revisión. */
+    public function policies(bool $locked = false): array
     {
-        DB::transaction(function () use ($actor, $enabled): void {
+        $rows = DB::table('settings')->whereIn('key', [self::REGISTRATION, self::POLICY])->orderBy('key');
+        $values = ($locked ? $rows->lockForUpdate() : $rows)->pluck('value', 'key');
+
+        return [
+            'registration' => $values->get(self::REGISTRATION, '1') !== '0',
+            'approval' => $values->get(self::POLICY) === '1',
+        ];
+    }
+
+    /** El resumen identifica solo el par de políticas que el operador puede consultar. */
+    public static function policyRevision(array $current): string
+    {
+        return hash('sha256', json_encode($current, JSON_THROW_ON_ERROR));
+    }
+
+    /** Guarda una decisión delegada confirmada bajo la misma barrera que usa el panel global. */
+    public function updatePolicy(User $actor, string $policy, bool $enabled, string $revision): void
+    {
+        DB::transaction(function () use ($actor, $policy, $enabled, $revision): void {
             $this->lockPolicy();
             Gate::forUser($actor->fresh())->authorize('approval-policy');
-            $previous = self::registrationOpen();
-            DB::table('settings')->updateOrInsert(['key' => 'registration_open'], ['value' => $enabled ? '1' : '0']);
-            $this->audit->record($actor, 'registration.policy', 'setting', null, ['from' => $previous, 'to' => $enabled]);
+            // Se relee después de adquirir el bloqueo, antes de escribir el ajuste o registrar el evento.
+            $current = $this->policies(locked: true);
+            if (! hash_equals(self::policyRevision($current), $revision)) {
+                // El aviso también presenta ambos valores cuando el recorrido histórico vuelve a Usuarios.
+                $observed = array_map(fn (bool $on) => __('admin_nova.'.($on ? 'yes' : 'no')), $current);
+                throw ValidationException::withMessages([
+                    'revision' => __('admin_nova.policy_stale').' '.__('admin_nova.policy_current', $observed),
+                ]);
+            }
+
+            $key = match ($policy) {
+                'registration' => self::REGISTRATION,
+                'approval' => self::POLICY,
+            };
+            $previous = $current[$policy];
+            if ($previous === $enabled) {
+                return;
+            }
+
+            DB::table('settings')->updateOrInsert(['key' => $key], ['value' => $enabled ? '1' : '0']);
+            $this->audit->record($actor, $policy.'.policy', 'setting', null, ['from' => $previous, 'to' => $enabled]);
         }, 3);
     }
 
-    public function updatePolicy(User $actor, bool $enabled): void
+    /** Proyecta los controles. La mutación vuelve a verificar permisos y estados bajo bloqueo. */
+    public function optionsFor(User $actor, User $target, array $abilities, int $activeSysOps): array
     {
-        DB::transaction(function () use ($actor, $enabled): void {
-            $previous = $this->lockPolicy();
-            Gate::forUser($actor->fresh())->authorize('approval-policy');
-            DB::table('settings')->where('key', self::POLICY)->update(['value' => $enabled ? '1' : '0']);
-            $this->audit->record($actor, 'approval.policy', 'setting', null, ['from' => $previous, 'to' => $enabled]);
-        }, 3);
+        if (! $this->canManageTarget($actor, $target)) {
+            return ['actions'=>[], 'ranks'=>[]];
+        }
+
+        $protected = $activeSysOps <= 1 && $target->rank === Rank::SysOp
+            && $target->status === AccountStatus::Active && $target->hasVerifiedEmail();
+        $rules = [
+            'approve' => $target->status === AccountStatus::Approval && $target->hasVerifiedEmail(),
+            'suspend' => ! $target->status->restricted() && ! $protected,
+            'restore' => $target->status === AccountStatus::Suspended,
+            'ban' => $target->status === AccountStatus::Suspended,
+        ];
+        $actions = array_keys(array_filter($rules, fn (bool $valid, string $action) =>
+            $valid && in_array($this->requiredPermission($action), $abilities, true), ARRAY_FILTER_USE_BOTH));
+        $ranks = ! $protected && $target->status !== AccountStatus::Banned && in_array('manage-ranks', $abilities, true)
+            ? array_filter(Rank::cases(), fn (Rank $rank) => $rank !== $target->rank && $rank->level() <= $actor->rank->level())
+            : [];
+
+        return ['actions'=>$actions, 'ranks'=>$ranks];
     }
 
-    public function apply(User $actor, User $target, string $action, ?Rank $newRank): void
+    private function canManageTarget(User $actor, User $target): bool
     {
-        DB::transaction(function () use ($actor, $target, $action, $newRank): void {
+        return ! $actor->is($target) && ($target->rank->level() < $actor->rank->level()
+            || ($actor->rank === Rank::SysOp && $target->rank === Rank::SysOp));
+    }
+
+    private function requiredPermission(string $action): string
+    {
+        return match ($action) {
+            'approve' => 'approve-users',
+            'rank' => 'manage-ranks',
+            default => 'suspend-users',
+        };
+    }
+
+    /** Aplica la decisión solo si la cuenta mantiene la versión que se mostró al confirmar. */
+    public function apply(User $actor, User $target, string $action, ?Rank $newRank, int $expectedVersion): void
+    {
+        DB::transaction(function () use ($actor, $target, $action, $newRank, $expectedVersion): void {
             $manual = $this->lockPolicy();
             $actor = User::query()->lockForUpdate()->findOrFail($actor->id);
             $target = User::query()->lockForUpdate()->findOrFail($target->id);
-            $gate = Gate::forUser($actor);
-            $gate->authorize(match ($action) {
-                'approve' => 'approve-users',
-                'rank' => 'manage-ranks',
-                default => 'suspend-users',
-            });
-            $peerSysOp = $actor->rank === Rank::SysOp && $target->rank === Rank::SysOp;
-            abort_if($actor->is($target) || ($target->rank->level() >= $actor->rank->level() && ! $peerSysOp), 403);
+            Gate::forUser($actor)->authorize($this->requiredPermission($action));
+            abort_unless($this->canManageTarget($actor, $target), 403);
+            // Compara la fila bloqueada antes de cambiar la cuenta, invalidar sesiones o registrar efectos.
+            if ($target->auth_version !== $expectedVersion) {
+                throw ValidationException::withMessages(['action' => __('admin_users.stale')]);
+            }
 
             $previous = ['status' => $target->status->value, 'rank' => $target->rank->value];
             $newStatus = match ($action) {
@@ -103,37 +169,78 @@ class ManageAccountAccess
         }, 3);
     }
 
-    public function updateRankPermissions(User $actor, Rank $rank, array $permissions): void
+    /** Proyecta las concesiones almacenadas en un orden estable para el control de concurrencia. */
+    public function permissionsByRank(): array
     {
-        DB::transaction(function () use ($actor, $rank, $permissions): void {
+        return DB::table('role_permissions')->orderBy('role_code')->orderBy('permission_code')->get()
+            ->groupBy('role_code')->map(fn ($rows) => $rows->pluck('permission_code')->all())->all();
+    }
+
+    /** Identifica el estado editable que el operador vio antes de confirmar. */
+    public function permissionRevision(array $grants): string
+    {
+        return hash('sha256', json_encode([
+            $grants[Rank::Moderator->value] ?? [],
+            $grants[Rank::Administrator->value] ?? [],
+        ], JSON_THROW_ON_ERROR));
+    }
+
+    public function updateRankPermissions(User $actor, Rank $rank, array $permissions, string $revision): void
+    {
+        $this->persistRankPermissions($actor, [$rank->value => $permissions], $revision);
+    }
+
+    public function updatePermissionMatrix(User $actor, array $permissions, string $revision): void
+    {
+        $this->persistRankPermissions($actor, $permissions, $revision);
+    }
+
+    /** Guarda el conjunto completo en una transacción. Cada rango modificado emite un evento. */
+    private function persistRankPermissions(User $actor, array $requested, string $revision): void
+    {
+        DB::transaction(function () use ($actor, $requested, $revision): void {
             $this->lockPolicy();
             $actor = User::query()->lockForUpdate()->findOrFail($actor->id);
             Gate::forUser($actor)->authorize('manage-ranks');
-            abort_unless($actor->rank->level() > $rank->level() && $rank->canConfigurePermissions(), 403);
-            abort_if(array_diff($permissions, $rank->permissions()), 403);
-
-            if (! in_array('manage-users', $permissions, true)
-                && array_intersect(['suspend-users', 'approve-users', 'approval-policy'], $permissions)) {
-                throw ValidationException::withMessages(['permissions' => __('account.permissions_dependency')]);
+            // El SysOp activo y verificado conserva su acceso: este guardado solo admite rangos inferiores configurables.
+            abort_unless($actor->rank === Rank::SysOp, 403);
+            $grants = $this->permissionsByRank();
+            // La comparación sucede bajo el mismo bloqueo para el guardado de matriz y el de un solo rango.
+            if ($this->permissionRevision($grants) !== $revision) {
+                throw ValidationException::withMessages(['permissions' => __('admin_permissions.stale')]);
             }
 
-            $current = DB::table('role_permissions')->where('role_code', $rank->value)
-                ->orderBy('permission_code')->pluck('permission_code')->all();
-            sort($permissions, SORT_STRING);
-            $removed = array_diff($current, $permissions);
-            $added = array_diff($permissions, $current);
-            if (! $removed && ! $added) {
-                return;
-            }
+            foreach ($requested as $code => $permissions) {
+                $rank = Rank::tryFrom($code);
+                abort_unless($rank?->canConfigurePermissions(), 403);
+                abort_if(array_diff($permissions, $rank->permissions()), 403);
 
-            DB::table('role_permissions')->where('role_code', $rank->value)->whereIn('permission_code', $removed)->delete();
-            foreach ($added as $permission) {
-                DB::table('role_permissions')->insert(['role_code' => $rank->value, 'permission_code' => $permission]);
+                if (! in_array('manage-users', $permissions, true)
+                    && array_intersect(['suspend-users', 'approve-users', 'approval-policy'], $permissions)) {
+                    throw ValidationException::withMessages(['permissions' => __('account.permissions_dependency')]);
+                }
+                $this->saveRankGrants($actor, $rank, $grants[$code] ?? [], $permissions);
             }
-            $this->audit->record($actor, 'rank.permissions.update', 'role', null, [
-                'rank' => $rank->value, 'from' => $current, 'to' => $permissions,
-            ]);
         }, 3);
+    }
+
+    /** Registra el antes y el después de la concesión que realmente cambió. */
+    private function saveRankGrants(User $actor, Rank $rank, array $current, array $permissions): void
+    {
+        sort($permissions, SORT_STRING);
+        $removed = array_diff($current, $permissions);
+        $added = array_diff($permissions, $current);
+        if (! $removed && ! $added) {
+            return;
+        }
+
+        DB::table('role_permissions')->where('role_code', $rank->value)->whereIn('permission_code', $removed)->delete();
+        foreach ($added as $permission) {
+            DB::table('role_permissions')->insert(['role_code' => $rank->value, 'permission_code' => $permission]);
+        }
+        $this->audit->record($actor, 'rank.permissions.update', 'role', null, [
+            'rank' => $rank->value, 'from' => $current, 'to' => $permissions,
+        ]);
     }
 
     public function ensureSysOpSurvives(User $target): void

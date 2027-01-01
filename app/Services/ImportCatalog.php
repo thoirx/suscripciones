@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Vuelve a usar las claves de catálogo para conservar los IDs y las relaciones de las instalaciones existentes. */
+
 namespace App\Services;
 
 use App\Models\CatalogCategory;
@@ -19,6 +21,54 @@ class ImportCatalog
     public function runInitial(array $input, array $marks): array
     {
         return $this->import($input, $marks);
+    }
+
+    /** Concilia alias con los servicios existentes dentro de la reserva de escritura del lote Nova. */
+    public function runNova(array $bundle): array
+    {
+        return DB::transaction(function () use ($bundle): array {
+            $result = $this->runInitial($bundle['catalog'], $bundle['marks']);
+            if ($result['conflicts'] || count($result['ids']) !== count($bundle['marks'])) {
+                throw new \RuntimeException('Hay conflictos de identidad en el catálogo Nova.');
+            }
+
+            // Una misma etiqueta normalizada no pasa a apuntar a otro slug por efecto de la importación.
+            $services = CatalogService::query()->lockForUpdate()->get(['id', 'slug', 'name', 'aliases'])->keyBy('slug');
+            $owners = [];
+            foreach ($services as $service) {
+                foreach ([$service->slug, $service->name, ...($service->aliases ?? [])] as $label) {
+                    $owners[$this->labelKey($label)][$service->slug] = true;
+                }
+            }
+            $added = 0;
+            foreach (array_filter($bundle['aliases']) as $slug => $aliases) {
+                $service = $services->get($slug);
+                $merged = $service->aliases ?? [];
+                $known = array_map($this->labelKey(...), $merged);
+                foreach ($aliases as $alias) {
+                    $key = $this->labelKey($alias);
+                    if ($key === '' || array_diff_key($owners[$key] ?? [], [$slug => true])) {
+                        throw new \RuntimeException("Alias en conflicto para {$slug}.");
+                    }
+                    if (! in_array($key, $known, true)) {
+                        $owners[$key][$slug] = true;
+                        $known[] = $key;
+                        $merged[] = $alias;
+                        $added++;
+                    }
+                }
+                if ($merged !== ($service->aliases ?? [])) {
+                    $service->forceFill(['aliases' => $merged])->save();
+                }
+            }
+
+            return $result + ['aliases' => $added];
+        });
+    }
+
+    private function labelKey(string $label): string
+    {
+        return preg_replace('/[^a-z0-9]/', '', CatalogService::searchKey($label));
     }
 
     private function import(array $input, ?array $marks = null): array

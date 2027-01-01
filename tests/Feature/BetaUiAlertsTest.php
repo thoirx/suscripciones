@@ -69,7 +69,8 @@ class BetaUiAlertsTest extends TestCase
         $this->assertSame(2, $service->generate());
         $this->assertEqualsCanonicalizing(['trial','expiry'], DB::table('subscription_alerts')->pluck('kind')->all());
         $this->put(route('inbox.settings.save'), ['email' => 0, 'days' => [0, 1]])->assertRedirect();
-        $this->assertSame(['skipped' => 2], $service->dispatch(10));
+        $this->assertSame(2, DB::table('alert_deliveries')->where('status', 'skipped')->count());
+        $this->assertSame([], $service->dispatch(10));
         Notification::assertNothingSent();
     }
 

@@ -1,23 +1,17 @@
-for (const control of document.querySelectorAll('[data-route-select]')) {
-    control.addEventListener('change', () => location.assign(control.value));
-}
+document.addEventListener('change', event => {
+    if (event.target.matches('[data-route-select]')) location.assign(event.target.value);
+});
 for (const trigger of document.querySelectorAll('[data-go]')) {
     trigger.addEventListener('click', () => location.assign(trigger.dataset.go));
 }
-document.addEventListener('click', event => {
-    const modal = event.target.closest('dialog');
-    if (!modal) return;
-    if (event.target.closest('[data-close-dialog]')) modal.close();
-    if (event.target === modal) {
-        const box = modal.getBoundingClientRect();
-        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close();
-    }
-});
-
-for (const form of document.querySelectorAll('[data-live-filters], [data-quick]')) {
-    const quick = form.hasAttribute('data-quick');
+// Los filtros de listado actualizan la vista y conservan la URL para volver al mismo estado.
+for (const form of document.querySelectorAll('[data-live-filters]')) {
     const input = form.querySelector('input[type=search]');
-    const target = document.querySelector(quick ? '#hits' : '#results');
+    const target = document.querySelector('#results');
+    const exportLink = document.querySelector('.export');
+    exportLink?.addEventListener('click', event => {
+        if (exportLink.hasAttribute('data-pending') || exportLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
+    });
     let timer, controller;
     async function refresh() {
         const url = new URL(form.action);
@@ -28,18 +22,23 @@ for (const form of document.querySelectorAll('[data-live-filters], [data-quick]'
             if (!response.ok || response.redirected) throw Error();
             const fragment = new DOMParser().parseFromString(await response.text(),'text/html');
             if (active.signal.aborted) return;
-            if (quick) {
-                target.dataset.query = input.value;
-                target.replaceChildren(...fragment.querySelectorAll('[data-search-result],.empty'));
-            } else {
-                const results = fragment.querySelector('#results');
-                if (!results) throw Error();
-                target.replaceChildren(...results.childNodes);
-                showContracts(target);
-                const download = fragment.querySelector('.export');
-                if (download) document.querySelector('.export').href = download.href;
-                history.replaceState(null,'',url);
+            const results = fragment.querySelector('#results');
+            if (!results) throw Error();
+            target.replaceChildren(...results.childNodes);
+            const count = fragment.querySelector('[data-live-count]');
+            if (count) document.querySelector('[data-live-count]').textContent = count.textContent;
+            const oldNavigation = document.querySelectorAll('[data-list-state]');
+            fragment.querySelectorAll('[data-list-state]').forEach((nav,index) => oldNavigation[index].replaceChildren(...nav.childNodes));
+            const download = fragment.querySelector('.export');
+            if (download && exportLink) {
+                for (const name of ['href','aria-disabled','tabindex']) {
+                    if (download.hasAttribute(name)) exportLink.setAttribute(name, download.getAttribute(name));
+                    else exportLink.removeAttribute(name);
+                }
+                exportLink.removeAttribute('data-pending');
             }
+            target.removeAttribute('aria-busy');
+            history.replaceState(null,'',url);
         } catch {
             if (!active.signal.aborted) location.assign(url);
         }
@@ -47,54 +46,20 @@ for (const form of document.querySelectorAll('[data-live-filters], [data-quick]'
     function schedule(delay) {
         clearTimeout(timer);
         controller?.abort();
+        target.setAttribute('aria-busy', 'true');
+        exportLink?.setAttribute('data-pending', '');
         timer = setTimeout(refresh,delay);
     }
     input.addEventListener('input',()=>schedule(200));
-    for (const select of form.querySelectorAll('select')) {
-        let previous = select.value;
-        const currency = form.elements.currency;
-        const updateStatus = () => {
-            if (select.name !== 'status' || !currency) return;
-            for (const option of select.options) {
-                if (option.dataset.currency !== undefined) continue;
-                option.dataset.original ??= option.textContent;
-                option.textContent = option.dataset.original + (currency.value ? ' · '+currency.value : '');
-            }
-        };
-        updateStatus();
-        select.addEventListener('change',()=>{
-            const option = select.selectedOptions[0];
-            if (option.dataset.link) {
-                select.value = previous;
-                location.assign(option.dataset.link);
-                return;
-            }
-            if (currency && option.dataset.currency !== undefined) {
-                currency.value = option.dataset.currency;
-                select.value = previous;
-                updateStatus();
-            }
-            previous = select.value;
+    for (const control of form.elements) {
+        if (!control.matches('select, input[type=checkbox]')) continue;
+        control.addEventListener('change',()=>{
+            const destination = control.selectedOptions?.[0]?.dataset.link;
+            if (destination) return location.assign(destination);
             schedule(0);
         });
     }
-    if (quick) {
-        const dialog = form.closest('dialog');
-        input.addEventListener('focus',()=>{ if (!target.childElementCount) schedule(0); });
-        dialog.addEventListener('keydown',event=>{
-            const links=[...target.querySelectorAll('a')];
-            const index=links.indexOf(document.activeElement);
-            if (event.key==='Enter' && document.activeElement===input && links.length && target.dataset.query===input.value && !controller?.signal.aborted) {
-                event.preventDefault();
-                links[0].click();
-            }
-            if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
-            event.preventDefault();
-            const next=index+(event.key==='ArrowDown'?1:-1);
-            (links[next] || input).focus();
-        });
-        dialog.addEventListener('close',()=>{clearTimeout(timer);controller?.abort();input.value='';target.replaceChildren();});
-    }
+
 }
 
 for (const form of document.querySelectorAll('form[data-settings]')) {
@@ -131,48 +96,80 @@ if (picker) {
         const choice = event.target.closest('[data-service]');
         if (!choice) return;
         const form = document.getElementById('subForm');
-        const header = form.querySelector('.servicepick');
+        const header = form.querySelector('[data-selected-service]');
+        const label = form.querySelector('[data-picker-label]');
+        const service = choice.dataset.service;
+        const category = choice.querySelector('small')?.textContent ?? '';
+        // El alta libre no envía vínculo. Al elegir un servicio se incorpora su ID;
+        // en edición, un valor vacío comunica que debe desvincularse.
         let selected = form.elements.catalog_service_id;
-        if (!selected) {
+        if (!selected && service) {
             selected = document.createElement('input');
-            selected.name = 'catalog_service_id';
             selected.type = 'hidden';
+            selected.name = 'catalog_service_id';
             form.append(selected);
         }
-        selected.value = choice.dataset.service;
-        form.elements.namedItem('name').value = choice.dataset.name;
-        form.elements.expense_category_id.value = choice.dataset.category;
-        header.querySelector('h2').textContent = choice.dataset.name;
-        header.querySelector('p').textContent = choice.querySelector('small').textContent;
-        const logo = choice.querySelector('.logo').cloneNode(true);
-        logo.style.setProperty('--s','48px');
-        header.querySelector('.logo').replaceWith(logo);
+        if (selected) selected.value = service;
+        if (service) {
+            form.elements.namedItem('name').value = choice.dataset.name;
+            if (choice.dataset.category) form.elements.expense_category_id.value = choice.dataset.category;
+        }
+        header.querySelector('b').textContent = choice.dataset.name;
+        header.querySelector('small').textContent = category;
+        label.textContent = service ? label.dataset.change : label.dataset.pick;
+        const mark = choice.querySelector('.logo, .sub-custom');
+        for (const [target,size] of [[header.firstElementChild,42],[document.querySelector('[data-preview-logo]'),46]]) {
+            const copy = mark.cloneNode(true);
+            copy.style.setProperty('--s',size+'px');
+            if (size === 46) copy.setAttribute('data-preview-logo','');
+            target.replaceWith(copy);
+        }
+        const previewCategory = document.querySelector('[data-preview-category]');
+        previewCategory.dataset.category = category;
+        previewCategory.textContent = form.elements.namedItem('plan')?.value || category;
         picker.close();
         form.dispatchEvent(new Event('input'));
     });
     picker.addEventListener('close', () => {field.value='';field.dispatchEvent(new Event('input'));});
 }
 
-document.addEventListener('keydown', event => {
-    const dialog = event.target.closest('dialog[open]');
-    if (event.key === 'Escape' && dialog) {
-        event.preventDefault();
-        dialog.close();
-    }
+// Al abrir una confirmación desde el menú solo queda un diálogo activo.
+// Escape devuelve el foco al control de más opciones.
+document.querySelector('#sub-actions')?.addEventListener('click', event => {
+    const option = event.target.closest('[data-sub-transition]');
+    if (!option) return;
+    option.closest('dialog').close();
+    const dialog = document.getElementById(option.dataset.subTransition);
+    dialog.showModal();
+    dialog.addEventListener('close', () => document.querySelector('[data-dialog=sub-more]').focus(), {once:true});
 });
 
-function showContracts(container, limit = 10) {
-    const more = container.querySelector('[data-more-contracts]');
-    if (!more) return;
-    const rows = [...container.querySelectorAll('.subtable.full tbody tr')];
-    rows.forEach((row,index) => {row.hidden = index >= limit;});
-    more.hidden = limit >= rows.length;
-    container.querySelector('[data-count]').textContent = Number(more.dataset.offset)+Math.min(rows.length,limit);
-    const next = container.querySelector('[data-next-page]');
-    if (next) next.hidden = !more.hidden;
-    more.onclick = () => {
-        showContracts(container, limit+10);
-        rows[limit]?.querySelector('a')?.focus();
-    };
+for (const eventName of ['click','keydown','focusout','pointerover']) {
+    document.addEventListener(eventName, event => {
+        const month = event.target.closest('[data-forecast-month]');
+        if (!month) return;
+        if (event.type === 'click') month.focus();
+        if (event.type === 'keydown' && event.key === 'Escape') month.setAttribute('data-dismissed','');
+        if (event.type !== 'keydown') month.removeAttribute('data-dismissed');
+    });
 }
-showContracts(document);
+
+// Los globos se activan con clic o Enter y Escape los retira sin mover el foco de la cuota.
+document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-nova-cost]');
+    document.querySelector('[data-nova-cost][aria-expanded=true]:not(:focus)')?.setAttribute('aria-expanded', 'false');
+    if (!trigger) return;
+    const opening = trigger.getAttribute('aria-expanded') === 'false';
+    trigger.setAttribute('aria-expanded', String(opening));
+    trigger.toggleAttribute('data-dismissed', !opening);
+});
+document.addEventListener('focusout', event => {
+    if (!event.target.matches('[data-nova-cost]')) return;
+    event.target.setAttribute('aria-expanded', 'false');
+    event.target.removeAttribute('data-dismissed');
+});
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !event.target.matches('[data-nova-cost]')) return;
+    event.target.setAttribute('aria-expanded', 'false');
+    event.target.setAttribute('data-dismissed', '');
+});

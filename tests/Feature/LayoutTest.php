@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
+/** Comprueba los controles públicos del layout y sus destinos en los dos idiomas. */
 class LayoutTest extends TestCase
 {
     public function test_public_layout_has_one_accessible_language_selector_and_operational_navigation(): void
@@ -19,7 +20,7 @@ class LayoutTest extends TestCase
         $this->assertSame(1, substr_count($response->getContent(), 'aria-controls="site-nav"'));
         $this->withSession(['locale' => 'en'])->get('/')
             ->assertSee('aria-label="Main navigation"', false)
-            ->assertSee('Your subscriptions.');
+            ->assertSee('Your subscriptions,');
     }
 
     public function test_official_brand_and_local_icons_are_present_on_main_surfaces(): void

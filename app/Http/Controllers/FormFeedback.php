@@ -20,6 +20,9 @@ final class FormFeedback
         'subscriptions.index' => ['subscriptions.index'],
         'subscriptions.create' => ['subscriptions.create'],
         'admin.users.index' => ['admin.users.index'],
+        'admin.audit.index' => ['admin.audit.index'],
+        'admin.operations.request' => ['admin.operations.index'],
+        'admin.settings.update' => ['admin.settings.index'],
         'admin.services.index' => ['admin.services.index'],
         'register.store' => ['register'],
         'login.store' => ['login'],
@@ -28,8 +31,13 @@ final class FormFeedback
         'verification.verify' => ['verification.notice'],
         'verification.send' => ['account.status'],
         'profile.update' => ['profile.edit'],
-        'profile.password' => ['profile.edit'],
+        'profile.password' => ['profile.security'],
+        'profile.sessions.destroy' => ['profile.security'],
+        'inbox.subscription.toggle' => ['inbox.settings'],
         'inbox.update' => ['inbox.index'],
+        'inbox.read-all' => ['inbox.index'],
+        'inbox.undo' => ['inbox.index'],
+        'inbox.channel' => ['inbox.index'],
         'inbox.settings.save' => ['inbox.settings'],
         'telegram.start' => ['inbox.settings'],
         'telegram.confirm' => ['inbox.settings'],
@@ -46,10 +54,12 @@ final class FormFeedback
         'admin.approval' => ['admin.users.index'],
         'admin.users.update' => ['admin.users.index'],
         'admin.permissions.update' => ['admin.permissions.index'],
+        'admin.permissions.matrix.update' => ['admin.permissions.index'],
         'admin.categories.store' => ['admin.services.index'],
         'admin.categories.update' => ['admin.services.index'],
         'admin.services.store' => ['admin.services.index'],
         'admin.services.update' => ['admin.services.edit', 'service'],
+        'admin.services.category.update' => ['admin.services.edit', 'service'],
         'admin.services.visibility' => ['admin.services.index'],
         'admin.services.logos.upload' => ['admin.services.edit', 'service'],
         'admin.services.logos.approve' => ['admin.services.edit', 'service'],
@@ -81,12 +91,13 @@ final class FormFeedback
 
     private const INPUT = [
         'search.index' => ['q' => 120],
-        'catalog.index' => ['q' => 120, 'category' => 80],
+        'catalog.index' => ['q' => 120, 'category' => 80, 'order' => 7, 'fresh' => 1],
         'calendar' => ['month' => 7, 'day' => 10, 'type' => 12, 'category' => 80, 'service' => 80, 'mode' => 8],
         'dashboard' => ['horizon' => 10, 'currency' => 3],
-        'subscriptions.index' => ['q' => 120, 'status' => 20, 'currency' => 3, 'category' => 20, 'sort' => 20, 'dir' => 4],
+        'subscriptions.index' => ['q' => 120, 'status' => 20, 'currency' => 3, 'category' => 20, 'sort' => 20, 'dir' => 4,
+            'cycle' => 10, 'month' => 7, 'view' => 4],
         'subscriptions.create' => ['service' => 80],
-        'admin.users.index' => ['q' => 120, 'status' => 20],
+        'admin.users.index' => ['q' => 120, 'status' => 20, 'rank' => 20, 'page' => 7],
         'admin.services.index' => ['q' => 120, 'category' => 80, 'logo_status' => 20],
         'profile.update' => ['name' => 120, 'email' => 254, 'currency' => 3, 'locale' => 2, 'timezone' => 100],
         'inbox.settings.save' => ['email' => 1, 'web' => 1, 'telegram' => 1, 'weekly' => 1, 'monthly' => 1, 'days' => 3],
@@ -119,11 +130,12 @@ final class FormFeedback
         }
 
         return isset(self::RETURNS[$request->route()?->getName()])
-            ? self::reject($request, $exception->errors())
+            ? self::reject($request, $exception->errors(),
+                $request->routeIs('admin.users.update') ? $exception->redirectTo : null)
             : ErrorResponse::forStatus($request, 422);
     }
 
-    public static function reject(Request $request, array $errors): Response
+    public static function reject(Request $request, array $errors, ?string $destination = null): Response
     {
         if ($request->expectsJson()) {
             $response = response()->json(['message' => __('feedback.review'), 'errors' => $errors], 422);
@@ -137,6 +149,9 @@ final class FormFeedback
             $target = 'admin.overview';
         }
         $arguments = $parameter === null ? [] : [$parameter => $request->route($parameter)];
+        if ($action === 'admin.services.logos.batch' && $request->query('review') === '1') {
+            $arguments['review'] = 1;
+        }
         $input = self::retainedInput($request);
         if ($action === 'subscriptions.store' && ctype_digit($input['catalog_service_id'] ?? '')) {
             $slug = CatalogService::available()->whereKey($input['catalog_service_id'])->value('slug');
@@ -145,13 +160,16 @@ final class FormFeedback
             }
         }
 
-        $response = to_route($target, $arguments)->withErrors($errors)->with('feedback_form', $action);
+        $response = ($destination === null ? to_route($target, $arguments) : redirect()->to($destination))
+            ->withErrors($errors)->with('feedback_form', $action);
         if (self::identity($request)) {
             $response->header('Referrer-Policy', 'no-referrer');
         }
         if (! isset(self::IDENTITY_INPUT[$action])) {
+            // La ficha rápida ya devuelve al editor completo. Enfoca allí la categoría rechazada.
+            $formRoute = $action === 'admin.services.category.update' ? 'admin.services.update' : $action;
             $response->with('feedback_target', [
-                'path' => route($action, $request->route()->parameters(), absolute: false),
+                'path' => route($formRoute, $request->route()->parameters(), absolute: false),
                 'method' => $request->method(),
             ]);
         }

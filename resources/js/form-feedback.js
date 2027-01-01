@@ -45,6 +45,7 @@ const editable = field => field.name && !field.disabled && !field.readOnly &&
 const normalize = name => name.replace(/\[([^\]]*)\]/g, '.$1').replace(/\.$/, '');
 const errorTemplate = document.querySelector('#zs-form-error-icon');
 const errorIcon = errorTemplate?.content;
+const summaryTemplate = document.querySelector('#zs-native-feedback');
 
 function focusField(field) {
     for (let details = field.closest('details'); details; details = details.parentElement.closest('details')) {
@@ -70,6 +71,30 @@ function attachMessage(control, message, id) {
     control.setAttribute('aria-describedby', [previous, detail.id].filter(Boolean).join(' '));
     field.after(detail);
     return detail;
+}
+
+function fieldLink(control, label) {
+    const link = document.createElement('a');
+    link.setAttribute('href', '#' + control.id);
+    link.dataset.feedbackLink = '';
+    link.textContent = control.labels?.[0]?.textContent.trim() || control.getAttribute('aria-label') || label;
+    return link;
+}
+
+function addFieldSummary(control, message) {
+    // Reutiliza el resumen del servidor si ese formulario ya lo tiene. Solo añade etiquetas y destinos locales.
+    const form = control.form;
+    let summary = form.querySelector('[data-form-feedback]');
+    if (!summary) {
+        if (!summaryTemplate) return;
+        summary = summaryTemplate.content.firstElementChild.cloneNode(true);
+        form.prepend(summary);
+    }
+    if ([...summary.querySelectorAll('[data-feedback-link]')].some(link => link.getAttribute('href') === '#' + control.id)) return;
+    const item = document.createElement('li');
+    item.append(fieldLink(control, message));
+    summary.querySelector('ul').append(item);
+    summary.hidden = false;
 }
 
 function showScopedFeedback(summary) {
@@ -112,11 +137,7 @@ function showScopedFeedback(summary) {
         control.id ||= `form-validation-field-${index}`;
         const message = item.textContent;
         attachMessage(control, message, `form-validation-detail-${index}`);
-        const link = document.createElement('a');
-        link.href = '#' + control.id;
-        link.dataset.feedbackLink = '';
-        link.textContent = control.labels?.[0]?.textContent.trim() || control.getAttribute('aria-label') || message;
-        item.replaceChildren(link);
+        item.replaceChildren(fieldLink(control, message));
         marked.add(control);
     }
     const dialog = form.closest('dialog');
@@ -127,17 +148,19 @@ function showScopedFeedback(summary) {
 for (const summary of document.querySelectorAll('[data-form-feedback]')) {
     if (summary.dataset.feedbackPath) showScopedFeedback(summary);
     const form = summary.closest('form');
-    summary.addEventListener('click', event => {
-        const link = event.target.closest('a[data-feedback-link]');
-        if (!link || !form) return;
-        const field = form.querySelector('#' + CSS.escape(link.hash.slice(1)));
-        if (!field) return;
-        event.preventDefault();
-        focusField(field);
-    });
     const first = form?.querySelector('[aria-invalid="true"], [data-verification-rejected]');
     focusField(first ?? summary);
 }
+
+document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-feedback-link]');
+    const form = link?.closest('[data-form-feedback]')?.closest('form');
+    if (!form) return;
+    const field = document.getElementById(link.getAttribute('href')?.slice(1));
+    if (field?.form !== form) return;
+    event.preventDefault();
+    focusField(field);
+});
 
 let invalidSequence = 0;
 document.addEventListener('invalid', event => {
@@ -149,7 +172,10 @@ document.addEventListener('invalid', event => {
         const message = validity.customError ? control.validationMessage : errorTemplate.dataset[
             validity.valueMissing ? 'required' : validity.typeMismatch && control.type === 'email' ? 'email' : 'invalid'
         ];
-        attachMessage(control, message, `form-native-error-${++invalidSequence}`);
+        const index = ++invalidSequence;
+        control.id ||= `form-native-field-${index}`;
+        attachMessage(control, message, `form-native-error-${index}`);
+        addFieldSummary(control, message);
     }
     const first = Array.from(control.form.elements).find(field => field.willValidate && !field.validity.valid);
     if (first === control) queueMicrotask(() => focusField(control));

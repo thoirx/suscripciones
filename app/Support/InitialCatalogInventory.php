@@ -1,13 +1,18 @@
 <?php
 
+/* Nota de aprendizaje. Verifica los manifiestos y originales antes de entregar versiones privadas al importador. */
+
 namespace App\Support;
 
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use RuntimeException;
 
 final class InitialCatalogInventory
 {
     public const BATCH = 'ADR-037 / FIX-0010';
     public const DIRECTORY = 'catalog-initial';
+    public const NOVA_DIRECTORY = 'catalog-nova';
 
     private const SHA256 = [
         'catalog.json' => '8baa16d6b9ffb3cea71c01a71bde3b9d441bd76d8c09a740f3dace6786cf5510',
@@ -30,6 +35,76 @@ final class InitialCatalogInventory
     public function read(string $path, ?string $distributedFile = null): array
     {
         return $this->readPackage($path, $distributedFile);
+    }
+
+    /** Lee el catálogo conciliado y prepara entradas verificadas. No escribe en MariaDB ni en el disco de la aplicación. */
+    public function readNova(string $path, string $inventorySha): array
+    {
+        $root = realpath($path);
+        if ($root === false || is_link($path) || ! is_dir($root)) {
+            throw new RuntimeException('Falta el lote privado de Nova.');
+        }
+
+        $bytes = $this->readFile($this->file($root, 'catalogo-conciliado.json'), 4 * 1024 * 1024);
+        if (! hash_equals($inventorySha, hash('sha256', $bytes))) {
+            throw new RuntimeException('La huella del catálogo conciliado no coincide.');
+        }
+
+        $input = $this->json($bytes);
+        $categories = array_values($input['categories'] ?? []);
+        $slug = 'regex:/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/D';
+        $entries = $input['services'] ?? [];
+        Validator::make(['categories' => $categories, 'services' => $entries], [
+            'categories' => ['required','array','size:9'],
+            'categories.*.slug' => ['required','string','max:80',$slug,'distinct:strict'],
+            'services' => ['required','array','size:300','list'],
+            'services.*.slug' => ['required','string','max:80',$slug,'distinct:strict'],
+            'services.*.name' => ['required','string','max:160'],
+            'services.*.category_slug' => ['required','string',Rule::in(array_column($categories, 'slug'))],
+            'services.*.aliases' => ['present','array','max:20','list'],
+            'services.*.aliases.*' => ['required','string','max:160'],
+            'services.*.mark' => ['required','array'],
+            'services.*.mark.sha256' => ['required','regex:/\A[a-f0-9]{64}\z/D','distinct:strict'],
+            'services.*.mark.source_url' => ['required','url:https','max:500'],
+            'services.*.mark.declared_terms' => ['present','nullable','string','max:500'],
+            'services.*.mark.declared_author' => ['present','nullable','string','max:240'],
+            'services.*.mark.provider' => ['required','string','max:80'],
+            'services.*.mark.dimensions' => ['required','array','size:2','list'],
+            'services.*.mark.dimensions.*' => ['required','integer','between:16,512'],
+        ])->validate();
+
+        $services = $marks = $aliases = [];
+        foreach ($entries as $entry) {
+            $key = $entry['slug'];
+            $category = $entry['category_slug'];
+            $mark = $entry['mark'];
+            $relative = "logos/{$category}/{$key}.png";
+            if (($mark['path'] ?? null) !== $relative) {
+                throw new RuntimeException("La ruta del PNG difiere para {$key}.");
+            }
+            // Se conserva el original verificado, incluido el perfil de color admitido por el lector de PNG.
+            $png = $this->readFile($this->file($root, $relative), 262144);
+            if (! hash_equals($mark['sha256'], hash('sha256', $png))
+                || $this->reader->readBytes($png, preserveColorProfile: true) !== $png
+                || array_slice(getimagesizefromstring($png), 0, 2) !== $mark['dimensions']) {
+                throw new RuntimeException("El PNG original no coincide para {$key}.");
+            }
+            $services[] = ['slug' => $key, 'name' => $entry['name'], 'category_slug' => $category];
+            $aliases[$key] = $entry['aliases'];
+            $marks[$key] = ['bytes' => $png, 'sha256' => $mark['sha256'], 'metadata' => [
+                'source' => $mark['source_url'],
+                'terms' => $mark['declared_terms'] ?? 'Pendiente de revisión de uso para esta versión y destino.',
+                'attribution' => $mark['declared_author'],
+                'provenance' => [
+                    'batch' => 'TASK-0039 / Nova', 'inventory_sha256' => $inventorySha,
+                    'input_sha256' => $mark['sha256'], 'provider' => $mark['provider'],
+                    'terms_url' => $mark['terms_url'] ?? null, 'inventory_mark' => $mark,
+                    'commercial_reference' => ['website' => $entry['website'], 'pricing' => $entry['pricing']],
+                ],
+            ]];
+        }
+
+        return ['catalog' => ['categories' => $categories, 'services' => $services], 'marks' => $marks, 'aliases' => $aliases];
     }
 
     private function readPackage(string $path, ?string $distributedFile, bool $production = false): array

@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'title' => 'Role permissions',
+    'intro' => 'Review and configure the actions available to each role.',
+    'matrix' => 'Access matrix',
+    'sysop' => 'SysOp permissions are fixed.',
+    'permission' => 'Permission',
+    'discard' => 'Discard changes',
+    'unavailable' => 'Unavailable',
+    'confirm_title' => 'Confirm permission changes',
+    'confirm_text' => 'The decision applies to accounts with the selected roles, including their open sessions.',
+    'confirm' => 'Confirm and save',
+    'enabled' => 'Enable',
+    'disabled' => 'Disable',
+    'unchanged' => 'The selection matches the current permissions.',
+    'stale' => 'Permissions changed while you were editing. Review the current matrix before saving again.',
+    'revision_required' => 'Open the current access matrix and confirm the selection with its revision to save permissions.',
+    'revision_invalid' => 'The permission revision is invalid. Open the matrix again to continue.',
+    'rows' => [
+        'own-subscriptions' => 'Manage own subscriptions',
+        'own-preferences' => 'Edit personal preferences',
+        'approve-users' => 'Review access requests',
+        'manage-catalog' => 'Manage brands and credits',
+        'manage-users' => 'Manage accounts',
+        'suspend-users' => 'Suspend and reactivate accounts',
+        'web-monitor' => 'View web monitor',
+        'audit-operations' => 'View and export audit log',
+        'approval-policy' => 'Configure registration and approval',
+        'manage-ranks' => 'Manage role permissions',
+    ],
+];

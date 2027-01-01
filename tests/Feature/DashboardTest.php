@@ -1,10 +1,13 @@
 <?php
 
+/* Nota de aprendizaje. Comprueba las series del Resumen y las fechas que muestra la lista privada. */
+
 namespace Tests\Feature;
 
 use App\Models\ExpenseCategory;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Services\SubscriptionOverview;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -75,12 +78,15 @@ class DashboardTest extends TestCase
         $dashboard = $this->get('/dashboard?horizon=3')->assertOk()->assertDontSee('Contrato ajeno');
         $list = $this->get('/subscriptions')->assertOk()->assertDontSee('Contrato ajeno');
         $dashboardGroups = $dashboard->viewData('groups');
-        $listGroups = $list->viewData('overviewGroups');
+        // El cálculo de dos meses se prueba en su servicio. La lista conserva las fechas de sus filas.
+        $shortGroups = app(SubscriptionOverview::class)->forUser($owner, CarbonImmutable::now('Europe/Madrid')->startOfDay(), 2, null)['groups'];
         $this->assertSame(2300, $dashboardGroups['EUR']['total30']);
-        $this->assertSame(2300, $listGroups['EUR']['total30']);
+        $this->assertSame(2300, $shortGroups['EUR']['total30']);
         $this->assertSame(2300, $dashboardGroups['USD']['total30']);
-        $this->assertSame(2300, $listGroups['USD']['total30']);
-        $this->assertSame(['2027-01' => 0, '2027-02' => 0], $listGroups['EUR']['forecast']);
+        $this->assertSame(2300, $shortGroups['USD']['total30']);
+        $this->assertSame(['2027-01' => 0, '2027-02' => 0], $shortGroups['EUR']['forecast']);
+        $this->assertSame(['2027-03-01','2027-03-01','2027-03-02'], $list->viewData('renewalDates')
+            ->map(fn (CarbonImmutable $date) => $date->toDateString())->sort()->values()->all());
         $this->assertSame(['2027-01' => 0, '2027-02' => 0, '2027-03' => 4600], $dashboardGroups['EUR']['forecast']);
         $this->assertSame(['Último día', 'Otra divisa'], array_map(fn (array $row) => $row['item']->name, $dashboard->viewData('upcoming')));
     }
@@ -138,11 +144,15 @@ class DashboardTest extends TestCase
             foreach (['asc','desc'] as $dir) {
                 $args = compact('dir','sort') + ['q'=>'Fixture','currency'=>'EUR','status'=>'active'];
                 $rows = collect();
-                foreach ([1,2] as $page) {
-                    $list = $this->get(route('subscriptions.index',$args+['page'=>$page]))->assertOk()
+                // Recorre todas las páginas del listado aunque cambie la capacidad de cada una.
+                $url = route('subscriptions.index', $args);
+                do {
+                    $list = $this->get($url)->assertOk()
                         ->assertSee('aria-sort="'.$dir.'ending"',false);
-                    $rows = $rows->concat($list->viewData('items')->pluck('name'));
-                }
+                    $items = $list->viewData('items');
+                    $rows = $rows->concat($items->pluck('name'));
+                    $url = $items->nextPageUrl();
+                } while ($url !== null);
                 $csv = $this->get(route('subscriptions.export',$args))->assertOk()->streamedContent();
                 $this->assertCount(27,$rows->unique());
                 $this->assertSame($rows->all(), collect(explode("\n",trim($csv)))->skip(1)->map(fn($line)=>str_getcsv($line,',','"','')[0])->values()->all());

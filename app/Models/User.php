@@ -54,7 +54,9 @@ class User extends Authenticatable implements MustVerifyEmail, HasLocalePreferen
 
     public function hasAccessPermission(string $permission): bool
     {
+        // Una concesión almacenada solo es efectiva dentro de los límites del rango.
         return $this->status === AccountStatus::Active && $this->hasVerifiedEmail()
+            && in_array($permission, $this->rank->permissions(), true)
             && DB::table('role_permissions')->where([
                 'role_code' => $this->rank->value,
                 'permission_code' => $permission,

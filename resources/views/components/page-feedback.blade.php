@@ -1,9 +1,16 @@
+{{-- Los avisos persistentes se anuncian al recibir la respuesta del servidor. --}}
 @if (session('status'))
-    <div class="notice notice-success" role="status">{{ session('status') }}</div>
+    <div class="notice nova-component nova-notice notice-success" data-toast>
+        <x-ui-icon name="circle-check" :size="18" />
+        <span role="status">{{ session('status') }}</span>
+        <x-ui-button :icon-only="true" variant="ghost" data-dismiss-toast hidden aria-label="{{ __('v2.close') }}">
+            <x-ui-icon name="x" :size="17" />
+        </x-ui-button>
+    </div>
 @endif
 @foreach (['error', 'warning', 'info'] as $level)
     @if (is_string(session($level)) && session($level) !== '')
-        <div class="notice notice-{{ $level }}" role="{{ $level === 'error' ? 'alert' : 'status' }}">{{ session($level) }}</div>
+        <div class="notice nova-component nova-notice notice-{{ $level }}" role="{{ $level === 'error' ? 'alert' : 'status' }}">{{ session($level) }}</div>
     @endif
 @endforeach
 @if ($target = session('feedback_target'))

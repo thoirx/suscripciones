@@ -1,0 +1,75 @@
+/* Cuadrícula y ficha de marcas.html, sobre los controles compartidos de Nova. */
+@scope (.nova-admin-brands) {
+    .adm-brands {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px; padding: 2px var(--pad) var(--pad);
+    }
+    .adm-brand {
+        display: flex; align-items: center; gap: 11px; min-width: 0; width: 100%; text-align: left;
+        padding: 17px; background: #151f2d; border: 1px solid #263549; border-radius: 14px;
+    }
+    .adm-brand:hover { background: #1b293c; border-color: #3a4b62; }
+    .adm-brand > :is(.logo,.adm-private-mark) { flex: none; }
+    .adm-private-mark { object-fit: contain; border-radius: 11px; background: #f7f9fc; }
+    .adm-private-mark:is(.adm-mark-netflix, .adm-mark-figma) { background: #050608; }
+    .adm-private-mark.adm-mark-spotify { background: #1ed760; }
+    .adm-logo-preview .adm-private-mark { background: none; border-radius: 7px; }
+    .adm-brand .adm-caption { margin-right: auto; }
+    .adm-toolbar select { width: auto; appearance: auto; background-image: none; padding-inline: 16px 7px; }
+    .adm-brand-switch {
+        display: block; position: relative; width: 40px; height: 23px;
+        border-radius: 20px; background: #2a384c;
+    }
+    .adm-brand-switch::before {
+        content: ""; position: absolute; width: 17px; height: 17px; border-radius: 50%;
+        top: 3px; left: 3px; background: #9babbe;
+    }
+    .adm-brand-switch[aria-checked='true'] { background: #59efc2; }
+    .adm-brand-switch[aria-checked='true']::before { left: 20px; background: #142a26; }
+    .adm-brand-switch:focus-visible { outline: 2px solid #59efc2; outline-offset: 3px; }
+    .adm-dialog dl { margin: 0; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; font-size: 13px; }
+    .adm-dialog dl div { display: flex; justify-content: space-between; gap: 13px; padding: 13px 15px; }
+    .adm-dialog dl div + div { border-top: 1px solid var(--line); }
+    .adm-dialog dt { color: var(--muted); flex: none; }
+    .adm-dialog dd { overflow-wrap: anywhere; text-align: right; font-weight: 590; margin: 0; }
+    .adm-brand > svg:last-child { color: var(--faint); flex: none; }
+    .adm-brand .badge, .adm-setting .badge { display: inline-flex; align-items: center; flex: none; border-radius: 30px; padding: 4px 9px; font-size: 11px; }
+    .badge.good { color: #59efc2; background: #42eab718; }
+    .badge.warn { color: #ffbd75; background: #ffbc7517; }
+    .adm-brand:focus-visible, .adm-batch-filter input:focus-visible, .adm-batch-choice input:focus-visible {
+        outline: 2px solid #59efc2; outline-offset: 3px;
+    }
+    .adm-brand-modal { width: min(515px, calc(100% - 24px)); }
+    .adm-logo-preview { display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+    .adm-logo-preview > span { display: grid; place-items: center; padding: 21px; background: #0c121c; }
+    .adm-logo-preview > span + span { background: #e9eef8; }
+    .adm-setting { justify-content: space-between; gap: 9px; }
+    .adm-batch-filter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .adm-batch-filter button { justify-self: start; }
+    .adm-batch-filter :is(input, select) { min-width: 0; width: 100%; min-height: 40px; }
+    .adm-batch-list { border: 0; padding: 0; margin: 0; max-height: 230px; overflow: auto; }
+    .adm-batch-list legend { padding: 0 0 8px; color: var(--muted); font-size: 12px; }
+    .adm-batch-choice { display: flex; align-items: start; gap: 8px; padding-block: 7px; color: var(--text); overflow-wrap: anywhere; }
+    .adm-batch-choice input { flex: none; }
+    @container adm (max-width: 980px) {
+        .adm-brand { padding: 14px; }
+    }
+    @container adm (max-width: 810px) {
+        .adm-brands { grid-template-columns: minmax(0, 1fr); }
+    }
+    @container adm (max-width: 320px) {
+        .adm-pagination > span { flex-basis: auto; }
+    }
+    @container adm (max-width: 480px) {
+        .adm-brands { padding-inline: 11px; }
+        .adm-brand { padding: 12px 10px; gap: 9px; }
+        .adm-brand :is(.logo,.adm-private-mark) { max-width: 36px; max-height: 36px; }
+        .adm-brand > svg:last-child { display: none; }
+        .adm-batch-filter { grid-template-columns: minmax(0, 1fr); }
+    }
+}
+.nova-brand-versions :is(dt,dd) { overflow-wrap: anywhere; }
+.nova-brand-versions details + details { border-top: 1px solid var(--line); padding-block-start: 10px; margin-block-start: 10px; }
+.nova-brand-versions summary { cursor: pointer; }
+.nova-brand-history li + li { border-top: 1px solid var(--line); margin-block-start: 9px; padding-block-start: 9px; }
+.nova-brand-history time { color: var(--muted); font-size: 12px; }

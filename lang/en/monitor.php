@@ -1,0 +1,37 @@
+<?php
+
+/* Textos del monitor y sus estados de cobertura. Mantener el mismo contrato en ES y EN. */
+return [
+    'title'=>'Web monitor', 'navigation'=>'Monitoring', 'description'=>'Traffic, performance and platform availability.',
+    'period'=>'Period', 'current'=>'Current period', 'previous'=>'Previous', 'refresh'=>'Refresh',
+    'automatic'=>'Automatic', 'paused'=>'Automatic refresh paused', 'polling'=>'Refreshing every 10 s',
+    'updated'=>'Data refreshed', 'retry'=>'Refresh failed. The last reading remains visible.',
+    'permission_changed'=>'Access to the monitor is no longer available.', 'checked'=>'Last checked',
+    'platform'=>'Platform data', 'queue_incidents'=>'Queue incidents',
+    'traffic_notes'=>'Requests recorded for covered route names. Periods without a signal are left blank.',
+    'comparison_note'=>'The change requires complete HTTP coverage in both windows and a nonzero baseline.',
+    'no_data'=>'No data', 'no_comparison'=>'Change unavailable', 'no_counter'=>'Not measured',
+    'views_note'=>'No visit or active-user counter is available.',
+    'state'=>['complete'=>'Complete coverage', 'incomplete'=>'Incomplete data', 'absent'=>'No HTTP signal'],
+    'metrics'=>['requests'=>'Requests', 'visits'=>'Visits', 'p95'=>'p95 latency', 'errors'=>'5xx errors'],
+    'system'=>'System status', 'external'=>'External availability', 'internal'=>'Internal signals',
+    'external_note'=>'A continuous external probe is unavailable. Internal heartbeats do not measure public availability.',
+    'signal'=>['ok'=>'Signal received', 'failed'=>'Observed failure', 'absent'=>'No signal'],
+    'services'=>['web'=>'Public site', 'laravel'=>'Laravel app', 'database'=>'MariaDB', 'smtp'=>'SMTP email', 'scheduler'=>'Scheduled jobs'],
+    'service_note'=>[
+        'laravel'=>'Last observed response from the local Laravel health check.',
+        'database'=>'Last recorded result of the MariaDB read check.',
+        'smtp'=>'Last recorded acceptance by the SMTP transport. Delivery to the recipient requires a separate check.',
+        'scheduler'=>'Last recorded scheduler heartbeat.',
+    ],
+    'vital_details'=>['LCP'=>'Main content loading', 'INP'=>'Interaction latency', 'CLS'=>'Visual stability'],
+    'vitals'=>'Web experience', 'samples'=>'Samples', 'percentile_note'=>'Observed :percentile, expressed as the upper histogram bound.',
+    'vital_note'=>'Samples from the sampled home page. Missing metrics remain unavailable.',
+    'routes'=>'Traffic by route', 'routes_note'=>'Requests and p95 latency by route name.',
+    'incidents'=>'Incidents', 'incidents_empty'=>'No HTTP incidents observed.', 'incidents_unavailable'=>'No HTTP incident data.',
+    'incident_errors'=>'Observed 5xx responses', 'incident_loss'=>'HTTP capture loss',
+    'incidents_note'=>'Alerts are grouped by period. They establish neither incident duration nor resolution.',
+    'responses'=>'HTTP responses',
+    'responses_text'=>[1=>'Informational', 2=>'Successful', 3=>'Redirects', 4=>'Request errors', 5=>'Server errors'],
+    'previous_value'=>'Previous: :value', 'percent_share'=>'Observed share of successful responses',
+];

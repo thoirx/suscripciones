@@ -1,11 +1,17 @@
 <?php
+/* Nota de aprendizaje.
+ * Verifica que las categorías se agregan por identidad persistida aunque compartan una
+ * etiqueta visible.
+ */
 
 namespace Tests\Feature;
 
 use App\Models\ExpenseCategory;
 use App\Models\Subscription;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class DashboardCategoryIdentityTest extends TestCase
@@ -52,6 +58,61 @@ class DashboardCategoryIdentityTest extends TestCase
         $this->get('/subscriptions/'.$first->id)->assertForbidden();
     }
 
+    /** Dos filas deben sumar el total de su categoría sin cambiar sus cobros anuales. */
+    #[DataProvider('monthlyCases')]
+    public function test_monthly_category_entries_add_up_to_the_displayed_total(
+        string $locale,
+        int $annual,
+        int $total,
+        array $rounded,
+        string $totalLabel,
+    ): void {
+        $this->travelTo(CarbonImmutable::parse('2030-01-01 12:00:00', 'UTC'));
+        $owner = $this->account($locale);
+        $other = $this->account($locale === 'es' ? 'en' : 'es');
+        $category = ExpenseCategory::create(['user_id' => $owner->id, 'name' => 'Private homonym']);
+        $secondCategory = ExpenseCategory::create(['user_id' => $owner->id, 'name' => 'Second category']);
+        $foreign = ExpenseCategory::create(['user_id' => $other->id, 'name' => 'Private homonym']);
+        $first = $this->item($owner, $category, 'First GBP member', 'GBP', $annual, 'year');
+        $second = $this->item($owner, $category, 'Second GBP member', 'GBP', $annual, 'year');
+        $this->item($owner, $category, 'USD member', 'USD', $annual, 'year');
+        $this->item($owner, $secondCategory, 'Other category member', 'GBP', 1201);
+        $this->item($other, $foreign, 'Foreign GBP member', 'GBP', $annual, 'year');
+
+        $this->actingAs($owner)->withSession(['auth_version' => 0]);
+        $response = $this->get('/dashboard?currency=GBP&horizon=3')->assertOk()
+            ->assertSee($totalLabel)->assertDontSee('USD member')->assertDontSee('Foreign GBP member');
+        $groups = $response->viewData('groups');
+        $this->assertSame(['GBP'], array_keys($groups));
+        $categories = $groups['GBP']['categories'];
+        $this->assertSame([$category->id, $secondCategory->id], array_keys($categories));
+        $this->assertSame(1201, $categories[$secondCategory->id]['amount']);
+        $row = $categories[$category->id];
+
+        $this->assertSame($total, $row['amount']);
+        $amounts = array_column($row['entries'], 'amount');
+        $this->assertSame($total, array_sum($amounts), 'La suma de las filas visibles debe coincidir con el total.');
+        $this->assertSame($rounded, $amounts);
+        $this->assertSame([$first->id, $second->id], array_map(fn (array $entry) => $entry['item']->id, $row['entries']));
+
+        // La previsión usa los cobros originales y conserva las cuotas persistidas.
+        $this->assertSame(2 * $annual + 1201, $groups['GBP']['forecast']['2030-01']);
+        $this->assertSame($annual, $first->fresh()->amount_minor);
+        $this->assertSame($annual, $second->fresh()->amount_minor);
+        $this->actingAs($other)->get('/subscriptions/'.$first->id)->assertForbidden();
+    }
+
+    /** Repite los dos redondeos del hallazgo y sus equivalentes enteros en los dos idiomas. */
+    public static function monthlyCases(): array
+    {
+        return [
+            'ES, restos' => ['es', 12006, 2001, [1001, 1000], '20,01 £'],
+            'EN, restos' => ['en', 24006, 4001, [2001, 2000], '£40.01'],
+            'ES, exacto' => ['es', 12000, 2000, [1000, 1000], '20,00 £'],
+            'EN, exacto' => ['en', 24000, 4000, [2000, 2000], '£40.00'],
+        ];
+    }
+
     private function account(string $locale): User
     {
         $user=User::factory()->create();
@@ -60,11 +121,11 @@ class DashboardCategoryIdentityTest extends TestCase
         return $user;
     }
 
-    private function item(User $user, ExpenseCategory $category, string $name, string $currency): Subscription
+    private function item(User $user, ExpenseCategory $category, string $name, string $currency, int $amount = 1200, string $unit = 'month'): Subscription
     {
         $item=new Subscription([
-            'name'=>$name,'expense_category_id'=>$category->id,'amount_minor'=>1200,'currency'=>$currency,
-            'start_date'=>'2025-01-01','anchor_date'=>'2025-01-01','frequency_unit'=>'month',
+            'name'=>$name,'expense_category_id'=>$category->id,'amount_minor'=>$amount,'currency'=>$currency,
+            'start_date'=>'2025-01-01','anchor_date'=>'2025-01-01','frequency_unit'=>$unit,
             'frequency_interval'=>1,'auto_renew'=>true,'status'=>'active',
         ]);
         $item->user_id=$user->id;

@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Define los rangos y el máximo de capacidades que pueden ejercer. Operaciones requiere una concesión específica. */
+
 namespace App\Enums;
 
 enum Rank: string
@@ -32,7 +34,7 @@ enum Rank: string
             self::User, self::Premium => [],
             self::Moderator => ['manage-users', 'suspend-users'],
             self::Administrator => ['manage-users', 'suspend-users', 'approve-users', 'approval-policy', 'manage-catalog'],
-            self::SysOp => ['manage-users', 'suspend-users', 'approve-users', 'approval-policy', 'manage-catalog', 'manage-ranks'],
+            self::SysOp => ['manage-users', 'suspend-users', 'approve-users', 'approval-policy', 'manage-catalog', 'manage-ranks', 'operate-jobs'],
         };
     }
 }

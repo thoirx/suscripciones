@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. La administración consulta y modera versiones bajo el permiso de gestión de catálogo. */
+
 namespace App\Http\Controllers;
 
 use App\Models\CatalogCategory;
@@ -7,10 +9,12 @@ use App\Models\CatalogLogo;
 use App\Models\CatalogService;
 use App\Services\AccessAudit;
 use App\Services\CatalogLogos;
+use App\Support\CatalogOrder;
 use App\Support\ReadCatalogPng;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,35 +23,53 @@ class ManageCatalogController extends Controller
 {
     private const SLUG = 'regex:/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/D';
 
+    /** Proyecta el catálogo y su visibilidad efectiva. El lote se consulta solo al abrir su revisión. */
     public function index(Request $request): View
     {
+        $states = ['approved', 'pending', 'withdrawn', 'superseded', 'rejected'];
         $filters = $request->validate([
-            'logo_status' => ['nullable', Rule::in(['approved', 'pending', 'withdrawn', 'superseded'])],
+            'logo_status' => ['nullable', Rule::in($states)],
+            'visibility' => ['nullable', Rule::in(['visible', 'hidden'])],
             'category' => ['nullable', 'integer', Rule::exists('catalog_categories', 'id')],
             'q' => ['nullable', 'string', 'max:120'],
+            'review' => ['nullable', 'boolean'],
         ]);
         $status = $filters['logo_status'] ?? ($request->boolean('pending') ? 'pending' : null);
+        $visibility = $filters['visibility'] ?? null;
         $category = $filters['category'] ?? null;
         $search = trim($filters['q'] ?? '');
         $pattern = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_strtolower($search)).'%';
-        $visibleStates = $status ? [$status] : ['approved', 'pending', 'withdrawn', 'superseded'];
+        $catalog = CatalogService::query()->with('category')->get();
+        $needle = CatalogService::searchKey($search);
+        $aliasIds = $search === '' ? [] : $catalog->filter(fn (CatalogService $item) => $item->matchesAlias($needle))->modelKeys();
+        $visible = $catalog->filter(fn (CatalogService $item) => $item->hasPublishedLogo())->modelKeys();
+        $query = CatalogService::query()->with('category')
+            ->when($status, fn ($services) => $services->whereHas('logoVersions', fn ($versions) => $versions->where('status', $status)))
+            ->when($status === 'approved', fn ($services) => $services->available()->whereNotNull('logo_approved_at'))
+            ->when($visibility === 'visible', fn ($services) => $services->whereKey($visible))
+            ->when($visibility === 'hidden', fn ($services) => $services->whereNotIn('id', $visible))
+            ->when($category, fn ($services) => $services->where('catalog_category_id', $category))
+            ->when($search !== '', fn ($services) => $services->where(fn ($matches) => $matches
+                ->whereRaw("LOWER(name) LIKE ? ESCAPE '!'", [$pattern])
+                ->orWhereRaw("LOWER(slug) LIKE ? ESCAPE '!'", [$pattern])
+                ->orWhereIn('id', $aliasIds)));
+        $review = $request->boolean('review');
+        $versionServiceIds = $review || $status || $search !== '' ? (clone $query)->pluck('id') : [];
+        $versions = CatalogLogo::query()->with('service')->whereIn('catalog_service_id', $versionServiceIds)
+            ->whereIn('status', $status ? [$status] : ['approved','pending','withdrawn','superseded'])
+            ->orderBy('catalog_service_id')->latest('id')->get();
 
         return view('admin.catalog', [
             'categories' => CatalogCategory::orderBy('sort_order')->get(),
-            'logoStatus' => $status,
-            'categoryFilter' => $category,
-            'search' => $search,
-            'services' => \App\Support\CatalogOrder::apply(CatalogService::query())->with([
-                'category',
-                'logoVersions' => fn ($query) => $query->whereIn('status', $visibleStates)->latest('id'),
-            ])
-                ->when($status, fn ($query) => $query->whereHas('logoVersions', fn ($versions) => $versions->where('status', $status)))
-                ->when($status === 'approved', fn ($query) => $query->available()->whereNotNull('logo_approved_at'))
-                ->when($category, fn ($query) => $query->where('catalog_category_id', $category))
-                ->when($search !== '', fn ($query) => $query->where(fn ($services) => $services
-                    ->whereRaw("LOWER(name) LIKE ? ESCAPE '!'", [$pattern])
-                    ->orWhereRaw("LOWER(slug) LIKE ? ESCAPE '!'", [$pattern])))
-                ->paginate(150)->withQueryString(),
+            'logoStatus' => $status, 'states' => $states,
+            'categoryFilter' => $category, 'visibility' => $visibility, 'search' => $search,
+            'totalServices' => $catalog->count(), 'visible' => array_fill_keys($visible, true),
+            // La tarjeta de administración puede previsualizar la primera versión privada. Su URL conserva el mismo permiso.
+            'services' => CatalogOrder::apply($query, popularFirst: false)->with([
+                'logoVersions' => fn ($logos) => $logos->oldest('id')->limit(1),
+                'approvedLogo',
+            ])->paginate(10)->withQueryString(),
+            'review' => $review, 'batchVersions' => $versions,
         ]);
     }
 
@@ -112,12 +134,17 @@ class ManageCatalogController extends Controller
         return to_route('admin.services.index')->with('status', __('catalog.saved'));
     }
 
-    public function edit(CatalogService $service): View
+    public function edit(CatalogService $service, CatalogLogos $moderation): View
     {
+        $service->load('category');
+        $versions = $service->logoVersions()->latest('id')->get();
+
         return view('admin.catalog-service', [
-            'service'=>$service->load('category'),
-            'categories'=>CatalogCategory::orderBy('sort_order')->get(),
-            'logos'=>$service->logoVersions()->latest('id')->get(),
+            'service'=>$service, 'categories'=>CatalogCategory::orderBy('sort_order')->get(), 'logos'=>$versions,
+            'reviewHistory'=>$moderation->reviewHistory($versions->modelKeys()),
+            'publicationDecisions'=>$versions->mapWithKeys(fn (CatalogLogo $version) => [
+                $version->id => $moderation->reviewDestinations($service, $version),
+            ]),
         ]);
     }
 
@@ -144,6 +171,29 @@ class ManageCatalogController extends Controller
         },3);
 
         return to_route('admin.services.edit',$service)->with('status', __('catalog.saved'));
+    }
+
+    /** La ficha rápida cambia una categoría sin copiar el nombre ni la disponibilidad que vio el operador. */
+    public function updateCategory(Request $request, CatalogService $service): RedirectResponse
+    {
+        DB::transaction(function () use ($request, $service): void {
+            $this->lockImport();
+            $existing = CatalogService::query()->lockForUpdate()->findOrFail($service->id);
+            $data = Validator::make($request->request->all(), [
+                'catalog_category_id' => ['required', 'integer', Rule::exists('catalog_categories', 'id')],
+            ])->validate();
+
+            // La decisión solo afecta esta columna. La fila bloqueada aporta los demás datos del evento.
+            $previous = (int) $existing->catalog_category_id;
+            $existing->update(['catalog_category_id' => (int) $data['catalog_category_id']]);
+            app(AccessAudit::class)->record($request->user(), 'catalog.service.save', 'catalog_service', $existing->id, [
+                'slug' => $existing->slug, 'active' => $existing->active,
+                'previous_catalog_category_id' => $previous,
+                'catalog_category_id' => $existing->catalog_category_id,
+            ]);
+        }, 3);
+
+        return to_route('admin.services.edit', $service)->with('status', __('catalog.saved'));
     }
 
     public function upload(Request $request, CatalogService $service, ReadCatalogPng $reader, CatalogLogos $logos): RedirectResponse
@@ -229,7 +279,8 @@ class ManageCatalogController extends Controller
         }, $data['selection']);
         $logos->applySelection($selection, $request->user(), $data['operation'], $data['reference']);
 
-        return to_route('admin.services.index')->with('status', trans_choice('catalog.logo_batch_saved', count($selection)));
+        return to_route('admin.services.index', $request->query('review') === '1' ? ['review'=>1] : [])
+            ->with('status', trans_choice('catalog.logo_batch_saved', count($selection)));
     }
 
     public function logo(CatalogService $service): Response

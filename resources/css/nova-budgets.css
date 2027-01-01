@@ -1,0 +1,174 @@
+/* Conserva la tarjeta de análisis y el formulario de perfil de la maqueta Nova. */
+.nova-budget-analytics,
+.nova-budget-profile {
+  --line: #243040;
+  --alt: #182331;
+  --panel: #111925;
+  --pad: 24px;
+}
+.nova-budget-analytics .h-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.nova-budget-analytics .h-target {
+  grid-column: 2;
+  min-width: 0;
+  padding: var(--pad);
+  background: radial-gradient(ellipse at top right, #18473f, transparent 70%), #102429;
+  border-color: #264942;
+}
+.nova-budget-analytics .h-target .between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.nova-budget-analytics .h-target .h-tag {
+  display: grid;
+  flex: none;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  background: #59efc221;
+  color: #59efc2;
+  border-radius: 10px;
+}
+.nova-budget-analytics .h-target-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  color: #a6c5bf;
+  margin-top: 18px;
+}
+.nova-budget-analytics .h-target-amount strong {
+  font: 800 clamp(23px, 2.1vw, 36px) var(--title);
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+.nova-budget-analytics .h-progress,
+.nova-budget-profile progress {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  --progress: #59efc2;
+  --track: #2c4a4b;
+  accent-color: var(--progress);
+}
+.nova-budget-analytics .h-progress { height: 9px; margin: 15px 0 10px; }
+.nova-budget-profile progress { height: 8px; margin: 6px 0; --track: var(--alt); }
+.nova-budget-analytics .budget-over,
+.nova-budget-profile .budget-over progress { --progress: #ff9aab; }
+.nova-budget-analytics .h-target .h-tag.budget-over { color: #ff9aab; background: #ff9aab21; }
+:is(.nova-budget-profile,.nova-budget-analytics) progress::-webkit-progress-bar { background: var(--track); }
+:is(.nova-budget-profile,.nova-budget-analytics) progress::-webkit-progress-value { background: var(--progress); border-radius: 12px; }
+:is(.nova-budget-profile,.nova-budget-analytics) progress::-moz-progress-bar { background: var(--progress); border-radius: 12px; }
+.nova-budget-analytics .h-target > .between:last-child,
+.nova-budget-analytics .budget-neutral { font-size: 13px; color: var(--muted); }
+.nova-budget-analytics .h-target > .between:last-child b { color: var(--text); }
+.nova-budget-analytics .budget-neutral { margin-top: 12px; }
+.nova-budget-analytics #h-currency { width: auto; min-height: 42px; }
+.budget-dialog-form { display: grid; gap: 12px; min-width: 0; }
+.budget-dialog-form label { font-weight: 600; }
+.budget-dialog-form .bt { justify-self: start; }
+
+.nova-budget-profile .ac-profile {
+  display: grid;
+  grid-template-columns: clamp(265px, 28%, 340px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+.nova-budget-profile .ac-user { overflow: hidden; text-align: center; }
+.nova-budget-profile .ac-cover {
+  background: linear-gradient(120deg, #1d3053, #12413f);
+  height: 104px;
+  position: relative;
+  margin-bottom: 50px;
+}
+.nova-budget-profile .ac-cover svg { display: block; width: 100%; height: 100%; }
+.nova-budget-profile .ac-cover span {
+  position: absolute;
+  left: 50%;
+  bottom: -38px;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #2c7060, #133b3c 75%);
+  border: 5px solid var(--panel);
+  border-radius: 50%;
+  color: #96ffda;
+  font: 800 26px/1 var(--title);
+}
+.nova-budget-profile .ac-user h2 {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+  padding-inline: 12px;
+  margin: 0 0 4px;
+}
+.nova-budget-profile .ac-user small { color: var(--muted); overflow-wrap: anywhere; }
+.nova-budget-profile .ac-tags { display: flex; justify-content: center; gap: 6px; margin: 15px 0 22px; }
+.nova-budget-profile .ac-tabs {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding: 14px;
+}
+.nova-budget-profile .ac-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.nova-budget-profile .ac-tabs a svg:last-child { margin-left: auto; }
+.nova-budget-profile .ac-tabs a[aria-current] { background: #59efc215; color: #59efc2; }
+.nova-budget-profile .ac-box { padding: var(--pad); }
+.nova-budget-profile .ac-box > p { color: var(--muted); margin: 9px 0 22px; line-height: 1.6; max-width: 70ch; }
+.nova-budget-profile .ac-money { display: flex; align-items: center; gap: 8%; padding-block: 16px; }
+.nova-budget-profile .ac-money + .ac-money { border-top: 1px solid var(--line); }
+.nova-budget-profile .ac-money label {
+  display: grid;
+  width: 42%;
+  gap: 8px;
+  font-weight: 550;
+  min-width: 0;
+  font-size: 13px;
+}
+.nova-budget-profile .ac-money label input { width: 100%; font-size: 14px; font-weight: 450; }
+.nova-budget-profile .ac-progress { flex: 1; min-width: 0; }
+.nova-budget-profile .ac-progress div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; font-size: 14px; }
+.nova-budget-profile .ac-progress span { color: #59efc2; font-size: 12px; }
+.nova-budget-profile .ac-progress small { color: var(--muted); }
+.nova-budget-profile .ac-progress.budget-over :is(span, small) { color: #ff9aab; }
+.nova-budget-profile .ac-bottom { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 20px; }
+
+@media (max-width: 880px) {
+  .nova-budget-analytics .h-grid { grid-template-columns: minmax(0, 1fr); }
+  .nova-budget-analytics .h-target { grid-column: 1; }
+}
+/* El perfil se apila también cuando el lateral de escritorio reduce el ancho a 1024 px. */
+@media (min-width: 1001px) and (max-width: 1120px), (max-width: 831px) {
+  .nova-budget-profile .ac-profile { grid-template-columns: minmax(0, 1fr); }
+  .nova-budget-profile .ac-cover { display: none; }
+  .nova-budget-profile .ac-user h2 { margin-top: 16px; }
+  .nova-budget-profile .ac-tags { margin-block: 8px 14px; }
+  .nova-budget-profile .ac-tabs { display: flex; justify-content: center; padding: 9px; flex-wrap: wrap; }
+  .nova-budget-profile .ac-tabs a { padding: 10px; justify-content: center; gap: 7px; }
+  .nova-budget-profile .ac-tabs a svg:last-child { display: none; }
+}
+@media (max-width: 560px) {
+  .nova-budget-analytics, .nova-budget-profile { --pad: 17px; }
+  .nova-budget-profile .ac-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nova-budget-profile .ac-money { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .nova-budget-profile .ac-money label { width: 100%; }
+  .nova-budget-profile .ac-money label input { font-size: 16px; }
+  .nova-budget-profile .ac-bottom { flex-wrap: wrap; }
+  .nova-budget-analytics .h-target .h-tag { width: 28px; height: 28px; }
+}

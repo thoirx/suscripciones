@@ -1,0 +1,80 @@
+/* Nota de aprendizaje. Traslada las superficies de búsqueda y campana del original.
+   El diálogo usa su tamaño común de Nova. Las variantes se limitan a estos resultados. */
+.z-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid #394858;
+  border-radius: 11px;
+  background: #0b121c;
+  margin-bottom: 10px;
+}
+.z-find:focus-within { outline: 2px solid #59efc2; outline-offset: 2px; }
+.z-find input[type='search'] {
+  background: none;
+  border: none;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  outline: 0;
+  box-shadow: none;
+}
+.z-results {
+  max-height: 50vh;
+  overflow: auto;
+  min-height: 100px;
+  scroll-padding: 6px;
+}
+.z-results h4 {
+  margin: 15px 11px 7px;
+  font: 600 11px Inter, sans-serif;
+  color: #7d8fa8;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.z-result-message {
+  margin: 0;
+  padding: 12px;
+  color: #9baac0;
+}
+:is(.z-results, .z-inbox-preview) .z-opt small {
+  display: block;
+  color: #9baac0;
+  font-size: 12px;
+  font-weight: 450;
+  margin-top: 3px;
+}
+:is(.z-results, .z-inbox-preview) .z-opt :is(svg,.logo) { flex-shrink: 0; }
+:is(.z-results, .z-inbox-preview) .z-opt:focus-visible { outline-offset: -2px; }
+.z-result-arrow { margin-left: auto; }
+.z-inbox-preview[aria-labelledby] {
+  --shadow: 0 16px 48px #02050857;
+  z-index: 55;
+  top: calc(var(--top) - 6px);
+  right: var(--edge);
+}
+.z-inbox-preview h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px;
+}
+.z-inbox-preview h3 .z-count { margin-left: 0; }
+.z-inbox-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 11px 8px 6px;
+  font-size: 13px;
+  font-weight: 620;
+  color: #59efc2;
+}
+.z-inbox-link:hover { color: white; }
+.nova-shell [data-delivery-id] { scroll-margin-top: calc(var(--top) + 10px); }
+
+@media (max-width: 720px) {
+  .z-inbox-preview[aria-labelledby] { right: 12px; }
+  .z-find input[type='search'] { font-size: 16px; }
+}

@@ -1,7 +1,18 @@
 <?php
 
 return [
-    'intro' => 'Consulta tus renovaciones mes a mes.',
+    // Los rótulos separan pendientes, fechas inferidas y el primer pago declarado.
+    'agenda' => 'Agenda del mes',
+    'views' => 'Vistas del calendario',
+    'active_filters' => 'Filtros activos',
+    'estimate' => 'Estimación anterior',
+    'payment' => 'Pago registrado',
+    'amount_unknown' => 'Importe no conservado',
+    'show_past' => 'Ver fechas anteriores (:count)',
+    'past_note' => 'Las fechas anteriores en azul son estimaciones. El total solo incluye renovaciones futuras.',
+    'past_note_with_payment' => 'Las fechas anteriores en azul son estimaciones. Los pagos registrados se indican por separado. El total solo incluye renovaciones futuras.',
+    'event_count' => '{0} Sin eventos|{1} :count evento|[2,*] :count eventos',
+    'intro' => 'Consulta las fechas y los importes de tus renovaciones.',
     'service' => 'Servicio',
     'month_count' => 'Renovaciones previstas del mes',
     'charges' => '{1} :count renovación|[2,*] :count renovaciones',

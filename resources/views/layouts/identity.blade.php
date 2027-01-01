@@ -1,33 +1,24 @@
-@extends('layouts.app')
+@extends('public.shell')
 
-@section('layout', 'identity')
+@section('public-identity', request()->routeIs('login') ? 'login' : 'auth')
 
-@section('identity')
-    <div class="auth">
-        <section class="authArt" aria-label="ZanevSpace">
-            <x-brand-logo  />
-            @php
-                $marks = \Illuminate\Support\Facades\Schema::hasTable('catalog_services')
-                    ? \App\Models\CatalogService::available()->with('category')->whereIn('slug', ['netflix','spotify','figma','chatgpt','disney-plus','github','prime-video','google-one'])->get()->keyBy('slug')
-                    : [];
-            @endphp
-            <x-brand-orbit :marks="$marks" />
-            <div>
-                <h2>{{ __('account.identity_heading') }}<br><em>{{ __('account.identity_heading_end') }}</em></h2>
-
-            </div>
+@section('public.content')
+    {{-- Comparte la cabecera pública, el arte y la tarjeta con los seis estados de identidad. --}}
+    @php
+        $examples = \App\Http\Controllers\HomeController::EXAMPLES;
+        $marks = \Illuminate\Support\Facades\Schema::hasTable('catalog_services')
+            ? \App\Models\CatalogService::available()->with('category')->whereIn('slug', array_keys($examples))->get()->keyBy('slug')
+            : collect();
+        $total = array_sum(array_column($examples, 'amount'));
+    @endphp
+    <div class="pub-authbody pub-limit">
+        <div class="pub-authart">
+            @include('public.orbit', ['decoration' => true])
+            <h2>{{ __('nova-public.identity.art_title') }}</h2>
+            <p>{{ __('nova-public.identity.art_copy') }}</p>
+        </div>
+        <section class="pub-authcard" aria-labelledby="identity-title">
+            @yield('identity-content')
         </section>
-        <main id="main" class="authSide" tabindex="-1">
-            <div class="authbar">
-                    <x-brand-logo />
-                    <a href="{{ route('home') }}" class="more">{{ __('fintech.webhome') }} <x-ui-icon name="arrow-up-right" :size="14"/></a>
-                    <x-locale-selector compact />
-
-            </div>
-            <div class="authCard">
-                <x-page-feedback />
-                @yield('identity-content')
-            </div>
-        </main>
     </div>
 @endsection

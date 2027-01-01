@@ -1,0 +1,29 @@
+/* Conserva las tres tarjetas, las cinco filas con interruptor y la botonera del original. */
+@scope (.nova-admin-settings) {
+    .page-head h1 { font-size: clamp(28px, 2.3vw, 39px); letter-spacing: -.047em; }
+    .adm-head { margin-bottom: 18px; }
+    .adm-setting { padding-block: 16px; gap: 20px; }
+    .adm-setting .adm-caption { margin-right: auto; }
+    .adm-setting + .adm-setting { border-top: 1px solid var(--line); }
+    .adm-field { display: grid; gap: 7px; color: var(--muted); font-size: 13px; font-weight: 550; min-width: 0; }
+    .adm-field + .adm-field { margin-top: 13px; }
+    .adm-field select {
+        width: 100%; color: var(--text); font-weight: 470;
+        appearance: auto; background-image: none; padding-inline: 16px 5px;
+    }
+    .adm-form-end { justify-content: flex-end; flex-wrap: wrap; }
+    .adm-stack > .adm-form-end { justify-content: space-between; }
+    .adm-btn { min-height: 42px; padding: 10px 16px; }
+    .adm-btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+    .adm-btn.ghost:hover { background: #223246; color: var(--text); }
+    .adm-btn.primary {
+        font-weight: 750; color: #05251f; background: linear-gradient(115deg, #69f3ce, #40dfb6);
+        border-color: #90fce034; box-shadow: 0 3px 16px #2ce3b312, inset 0 1px #ffffff38;
+    }
+    .adm-btn.primary:hover { background: #81ffda; color: #06251f; border-color: #9bffe6; }
+    .adm-btn:focus-visible, .adm-field select:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    @container adm (max-width: 480px) {
+        .adm-setting { padding-block: 13px; }
+        .adm-form-end .adm-btn { flex-shrink: 1; }
+    }
+}

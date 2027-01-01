@@ -1,0 +1,81 @@
+/* Nota de aprendizaje. Limita el alcance de la adaptación de la tabla y los diálogos a Operaciones. */
+/* Conserva las secciones y la tabla adaptable de operaciones.html dentro de su propia página. */
+@scope (.nova-operations) {
+    .adm-caption h2 { font-size: 15px; }
+    .adm-toolbar { padding: 19px var(--pad); gap: 12px; flex-wrap: wrap; }
+    .adm-delivery { flex-wrap: wrap; gap: 16px 26px; }
+    .adm-delivery > div { flex: 1 1 247px; }
+    .adm-track { height: 10px; margin-bottom: 9px; border-radius: 9px; background: var(--amber); overflow: hidden; }
+    .adm-track span { display: block; height: 100%; background: var(--mint); border-radius: 9px; }
+    .adm-scroll { max-width: 100%; overflow: auto; border-radius: 0 0 var(--radius) var(--radius); }
+    .adm-table { width: 100%; border-collapse: collapse; color: var(--muted); font-size: 13px; }
+    .adm-table :is(td, th) { text-align: left; padding: 14px 12px; vertical-align: middle; font-weight: 450; }
+    .adm-table tr > :first-child { padding-left: var(--pad); }
+    .adm-table tr > :last-child { padding-right: var(--pad); text-align: right; }
+    .adm-table thead th { color: #acbbd0; background: #172231; font-size: 12px; font-weight: 600; white-space: nowrap; padding-block: 12px; }
+    .adm-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+    .adm-table tbody tr:hover { background: #172130; }
+    .adm-table b { font-weight: 600; color: var(--text); }
+    .operations-state { display: inline-flex; align-items: center; border-radius: 30px; padding: 4px 9px; font-size: 11px; }
+    .operations-state.good { color: #59efc2; background: #42eab718; }
+    .operations-state.warn { color: #ffbd75; background: #ffbc7517; }
+    .operations-state.bad { color: #ff8394; background: #ff839419; }
+    .operations-state.neutral { color: #acbbd0; background: #263347; }
+    button.operations-state { min-height: 24px; }
+    .adm-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        min-height: 42px; padding: 9px 13px; border: 1px solid #29374a; border-radius: 10px;
+        background: #172231; color: #e8f1fd; font: 600 13px/1.25 Inter, sans-serif;
+    }
+    .adm-btn.small { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+    .adm-btn:hover:not(:disabled) { background: #223246; }
+    .adm-btn:disabled { opacity: .48; }
+    :is(.adm-btn, .adm-link, .operations-state, .operations-confirm input):focus-visible { outline: 2px solid #59efc2; outline-offset: 3px; }
+    .operations-feedback { margin-bottom: var(--gap); color: var(--text); }
+    .operations-confirm, .operations-counts, .operations-history { display: grid; gap: 13px; }
+    .operations-confirm label { display: flex; align-items: center; gap: 10px; }
+    .operations-confirm input { accent-color: var(--mint); }
+    .operations-confirm button { justify-self: end; }
+    .operations-counts { margin-top: 14px; }
+    .operations-counts div { display: flex; justify-content: space-between; gap: 10px; }
+    .operations-history li { padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+    .operations-history time { display: block; }
+    @container adm (max-width: 980px) {
+        .adm-summary > div { gap: 12px; padding: 17px; }
+        .adm-summary .adm-icon { width: 37px; height: 37px; }
+    }
+    @container adm (max-width: 810px) {
+        .adm-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .adm-summary > div:nth-child(3):last-child { grid-column: 1 / -1; }
+        .adm-table :is(td, th) { padding-inline: 10px; }
+    }
+    /* Los encabezados quedan disponibles al lector de pantalla en las filas agrupadas. */
+    @container adm (max-width: 680px) {
+        .adm-table, .adm-table tbody { display: block; }
+        .adm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .adm-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) minmax(0, .4fr) minmax(0, 1.25fr); gap: 12px 9px; align-items: center; padding: 16px var(--pad); border-top: 1px solid var(--line); }
+        .adm-table tr > td, .adm-table tbody tr + tr > td { border: 0; padding: 0; font-size: 12px; }
+        .adm-table tr > :is(td:first-child, td:last-child) { padding-inline: 0; }
+        .adm-table tr > td:first-child { grid-column: 1 / 4; grid-row: 1; min-height: 34px; align-content: center; min-width: 0; }
+        .adm-table tr > td:last-child { grid-column: 4; grid-row: 1; justify-self: end; min-width: 0; }
+        .adm-table :is(.operations-state, .adm-btn) { max-width: 100%; white-space: normal; }
+        .adm-table .adm-btn svg { flex: none; }
+    }
+    @container adm (max-width: 480px) {
+        .adm-summary { gap: 10px; }
+        .adm-summary > div { gap: 9px; padding: 14px 12px; }
+        .adm-summary .adm-icon { width: 31px; height: 31px; border-radius: 9px; }
+        .adm-summary strong { font-size: 22px; }
+        .adm-summary small { font-size: 11px; }
+        .adm-toolbar { gap: 9px; padding-block: 15px; }
+    }
+    @container adm (max-width: 355px) {
+        .adm-table tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, .55fr) minmax(0, 1fr); }
+        .adm-table tr > td:first-child { grid-column: 1 / 3; }
+        .adm-table tr > td:last-child { grid-column: 3; }
+        .adm-table tr > td:nth-child(5) { grid-column: 1 / -1; }
+    }
+    @container adm (max-width: 320px) {
+        .adm-summary .adm-icon { display: none; }
+    }
+}

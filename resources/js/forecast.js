@@ -1,61 +1,137 @@
-for (const select of document.querySelectorAll('[data-horizon]')) {
-  select.addEventListener('change', () => location.assign(select.value));
+/* Blade entrega las series exactas. Este módulo acota los globos y comparte la
+ * interacción entre los puntos, las barras, los sectores y sus enlaces de teclado. */
+function positionTooltip(plot, point) {
+    const tooltip = point.querySelector('.h-tip');
+    const plotBounds = plot.getBoundingClientRect();
+    const pointBounds = point.getBoundingClientRect();
+    if (!plotBounds.width) return;
+    const center = pointBounds.left - plotBounds.left + pointBounds.width / 2;
+    const y = parseFloat(point.style.getPropertyValue('--top')) / 100 * plotBounds.height;
+    tooltip.style.maxWidth = plotBounds.width + 'px';
+    const left = Math.max(0, Math.min(plotBounds.width - tooltip.offsetWidth, center - tooltip.offsetWidth / 2));
+    const above = y - tooltip.offsetHeight - 14;
+    const top = above >= 0 ? above : Math.min(Math.max(0, plotBounds.height - tooltip.offsetHeight), y + 14);
+    tooltip.style.left = (left + plotBounds.left - pointBounds.left) + 'px';
+    tooltip.style.top = top + 'px';
 }
 
-function drawGraph(plot) {
-  if (!plot.clientWidth) return;
-  const buttons = [...plot.querySelectorAll('.hit')];
-  const {mode: chartMode, currency} = plot.dataset;
-  const factor = currency === 'JPY' ? 1 : 100;
-  const format = new Intl.NumberFormat(document.documentElement.lang, {style:'currency', currency, maximumFractionDigits:0});
-  const horizon = buttons.length;
-  const series = buttons.map(button => ({value:Number(button.dataset.value), month:button.dataset.month})),
-    W = plot.clientWidth,
-    H = plot.clientHeight,
-    L = 42,
-    R = W - 20,
-    U = 14,
-    B = H - 29,
-    maxV = Math.max(1000, ...series.map((p) => p.value)),
-    unit = maxV > 40000 ? 5000 : maxV > 8000 ? 1000 : 500,
-    step = Math.ceil(maxV / (4 * unit)) * unit,
-    scale = 4 * step,
-    dist = (R - L) / (horizon - (chartMode === 'line' ? 1 : 0)),
-    pt = series.map(({ value }, i) => [
-      L + dist * (i + (chartMode === 'line' ? 0 : 0.5)),
-      B - ((B - U) * value) / scale,
-    ]);
-  let grid = Array.from({ length: 5 }, (_, i) => {
-    let y = U + (i * (B - U)) / 4;
-    return `<text x="0" y="${y + 4}">${format.format(((4 - i) * step) / factor)}</text><path d="M${L} ${y}H${R}" stroke="#2b3546" stroke-dasharray="3 5"/>`;
-  }).join('');
-  let path = pt
-    .map(([x, y], i) =>
-      i ? `C${x - dist * 0.52} ${pt[i - 1][1]},${x - dist * 0.48} ${y},${x} ${y}` : 'M' + x + ' ' + y,
-    )
-    .join(' ');
-  let graph =
-    chartMode === 'line'
-      ? `<path d="${path} L ${R} ${B} L${L} ${B} Z" fill="url(#area-${currency})"/><path class="trace" d="${path}" fill="none" stroke="#43e3bc" stroke-width="2.8" stroke-linecap="round"/>`
-      : '';
-  let labels = pt
-    .map(
-      ([x, y], i) =>
-        `${chartMode === 'bars' ? `<rect x="${x - dist * 0.29}" y="${y}" width="${dist * 0.58}" height="${B - y}" rx="5" fill="url(#bar-${currency})"/>` : `<circle cx="${x}" cy="${y}" fill="#101e29" stroke="#53ecca" r="4" stroke-width="2.5"/>`}${horizon === 12 && W < 500 && i % 2 ? '' : `<text x="${x}" y="${H - 4}" text-anchor="middle">${series[i].month}</text>`}`,
-    )
-    .join('');
-  plot.querySelector('svg')?.remove();
-  plot.insertAdjacentHTML('afterbegin',
-    `<svg width="${W}" height="${H}" aria-hidden="true"><defs><linearGradient id="area-${currency}" x2="0" y2="1"><stop stop-color="#20eab5" stop-opacity=".32"/><stop offset="1" stop-color="#20eab5" stop-opacity=".008"/></linearGradient><linearGradient id="bar-${currency}" x2="0" y2="1"><stop stop-color="#68f7d1"/><stop offset="1" stop-color="#208f83"/></linearGradient></defs>${grid}${graph}${labels}</svg>`);
-  buttons.forEach((button, i) => {
-    const [x,y] = pt[i];
-    button.style.left = x+'px';
-    button.style.width = Math.min(dist,42)+'px';
-    button.style.setProperty('--y',y+'px');
-    button.firstElementChild.style.left = Math.max(46-x, Math.min(W-x-52,0))+'px';
-  });
+for (const plot of document.querySelectorAll('[data-forecast-plot]')) {
+    const points = [...plot.querySelectorAll('.h-point')];
+    let active = null;
+    let pointer = null;
+    let focus = null;
+
+    function select(point) {
+        if (active) {
+            active.classList.remove('hot');
+            active.querySelector('.h-tip').hidden = true;
+        }
+        active = point;
+        if (active) {
+            active.classList.add('hot');
+            active.querySelector('.h-tip').hidden = false;
+            positionTooltip(plot, active);
+        }
+    }
+
+    points.forEach((point,index) => {
+        point.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'touch') return;
+            pointer = point;
+            select(point);
+        });
+        point.addEventListener('pointerleave', () => {
+            pointer = null;
+            select(focus);
+        });
+        point.addEventListener('focus', () => {
+            focus = point;
+            select(point);
+        });
+        point.addEventListener('blur', () => {
+            focus = null;
+            select(pointer);
+        });
+        point.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                pointer = null;
+                focus = null;
+                select(null);
+                return;
+            }
+            const target = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: points.length - 1 }[event.key];
+            if (!Number.isInteger(target)) return;
+            event.preventDefault();
+            points[Math.max(0,Math.min(points.length - 1,target))].focus();
+        });
+    });
+    select(plot.querySelector('[data-chart-default]'));
+    new ResizeObserver(() => {
+        if (active) positionTooltip(plot, active);
+    }).observe(plot);
 }
 
-for (const plot of document.querySelectorAll('.plot[data-mode]')) {
-  new ResizeObserver(() => drawGraph(plot)).observe(plot);
+for (const legend of document.querySelectorAll('[data-chart-legend]')) {
+    const label = legend.querySelector('[data-legend-label]');
+    const value = legend.querySelector('[data-legend-value]');
+    const total = value.textContent;
+    const caption = label.textContent;
+    const sectors = new Map([...legend.querySelectorAll('[data-sector]')].map(sector => [sector.dataset.sector, sector]));
+    const links = new Map([...legend.querySelectorAll('[data-category-id]')].map(link => [link.dataset.categoryId,link]));
+    let pointer = null;
+    let focus = null;
+    let active = null;
+
+    function select(link) {
+        if (active) {
+            active.classList.remove('over');
+            sectors.get(active.dataset.categoryId)?.classList.remove('over');
+        }
+        active = link;
+        if (active) {
+            active.classList.add('over');
+            sectors.get(active.dataset.categoryId)?.classList.add('over');
+        }
+        label.textContent = link ? link.querySelector('b').textContent : caption;
+        value.textContent = link ? link.dataset.legendShare : total;
+    }
+
+    function bindPointer(target, link) {
+        target.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'touch') return;
+            pointer = link;
+            select(link);
+        });
+        target.addEventListener('pointerleave', () => {
+            pointer = null;
+            select(focus);
+        });
+    }
+
+    for (const [id, link] of links) {
+        bindPointer(link, link);
+        link.addEventListener('focus', () => {
+            focus = link;
+            select(link);
+        });
+        link.addEventListener('blur', () => {
+            focus = null;
+            select(pointer);
+        });
+        link.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            pointer = null;
+            focus = null;
+            select(null);
+        });
+        const sector = sectors.get(id);
+        if (!sector) continue;
+        bindPointer(sector, link);
+        // El sector ofrece la misma acción que su enlace. El diálogo devuelve
+        // el foco a ese enlace, que es el control accesible del teclado.
+        sector.addEventListener('click', () => {
+            link.focus({preventScroll:true});
+            link.click();
+        });
+    }
 }

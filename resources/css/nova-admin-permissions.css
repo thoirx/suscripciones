@@ -1,0 +1,50 @@
+/* Matriz de permisos de Nova. El selector móvil oculta columnas sin desmontar sus controles. */
+@scope (.nova-admin-permissions) {
+    .adm-toolbar { gap: 12px; }
+    .adm-grants { width: 100%; }
+    .adm-grants :is(th, td):not(:first-child) { text-align: center; }
+    .adm-grants tr > :first-child { min-width: 143px; max-width: 280px; }
+    .adm-grants tbody th { background: var(--panel); color: var(--text); font-weight: 520; }
+    .adm-role-mobile { display: none; }
+    .adm-switch { display: inline-flex; position: relative; width: 39px; height: 23px; vertical-align: middle; }
+    .adm-switch input {
+        position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+        opacity: 0; z-index: 1;
+    }
+    .adm-switch span {
+        position: relative; width: 100%; height: 100%; background: #334154;
+        border-radius: 24px; transition: background .16s;
+    }
+    .adm-switch span::before {
+        content: ''; position: absolute; left: 4px; top: 4px; width: 15px; height: 15px;
+        background: #c9d6e5; border-radius: 50%; transition: transform .16s;
+    }
+    .adm-switch input:checked + span { background: #59efc2; }
+    .adm-switch input:checked + span::before { background: #0b3027; transform: translateX(16px); }
+    .adm-switch input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+    .adm-switch input:disabled + span { opacity: .5; }
+    form > .adm-actions { justify-content: space-between; flex-wrap: wrap; padding: 17px var(--pad); border-top: 1px solid var(--line); }
+    .adm-form-end { justify-content: flex-end; flex-wrap: wrap; }
+    [data-permission-changes] { color: var(--muted); margin: 0; padding-inline-start: 1.4em; }
+    @container adm (max-width: 680px) {
+        #adm-grants[data-adm-tab] .adm-role-mobile {
+            display: flex; gap: 13px; align-items: center; margin: 0 var(--pad) 17px;
+            color: var(--muted); font-size: 13px; font-weight: 560;
+        }
+        .adm-role-mobile select { flex: 1; min-width: 0; color: var(--text); appearance: auto; background-image: none; }
+        .adm-grants tr > :first-child { min-width: 120px; max-width: none; padding: 13px; white-space: normal; }
+        .adm-grants td { padding: 10px; }
+        .adm-grants tbody th { font-size: 13px; line-height: 1.5; }
+        #adm-grants[data-adm-tab='0'] tr > :not(:first-child,:nth-child(2)),
+        #adm-grants[data-adm-tab='1'] tr > :not(:first-child,:nth-child(3)),
+        #adm-grants[data-adm-tab='2'] tr > :not(:first-child,:nth-child(4)),
+        #adm-grants[data-adm-tab='3'] tr > :not(:first-child,:nth-child(5)),
+        #adm-grants[data-adm-tab='4'] tr > :not(:first-child,:nth-child(6)) { display: none; }
+    }
+    @container adm (max-width: 480px) {
+        form > .adm-actions { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .adm-switch span, .adm-switch span::before { transition: none; }
+    }
+}

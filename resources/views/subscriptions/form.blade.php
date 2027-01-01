@@ -4,148 +4,143 @@
 @section('section', __('ui.subscriptions'))
 
 @section('content')
-    <header class="pagehead">
-        <div><h1>{{ __('subscriptions.'.($item->exists ? 'edit' : 'create')) }}</h1></div>
-        <div class="actions"><a class="bt soft" href="{{ route('subscriptions.index') }}"><x-ui-icon name="arrow-left" :size="17"/>{{ __('fintech.mine') }}</a></div>
-    </header>
-    <form class="split" id="subForm" data-subscription-form method="POST" action="{{ $item->exists ? route('subscriptions.update',$item) : route('subscriptions.store') }}">
-        @csrf
-        @if($item->exists) @method('PUT') @endif
-        @unless($item->exists)<input type="hidden" name="from_picker" value="1">@endunless
-        @if($service)<input type="hidden" name="catalog_service_id" value="{{ $service?->id }}">@endif
-        <section class="card pad">
-            <div class="servicepick">
-                <x-catalog-mark :service="$service" :name="$item->name" :size="48"/>
-                <div><h2>{{ $service?->name ?? $item->name ?? __('fintech.custom_service') }}</h2>
-                    <p>{{ $service?->category?->label() ?? __('fintech.plans') }}</p>
-                </div>
-                @unless($item->exists)<button class="bt soft small" type="button" data-dialog="service-picker"><x-ui-icon name="layout-grid" :size="17"/>{{ __('fintech.catalog') }}</button>@endunless
-            </div>
-            <div class="formgrid">
-            <label class="field" for="subscription-name"><span>{{ __('fintech.service_name') }}</span>
-            <input id="subscription-name" placeholder="Netflix" name="name" value="{{ old('name',$item->name ?? $service?->name) }}" maxlength="160" required></label>
-            <label class="field" for="expense-category"><span>{{ __('catalog.category') }}</span>
-            <select id="expense-category" name="expense_category_id" required>
-                <option value="">{{ __('subscriptions.pick_category') }}</option>
-                @foreach($categories as $category)
-                    <option value="{{ $category->id }}" @selected((int) old('expense_category_id',$selectedCategory) === $category->id)>{{ $category->label() }}</option>
-                @endforeach
-            </select></label>
-                <label class="field"><span>{{ __('fintech.price') }} (<span data-price-unit>{{ old('currency',$item->currency ?? auth()->user()->currency) }}</span>)</span><input class="block w-full" name="amount" placeholder="0,00" inputmode="decimal" value="{{ old('amount',$item->exists ? \App\Support\MoneyAmount::input($item->amount_minor,$item->currency) : null) }}" required></label>
-                <label class="field"><span>{{ __('fintech.freq') }}</span>
-                    <select class="block w-full" data-frequency-presets>
-                        @foreach(trans('subscriptions.presets') as $preset => $label)
-                            <option value="{{ $preset }}">{{ $label }}</option>
-                        @endforeach
-                    </select>
-                </label>
-                <label class="field"><span>{{ __('subscriptions.next') }}</span>
-                    <input class="block w-full" type="date" name="anchor_date" value="{{ old('anchor_date',$item->anchor_date?->toDateString() ?? \Carbon\CarbonImmutable::parse($today)->addMonthNoOverflow()->toDateString()) }}" required>
-                </label>
-                @if($canSetPlan)
-                <label class="field"><span>{{ __('fintech.plan') }}</span><input type="text" name="plan" placeholder="Premium" value="{{ old('plan',$item->plan) }}" maxlength="120"></label>
-            @endif
-            </div>
-            <input type="hidden" name="auto_renew" value="0">
-            <label class="toggle">
-                <div><b>{{ __('subscriptions.auto_renew') }}</b><small>{{ __('fintech.automatic') }}</small></div>
-                <input class="switch" type="checkbox" name="auto_renew" value="1" @checked(old('auto_renew',$item->auto_renew ?? true))>
-            </label>
-            <details class="extra" @if($errors->any()) open @endif>
-                <summary>{{ __('fintech.extras') }} <x-ui-icon name="chevron-down" :size="17"/></summary>
-                <div class="formgrid">
-                <label class="field"><span>{{ __('account.currency') }}</span>
-                    <select class="block w-full" name="currency">@foreach($currencies as $currency)
-                        <option @selected(old('currency',$item->currency ?? auth()->user()->currency) === $currency)>{{ $currency }}</option>
-                    @endforeach</select>
-                </label>
-                <label class="field"><span>{{ __('subscriptions.frequency_unit') }}</span>
-                    <select class="block w-full" name="frequency_unit">@foreach($units as $unit)
-                        <option value="{{ $unit }}" @selected(old('frequency_unit',$item->frequency_unit ?? 'month') === $unit)>{{ __('subscriptions.'.$unit) }}</option>
-                    @endforeach</select>
-                </label>
-                <label class="field"><span>{{ __('subscriptions.frequency_interval') }}</span><input class="block w-full" name="frequency_interval" type="number" min="1" max="100" step="1" value="{{ old('frequency_interval',$item->frequency_interval ?? 1) }}" required></label>
-                @foreach(['start_date','trial_end_date','end_date'] as $date)
-                    <label class="field"><span>{{ __('subscriptions.'.$date) }}</span>
-                        <input class="block w-full" type="date" name="{{ $date }}" value="{{ old($date,$item->{$date}?->toDateString() ?? (in_array($date,['start_date','anchor_date'],true) ? $today : null)) }}" @required(in_array($date,['start_date','anchor_date'],true))>
-                    </label>
-                @endforeach
-            </div>
-            @unless($item->exists)
-                <input type="hidden" name="first_payment_made" value="0">
-                <label class="field"><input type="checkbox" name="first_payment_made" value="1" @checked(old('first_payment_made'))>
-                    {{ __('subscriptions.first_payment_made') }}</label>
-            @else
-                @if($firstPaymentMade !== null)
-                    <p class="muted">{{ __('subscriptions.'.($firstPaymentMade ? 'first_confirmed' : 'first_due')) }}</p>
-                @endif
-            @endunless
-            <label class="field"><span>{{ __('subscriptions.renewal_override') }}</span>
-                <input class="block w-full" type="date" name="renewal_override" min="{{ $today }}" value="{{ old('renewal_override') }}">
-            </label>
-            @if($schedule['legacy_date'])
-                <p>{{ __('subscriptions.legacy_date_notice', ['date' => $schedule['legacy_date']]) }}</p>
-            @elseif($schedule['override'])
-                <p>{{ __('subscriptions.override_notice', ['date' => $schedule['override']]) }}</p>
-            @endif
-            @if($schedule['legacy_date'] || $schedule['override'] || $item->resume_date)
-                <label class="field"><span>{{ __('subscriptions.renewal_choice') }}</span>
-                    <select class="block" name="renewal_choice">
-                        <option value="">{{ __('subscriptions.leave_date') }}</option>
-                        @if($schedule['legacy_date'])
-                            <option value="keep" @selected(old('renewal_choice') === 'keep')>{{ __('subscriptions.keep_exception') }}</option>
-                        @endif
-                        <option value="clear" @selected(old('renewal_choice') === 'clear')>{{ __('subscriptions.clear_exception') }}</option>
-                    </select>
-                </label>
-            @endif
-            <p class="muted">{{ __('subscriptions.renewal_rule') }}</p>
-                <fieldset class="field-stack">
-            <legend class="sr-only">{{ __('subscriptions.group_details') }}</legend>
-            <label for="payment-label">{{ __('subscriptions.payment_label') }}</label>
-            <input id="payment-label" name="payment_label" value="{{ old('payment_label',$item->payment_label) }}" maxlength="120">
-            <label for="subscription-url">{{ __('subscriptions.url') }}</label>
-            <input id="subscription-url" name="url" type="url" value="{{ old('url',$item->url) }}" maxlength="500">
-            <label for="notes">{{ __('subscriptions.notes') }}</label>
-            <textarea id="notes" name="notes" maxlength="8000" rows="4">{{ old('notes',$item->notes) }}</textarea>
-            </fieldset>
-                <button type="submit" class="bt soft small" name="preview_renewal" value="1">{{ __('subscriptions.preview') }}</button>
-            </details>
-            <div class="formfoot">
-                <a class="bt soft" href="{{ $item->exists ? route('subscriptions.show',$item) : route('subscriptions.index') }}">{{ __('ui.cancel') }}</a>
-                <button type="submit" class="bt primary"><x-ui-icon name="check" :size="17"/>{{ __($item->exists ? 'fintech.save_changes' : 'fintech.save_plan') }}</button>
-            </div>
-        </section>
-        <aside class="card pad preview" id="preview" data-subscription-summary aria-live="polite">
-            <h2>{{ __('fintech.predicted') }}</h2>
-            <div class="estimate"><x-wave/><small>{{ __('subscriptions.monthly_equivalent') }}</small>
-                <strong data-summary="monthly">{{ $summary['monthly'] ?? '—' }}</strong>
-            </div>
-            <div class="stat"><span>{{ __('calendar.service') }}</span><b data-summary="name">{{ $summary['name'] ?? $item->name ?? $service?->name ?? '—' }}</b></div>
-            @foreach(['price'=>'amount','annual'=>'annual_equivalent','next'=>'next','trial'=>'trial_end_date','end'=>'end_date'] as $key => $label)
-                <div class="stat" @if(in_array($key,['trial','end']) && empty($summary[$key])) hidden @endif>
-                    <span>{{ $key==='price' ? __('fintech.price') : __('subscriptions.'.$label) }}</span>
-                    <b data-summary="{{ $key }}">{{ $summary[$key] ?? '—' }}</b>
-                </div>
-            @endforeach
-            <p class="hint" data-summary-message data-incomplete="{{ __('subscriptions.summary_incomplete') }}"
-               data-unavailable="{{ __('subscriptions.summary_unavailable') }}">{{ empty($summary) ? __('subscriptions.summary_incomplete') : __('fintech.forecast_hint') }}</p>
-        </aside>
-    </form>
-    @unless($item->exists)
-        <dialog id="service-picker" aria-labelledby="pick-title">
-            <header class="cardhead"><h2 id="pick-title">{{ __('fintech.choose_service') }}</h2>
-                <button class="bt ib" type="button" data-close-dialog aria-label="{{ __('v2.close') }}"><x-ui-icon name="x" :size="17"/></button>
-            </header>
-            <label class="inputIcon"><x-ui-icon name="search" :size="17"/><input autofocus type="search" aria-label="{{ __('fintech.search') }}" placeholder="{{ __('fintech.hint') }}"></label>
-            <div class="picker-list">
-                @foreach($picker as $choice)
-                    <button class="finderitem" type="button" data-service="{{ $choice->id }}" data-name="{{ $choice->name }}" data-category="{{ $choice->category->expenseSuggestion?->id }}">
-                        <x-catalog-mark :service="$choice" :size="29"/>{{ $choice->name }}<small>{{ $choice->category->label() }}</small>
+    @php
+        $editing = $item->exists;
+        $back = $editing ? route('subscriptions.show', $item) : route('subscriptions.index');
+        $presets = trans('subscriptions.presets');
+        $preset = old('frequency_interval', $item->frequency_interval ?? 1).':'.old('frequency_unit', $item->frequency_unit ?? 'month');
+        $anchor = old('anchor_date', $item->anchor_date?->toDateString() ?? \Carbon\CarbonImmutable::parse($today)->addMonthNoOverflow()->toDateString());
+    @endphp
+    {{-- El formulario conserva validación, fechas civiles y opciones avanzadas dentro del desplegable de la referencia. --}}
+    <div class="sub-root" data-sub-page="{{ $editing ? 'editar' : 'anadir' }}">
+        <a class="sub-back" href="{{ $back }}"><x-ui-icon name="arrow-left" :size="17" />{{ __($editing ? 'nova-lifecycle.back_detail' : 'fintech.mine') }}</a>
+        <header class="pagehead page-head">
+            <div><h1>{{ __('subscriptions.'.($editing ? 'edit' : 'create')) }}</h1></div>
+            <a class="btn" href="{{ route('catalog.index') }}"><x-ui-icon name="layout-grid" :size="16" />{{ __('nova-lifecycle.catalogue') }}</a>
+        </header>
+        <div class="sub-split">
+            <form class="card sub-form" id="subForm" data-subscription-form method="POST" action="{{ $editing ? route('subscriptions.update',$item) : route('subscriptions.store') }}">
+                @csrf
+                @if($editing) @method('PUT') @endif
+                <input type="hidden" name="from_picker" value="1">
+                @if ($service || $editing)<input type="hidden" name="catalog_service_id" value="{{ old('catalog_service_id', $service?->id) }}">@endif
+                <div class="sub-service-line">
+                    <div class="sub-id" data-selected-service>
+                        @if ($service)<x-catalog-mark :service="$service" :size="42" />
+                        @else <span class="sub-custom"><x-ui-icon name="shapes" :size="22" /></span>@endif
+                        <span><b>{{ $service?->name ?? __('nova-lifecycle.custom') }}</b><small>{{ $service?->category?->label() }}</small></span>
+                    </div>
+                    <button class="btn small" type="button" data-dialog="service-picker" aria-haspopup="dialog">
+                        <x-ui-icon name="search" :size="15" /><span data-picker-label data-change="{{ __('nova-lifecycle.change') }}" data-pick="{{ __('nova-lifecycle.pick') }}">{{ __($service ? 'nova-lifecycle.change' : 'nova-lifecycle.pick') }}</span>
                     </button>
-                @endforeach
-                <p hidden>{{ __('v2.no_results') }}</p>
+                </div>
+                <div class="sub-fields">
+                    <div class="sub-field">
+                        <label for="subscription-name">{{ __('fintech.service_name') }}</label>
+                        <input id="subscription-name" name="name" value="{{ old('name',$item->name ?? $service?->name) }}" maxlength="160" placeholder="{{ __('nova-lifecycle.name_hint') }}" required>
+                    </div>
+                    @if ($canSetPlan)
+                        <div class="sub-field">
+                            <label for="subscription-plan">{{ __('v2.plan') }} <span>({{ __('nova-lifecycle.optional') }})</span></label>
+                            <input id="subscription-plan" name="plan" value="{{ old('plan',$item->plan) }}" maxlength="120" placeholder="Premium">
+                        </div>
+                    @endif
+                    <div class="sub-field">
+                        <label for="expense-category">{{ __('catalog.category') }}</label>
+                        <select id="expense-category" name="expense_category_id" required>
+                            <option value="">{{ __('subscriptions.pick_category') }}</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}" @selected((int) old('expense_category_id',$selectedCategory) === $category->id)>{{ $category->label() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="sub-field">
+                        <label for="subscription-cycle">{{ __('nova-lifecycle.cycle') }}</label>
+                        <select id="subscription-cycle" data-frequency-presets>
+                            @foreach ($presets as $value => $label)
+                                <option value="{{ $value }}" @selected($value === (isset($presets[$preset]) ? $preset : 'custom'))>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="sub-field">
+                        <label for="subscription-amount">{{ __('nova-lifecycle.price') }}</label>
+                        <div class="sub-price-row">
+                            <input id="subscription-amount" name="amount" inputmode="decimal" value="{{ old('amount',$editing ? str_replace('.',app()->isLocale('es') ? ',' : '.',\App\Support\MoneyAmount::input($item->amount_minor,$item->currency)) : null) }}" maxlength="14" placeholder="{{ app()->isLocale('es') ? '0,00' : '0.00' }}" required>
+                            <select name="currency" aria-label="{{ __('account.currency') }}">
+                                @foreach ($currencies as $currency)
+                                    <option @selected(old('currency',$item->currency ?? auth()->user()->currency) === $currency)>{{ $currency }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sub-field">
+                        <label for="subscription-anchor">{{ __('subscriptions.anchor_date') }}</label>
+                        <input id="subscription-anchor" type="date" name="anchor_date" value="{{ $anchor }}" required>
+                    </div>
+                </div>
+                <input type="hidden" name="auto_renew" value="0">
+                <label class="sub-switch-label sub-recurring">
+                    <span><b>{{ __('subscriptions.auto_renew') }}</b><small>{{ __('nova-lifecycle.scheduled_hint') }}</small></span>
+                    <input type="checkbox" role="switch" name="auto_renew" value="1" @checked(old('auto_renew',$item->auto_renew ?? true))>
+                </label>
+                <details class="sub-extras" @if(old('notes',$item->notes) || $errors->any()) open @endif>
+                    <summary><x-ui-icon name="notebook-pen" :size="17" />{{ __('nova-lifecycle.notes_title') }}<x-ui-icon name="chevron-down" :size="16" /></summary>
+                    <div class="sub-fields">
+                        <div class="sub-field sub-full"><label for="subscription-url">{{ __('nova-lifecycle.website') }}</label>
+                            <input id="subscription-url" name="url" type="url" value="{{ old('url',$item->url) }}" maxlength="500" placeholder="https://"></div>
+                        <div class="sub-field sub-full"><label for="notes">{{ __('subscriptions.notes') }}</label>
+                            <textarea id="notes" name="notes" maxlength="8000" rows="3" placeholder="{{ __('nova-lifecycle.notes_hint') }}">{{ old('notes',$item->notes) }}</textarea></div>
+                    </div>
+                    @include('subscriptions.schedule-fields')
+                </details>
+                <div class="sub-save">
+                    <a class="btn ghost" href="{{ $back }}">{{ __('ui.cancel') }}</a>
+                    <button type="submit" class="btn primary"><x-ui-icon name="check" :size="18" />{{ __($editing ? 'fintech.save_changes' : 'nova-lifecycle.save') }}</button>
+                </div>
+            </form>
+            <aside class="sub-summary-wrap">
+                <div class="card sub-preview" id="sub-preview" data-subscription-summary aria-live="polite" aria-label="{{ __('subscriptions.summary') }}">
+                    <div class="sub-preview-hero">
+                        <span class="sub-id"><x-catalog-mark :service="$service" :name="$item->name" :size="46" data-preview-logo />
+                            <span><b data-summary="name">{{ $summary['name'] ?? $item->name ?? $service?->name ?? __('nova-lifecycle.custom') }}</b>
+                                <small data-preview-category data-category="{{ $service?->category?->label() }}">{{ ($summary['plan'] ?? null) ?: $service?->category?->label() }}</small></span></span>
+                        <p>{{ __('subscriptions.monthly_equivalent') }}</p>
+                        <strong data-summary="monthly">{{ $summary['monthly'] ?? '—' }}</strong>
+                        <small><span data-summary="annual">{{ $summary['annual'] ?? '—' }}</span> {{ __('nova-lifecycle.annual_suffix') }}</small>
+                    </div>
+                    <div class="sub-preview-bottom">
+                        <dl class="sub-preview-data">
+                            @foreach (['price'=>'nova-lifecycle.per_cycle','frequency'=>'nova-lifecycle.cycle','next'=>'nova-lifecycle.next_charge',
+                                'trial'=>'subscriptions.trial_end_date','end'=>'subscriptions.end_date'] as $key => $label)
+                                <div @if(in_array($key,['trial','end'],true) && empty($summary[$key])) hidden @endif>
+                                    <dt>{{ __($label) }}</dt><dd data-summary="{{ $key }}">{{ $summary[$key] ?? '—' }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                        @include('subscriptions.forecast', ['forecast'=>$summary['forecast'] ?? null])
+                        <p class="sub-no-auto" data-summary-message data-incomplete="{{ __('subscriptions.summary_incomplete') }}"
+                           data-unavailable="{{ __('subscriptions.summary_unavailable') }}" data-no-charges="{{ __('nova-lifecycle.no_charges') }}"
+                           @if(!empty($summary['forecast'])) hidden @endif>{{ empty($summary) ? __('subscriptions.summary_incomplete') : __('nova-lifecycle.no_charges') }}</p>
+                    </div>
+                </div>
+                <div class="sub-notice"><x-ui-icon name="shield-check" :size="17" /><span>{{ __('nova-lifecycle.forecast_notice') }}</span></div>
+            </aside>
+        </div>
+        <x-nova-dialog id="service-picker" :title="__('fintech.choose_service')" :close-first="false">
+            <div id="sub-picker">
+                <label class="sub-search"><x-ui-icon name="search" :size="17" /><input autofocus type="search" aria-label="{{ __('fintech.search') }}" placeholder="{{ __('fintech.hint') }}"></label>
+                <div class="sub-picker-results">
+                    <button type="button" data-service="" data-name="{{ __('nova-lifecycle.custom') }}" data-category="">
+                        <span class="sub-id"><span class="sub-custom"><x-ui-icon name="shapes" :size="18" /></span><b>{{ __('nova-lifecycle.custom') }}</b></span>
+                    </button>
+                    @foreach ($picker as $choice)
+                        <button type="button" data-service="{{ $choice->id }}" data-name="{{ $choice->name }}" data-category="{{ $choice->category->expenseSuggestion?->id }}">
+                            <span class="sub-id"><x-catalog-mark :service="$choice" :size="29"/><b>{{ $choice->name }}</b></span><small>{{ $choice->category->label() }}</small>
+                        </button>
+                    @endforeach
+                    <p hidden>{{ __('v2.no_results') }}</p>
+                </div>
             </div>
-        </dialog>
-    @endunless
+        </x-nova-dialog>
+    </div>
 @endsection

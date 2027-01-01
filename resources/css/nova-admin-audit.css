@@ -1,0 +1,37 @@
+/* La tabla conserva los metadatos visibles y el botón de detalle en cada ancho de auditoria.html. */
+@scope (.nova-admin-audit) {
+    .adm-toolbar select { width: auto; appearance: auto; background-image: none; padding-inline: 16px 7px; }
+    .page-head h1 { font-size: clamp(28px, 2.3vw, 39px); letter-spacing: -.047em; }
+    .adm-controls .export {
+        padding-inline: 16px; font-weight: 750; color: #05251f;
+        background: linear-gradient(115deg, #69f3ce, #40dfb6);
+        border-color: #90fce034; box-shadow: 0 3px 16px #2ce3b312, inset 0 1px #ffffff38;
+    }
+    .adm-controls .export:hover { background: #81ffda; color: #06251f; border-color: #9bffe6; }
+    .adm-scroll:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+    .adm-pagination .adm-btn, .adm-audit-detail { color: var(--muted); }
+    .adm-audit-list .adm-person { gap: 10px; }
+    .adm-audit-list .adm-person b { color: var(--text); }
+    .adm-audit-detail { width: 33px; height: 33px; min-height: 33px; padding: 0; border-radius: 9px; }
+    .adm-audit-facts { margin: 0; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; font-size: 13px; }
+    .adm-audit-facts div { display: flex; gap: 13px; justify-content: space-between; padding: 13px 15px; }
+    .adm-audit-facts div + div { border-top: 1px solid var(--line); }
+    .adm-audit-facts dt { color: var(--muted); }
+    .adm-audit-facts dd { margin: 0; text-align: right; font-weight: 590; overflow-wrap: anywhere; }
+    .adm-pagination > span { flex-basis: auto; }
+    .export[data-pending] { opacity: .5; cursor: wait; }
+    @container adm (max-width: 480px) {
+        .adm-toolbar .adm-search input[type='search'] { min-height: 46px; }
+        .adm-controls .export { padding-inline: 11px; }
+    }
+    @container adm (max-width: 680px) {
+        .adm-audit-list tbody tr {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px 13px;
+            padding: 16px var(--pad); border-top: 1px solid var(--line);
+        }
+        .adm-audit-list tbody tr > td:first-child { flex-basis: 100%; }
+        .adm-audit-list tbody tr > td:last-child { margin-left: auto; }
+        .adm-audit-list .adm-person { min-width: 0; }
+        .adm-audit-list time { white-space: normal; }
+    }
+}

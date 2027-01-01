@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Relaciona un servicio estable con su categoría, sus alias y sus versiones gráficas. */
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
@@ -15,7 +17,7 @@ class CatalogService extends Model
 
     protected function casts(): array
     {
-        return ['active' => 'boolean', 'logo_approved_at' => 'datetime'];
+        return ['active' => 'boolean', 'logo_approved_at' => 'datetime', 'aliases' => 'array'];
     }
 
     public function category(): BelongsTo
@@ -41,6 +43,17 @@ class CatalogService extends Model
     public function initials(): string
     {
         return Str::upper(Str::substr($this->name, 0, 2));
+    }
+
+    public static function searchKey(string $label): string
+    {
+        return Str::lower(Str::transliterate($label));
+    }
+
+    /** Los alias conservan su grafía en el inventario. La búsqueda compara texto sin acentos ni mayúsculas. */
+    public function matchesAlias(string $needle): bool
+    {
+        return collect($this->aliases)->contains(fn (string $alias): bool => str_contains(self::searchKey($alias), $needle));
     }
 
     public function hasPublishedLogo(): bool

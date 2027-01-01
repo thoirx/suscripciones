@@ -1,4 +1,8 @@
 <?php
+/* Nota de aprendizaje.
+ * Conecta las columnas de calendario, importes y relaciones con objetos PHP. Los
+ * ámbitos de consulta y el historial de renovación centralizan las reglas de lectura.
+ */
 
 namespace App\Models;
 
@@ -30,6 +34,12 @@ class Subscription extends Model
     public function scopeOwnedBy(Builder $query, User $user): Builder
     {
         return $query->where('user_id', $user->id);
+    }
+
+    /** Excluye el archivo de la navegación y búsquedas ordinarias del titular. */
+    public function scopeUnarchived(Builder $query): Builder
+    {
+        return $query->where('status', '<>', 'archived');
     }
 
     public function scopeWithRenewalHistory(Builder $query): Builder

@@ -1,7 +1,18 @@
 <?php
 
 return [
-    'intro' => 'View your renewals month by month.',
+    // Los rótulos separan pendientes, fechas inferidas y el primer pago declarado.
+    'agenda' => 'Monthly agenda',
+    'views' => 'Calendar views',
+    'active_filters' => 'Active filters',
+    'estimate' => 'Past estimate',
+    'payment' => 'Recorded payment',
+    'amount_unknown' => 'Amount unavailable',
+    'show_past' => 'Show past dates (:count)',
+    'past_note' => 'Past dates shown in blue are estimates. The total includes upcoming renewals only.',
+    'past_note_with_payment' => 'Past dates in blue are estimates. Recorded payments are marked separately. The total includes upcoming renewals only.',
+    'event_count' => '{0} No events|{1} :count event|[2,*] :count events',
+    'intro' => 'Check your renewal dates and amounts.',
     'service' => 'Service',
     'month_count' => 'Expected renewals this month',
     'charges' => '{1} :count renewal|[2,*] :count renewals',

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 use RuntimeException;
 use Tests\TestCase;
 
+/** Verifica la negociación del error y el retorno de validación que usa el navegador. */
 class FeedbackAndErrorsTest extends TestCase
 {
     use RefreshDatabase;
@@ -27,14 +28,18 @@ class FeedbackAndErrorsTest extends TestCase
         });
 
         foreach (['es', 'en'] as $locale) {
-            foreach ([400, 401, 403, 404, 405, 419, 422, 429, 451, 500, 502, 503, 504, 507] as $code) {
+            foreach ([400, 401, 403, 404, 405, 408, 410, 413, 419, 422, 429, 451, 500, 502, 503, 504, 507] as $code) {
                 $response = $this->withSession(['locale' => $locale])->get('/_fixture/error/'.$code);
+                $variant = match ($code) {451 => '4xx', 507 => '5xx', default => (string) $code};
                 $response->assertStatus($code)->assertHeader('Referrer-Policy', 'no-referrer')
-                    ->assertSee('lang="'.$locale.'"', false)->assertSee('ZanevSpace')->assertSee((string) $code)
+                    ->assertHeader('Content-Type', 'text/html; charset=utf-8')
+                    ->assertSee('data-error-variant="'.$variant.'"', false)->assertSee('lang="'.$locale.'"', false)
+                    ->assertSee('ZanevSpace')->assertSee((string) $code)
                     ->assertDontSee('unrendered-fixture-detail')->assertHeaderMissing('Location');
 
                 $json = $this->getJson('/_fixture/error/'.$code)->assertStatus($code)
-                    ->assertHeader('Referrer-Policy', 'no-referrer')->assertJsonStructure(['message'])
+                    ->assertHeader('Content-Type', 'application/json')->assertHeader('Referrer-Policy', 'no-referrer')
+                    ->assertJsonStructure(['message'])
                     ->assertDontSee('unrendered-fixture-detail')->assertHeaderMissing('Location');
                 if ($code >= 500) {
                     $this->assertMatchesRegularExpression('/\A[a-f0-9]{12}\z/', $json->json('reference'));
@@ -55,6 +60,13 @@ class FeedbackAndErrorsTest extends TestCase
         $this->get('/catalog/images/99999')->assertNotFound()->assertHeaderMissing('Location')
             ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')->assertContent('');
         $this->post('/dashboard')->assertStatus(405)->assertHeader('Allow', 'GET, HEAD');
+    }
+
+    public function test_unmatched_document_honors_the_browser_language_without_requiring_session(): void
+    {
+        $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')->get('/_fixture/unmatched')
+            ->assertNotFound()->assertSee('<html lang="en">', false)
+            ->assertSee('This page drifted out of orbit')->assertHeaderMissing('Location');
     }
 
     public function test_public_error_documents_can_render_without_a_database_or_session(): void

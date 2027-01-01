@@ -1,36 +1,40 @@
 <?php
 
+/* Nota de aprendizaje. Agrupa resultados públicos del catálogo y datos filtrados por el titular de la sesión. */
+
 namespace App\Http\Controllers;
 
 use App\Models\CatalogCategory;
 use App\Models\CatalogService;
 use App\Models\ExpenseCategory;
 use App\Models\Subscription;
+use App\Models\User;
 use App\Services\AlertPreferences;
+use Illuminate\Database\Eloquent\Collection as ModelCollection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
-use Illuminate\View\View;
+use Illuminate\Http\Response;
 
 class WorkspaceSearchController extends Controller
 {
-    public function __invoke(Request $request, AlertPreferences $alerts): View
+    public function __invoke(Request $request, AlertPreferences $alerts): Response
     {
         $query = trim($request->validate(['q' => ['nullable', 'string', 'max:120']])['q'] ?? '');
         $needle = Str::lower(Str::transliterate($query));
         $matches = fn (string $title): bool => str_contains(Str::lower(Str::transliterate($title)), $needle);
+        $quick = $request->ajax();
         $groups = [];
-        if ($needle !== '' || $request->ajax()) {
+        if ($needle !== '' || $quick) {
             $user = $request->user();
             $groups = [
-                'ui.subscriptions' => Subscription::ownedBy($user)->where('status', '<>', 'archived')
-                    ->latest('id')->cursor()->filter(fn ($row) => $matches($row->name) || ($row->plan && $matches($row->plan)))->take($request->ajax() ? 5 : 12)
-                    ->map(fn ($row) => ['service'=>$row->catalogService, 'price'=>\App\Support\MoneyAmount::display($row->amount_minor,$row->currency), 'title' => $row->name, 'url' => route('subscriptions.show', $row)]),
+                'ui.subscriptions' => $this->matchingSubscriptions($user, $matches, $quick ? 6 : 12),
                 'catalog.title' => \App\Support\CatalogOrder::apply(CatalogService::available(), popularFirst: false)->with('category')->get()
-                    ->filter(fn ($row) => $matches($row->name) || $matches($row->slug))->take($request->ajax() ? 8 : 12)
+                    ->filter(fn ($row) => $matches($row->name) || $matches($row->slug) || $row->matchesAlias($needle))
+                    ->take($quick ? 14 : 12)
                     ->map(fn ($row) => ['title' => $row->name, 'url' => route('subscriptions.create', ['service' => $row->slug]), 'service' => $row]),
-                'catalog.category' => CatalogCategory::where('active', true)->orderBy('sort_order')->get()
+                'catalog.category' => $needle === '' ? collect() : CatalogCategory::where('active', true)->orderBy('sort_order')->get()
                     ->filter(fn ($row) => $matches($row->label()))
                     ->map(fn ($row) => ['title' => $row->label(), 'url' => route('catalog.index', ['category' => $row->slug])])
                     ->concat(ExpenseCategory::visibleTo($user)->orderBy('name')->get()->filter(fn ($row) => $matches($row->label()))
@@ -39,16 +43,34 @@ class WorkspaceSearchController extends Controller
             ];
         }
 
-        if ($request->ajax()) {
+        // La búsqueda rápida prioriza páginas para navegar sin escribir. Conserva los mismos filtros.
+        if ($quick) {
             $groups = [
+                'v2.pages' => $groups['v2.pages']->take($needle === '' ? 5 : 12),
                 'ui.subscriptions' => $groups['ui.subscriptions'],
-                'v2.pages' => $needle === '' ? $groups['v2.pages']->take(6) : $groups['v2.pages'],
                 'catalog.title' => $groups['catalog.title'],
                 'catalog.category' => $groups['catalog.category'],
             ];
         }
 
-        return view('search.index', ['q' => $query, 'groups' => array_map(fn ($rows) => $rows->collect(), $groups)]);
+        $data = ['q' => $query, 'groups' => array_map(fn ($rows) => $rows->collect(), $groups)];
+
+        return response()->view($quick ? 'search.fragment' : 'search.index', $data)
+            ->header('Cache-Control', 'private, no-store');
+    }
+
+    /** Lee los datos de marca de todos los resultados visibles juntos, tras delimitar titular, orden y límite. */
+    private function matchingSubscriptions(User $user, callable $matches, int $limit): Collection
+    {
+        $models = Subscription::ownedBy($user)->unarchived()->latest('id')->cursor()
+            ->filter(fn (Subscription $row) => $matches($row->name) || ($row->plan && $matches($row->plan)))
+            ->take($limit)->all();
+        $visible = new ModelCollection($models);
+        $visible->load('catalogService.category');
+
+        return $visible->map(fn (Subscription $row) => ['service'=>$row->catalogService,
+            'price'=>\App\Support\MoneyAmount::display($row->amount_minor,$row->currency),
+            'title'=>$row->name, 'url'=>route('subscriptions.show', $row)]);
     }
 
     private function pages(callable $matches, bool $hasInbox): Collection
@@ -69,6 +91,10 @@ class WorkspaceSearchController extends Controller
             'admin.users.index' => ['manage-users', 'people', ['fintech.users', 'ui.admin_users', 'v2.users']],
             'admin.services.index' => ['manage-catalog', 'shapes', ['fintech.brands', 'ui.admin_catalog', 'v2.brands']],
             'admin.permissions.index' => ['manage-ranks', 'shield', ['v2.permissions']],
+            'admin.audit.index' => ['view-audit', 'scroll-text', ['admin_audit.title']],
+            'admin.monitor.index' => ['view-monitor', 'activity', ['admin_nova.monitor']],
+            'admin.operations.index' => ['operate-jobs', 'workflow', ['operations.title']],
+            'admin.settings.index' => ['manage-global-settings', 'settings-2', ['admin_settings.title']],
         ] as $route => [$ability, $icon, $labels]) {
             if (Gate::allows($ability)) {
                 $pages[$route] = [$icon, $labels];
@@ -85,6 +111,11 @@ class WorkspaceSearchController extends Controller
         if ($hasInbox) {
             $pages['inbox.settings'] = ['settings-2', ['alerts.preferences']];
         }
+
+        $pages += [
+            'analytics' => ['activity', ['budgets.analytics']],
+            'profile.budgets' => ['wallet', ['budgets.settings']],
+        ];
 
         $results = collect();
         foreach ($pages as $route => [$icon, $labels]) {

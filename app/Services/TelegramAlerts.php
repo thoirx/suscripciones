@@ -13,9 +13,10 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
+/** Vincula y revoca chats privados. El despacho de recordatorios comparte el bloqueo del titular. */
 class TelegramAlerts
 {
-    public function __construct(private AccessAudit $audit) {}
+    public function __construct(private AccessAudit $audit, private AlertPreferences $preferences) {}
 
     public function available(): bool
     {
@@ -79,7 +80,11 @@ class TelegramAlerts
             if (DB::table('telegram_alert_links')->where('chat_fingerprint', $fingerprint)->where('user_id', '<>', $user->id)->exists()) {
                 throw ValidationException::withMessages(['telegram_code' => __('alerts.telegram_invalid')]);
             }
-            // Never upsert on the fingerprint: a conflicting update must not reassign another member's chat.
+            $previous = DB::table('telegram_alert_links')->where('user_id', $user->id)->value('chat_fingerprint');
+            if ($previous !== null && $previous !== $fingerprint) {
+                $this->preferences->cancelChannels($user, ['telegram']);
+            }
+            // Se reemplaza solo el vínculo del titular. Un conflicto de huella no reasigna otro chat.
             DB::table('telegram_alert_links')->where('user_id', $user->id)->delete();
             DB::table('telegram_alert_links')->insert([
                 'user_id' => $user->id, 'chat_fingerprint' => $fingerprint, 'chat' => $challenge->chat, 'linked_at' => now(),
@@ -96,6 +101,7 @@ class TelegramAlerts
             DB::table('telegram_link_challenges')->where('user_id', $user->id)->delete();
             DB::table('telegram_alert_links')->where('user_id', $user->id)->delete();
             DB::table('alert_preferences')->where('user_id', $user->id)->update(['telegram' => false]);
+            $this->preferences->cancelChannels($user, ['telegram']);
             $this->audit->record($user, 'telegram.revoke', 'user', $user->id);
         });
     }

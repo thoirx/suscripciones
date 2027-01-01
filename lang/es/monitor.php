@@ -1,0 +1,37 @@
+<?php
+
+/* Textos del monitor y sus estados de cobertura. Mantener el mismo contrato en ES y EN. */
+return [
+    'title'=>'Monitor web', 'navigation'=>'Monitorización', 'description'=>'Tráfico, rendimiento y disponibilidad de la plataforma.',
+    'period'=>'Período', 'current'=>'Período actual', 'previous'=>'Anterior', 'refresh'=>'Actualizar',
+    'automatic'=>'Automático', 'paused'=>'Actualización automática en pausa', 'polling'=>'Actualización cada 10 s',
+    'updated'=>'Datos actualizados', 'retry'=>'No se pudo actualizar. Se conserva la última lectura.',
+    'permission_changed'=>'El acceso al monitor ya no está disponible.', 'checked'=>'Última consulta',
+    'platform'=>'Datos de la plataforma', 'queue_incidents'=>'Incidencias de cola',
+    'traffic_notes'=>'Peticiones registradas en las rutas incluidas. Los tramos sin señal quedan en blanco.',
+    'comparison_note'=>'La variación exige cobertura HTTP completa en ambas ventanas y una base distinta de cero.',
+    'no_data'=>'Sin datos', 'no_comparison'=>'Sin variación calculable', 'no_counter'=>'Sin medición',
+    'views_note'=>'No hay un contador de visitas ni de usuarios activos.',
+    'state'=>['complete'=>'Cobertura completa', 'incomplete'=>'Datos incompletos', 'absent'=>'Sin señal HTTP'],
+    'metrics'=>['requests'=>'Peticiones', 'visits'=>'Visitas', 'p95'=>'Latencia p95', 'errors'=>'Errores 5xx'],
+    'system'=>'Estado del sistema', 'external'=>'Disponibilidad externa', 'internal'=>'Señales internas',
+    'external_note'=>'Falta una sonda externa continua. Los latidos internos no miden la disponibilidad pública.',
+    'signal'=>['ok'=>'Señal recibida', 'failed'=>'Fallo observado', 'absent'=>'Sin señal'],
+    'services'=>['web'=>'Sitio público', 'laravel'=>'Aplicación Laravel', 'database'=>'MariaDB', 'smtp'=>'Correo SMTP', 'scheduler'=>'Tareas programadas'],
+    'service_note'=>[
+        'laravel'=>'Última respuesta observada de la comprobación local de Laravel.',
+        'database'=>'Último resultado registrado de la lectura de comprobación en MariaDB.',
+        'smtp'=>'Última aceptación registrada por el transporte SMTP. La entrega al destinatario requiere otra comprobación.',
+        'scheduler'=>'Última ejecución registrada del latido del planificador.',
+    ],
+    'vital_details'=>['LCP'=>'Carga del contenido principal', 'INP'=>'Respuesta a la interacción', 'CLS'=>'Estabilidad visual'],
+    'vitals'=>'Experiencia web', 'samples'=>'Muestras', 'percentile_note'=>':percentile observado, expresado como límite del tramo de histograma.',
+    'vital_note'=>'Muestras de la portada muestreada. Una métrica ausente queda sin datos.',
+    'routes'=>'Tráfico por ruta', 'routes_note'=>'Peticiones y latencia p95 por nombre de ruta.',
+    'incidents'=>'Incidentes', 'incidents_empty'=>'Sin incidentes HTTP observados.', 'incidents_unavailable'=>'Sin datos de incidentes HTTP.',
+    'incident_errors'=>'Respuestas 5xx observadas', 'incident_loss'=>'Pérdida de captura HTTP',
+    'incidents_note'=>'Avisos agregados por período. No acreditan una duración ni su resolución.',
+    'responses'=>'Respuestas HTTP',
+    'responses_text'=>[1=>'Informativas', 2=>'Correctas', 3=>'Redirecciones', 4=>'Errores de solicitud', 5=>'Errores de servidor'],
+    'previous_value'=>'Anterior: :value', 'percent_share'=>'Proporción observada de respuestas correctas',
+];

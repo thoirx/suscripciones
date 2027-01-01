@@ -1,39 +1,27 @@
-@php
-    $store = app(\App\Services\AlertPreferences::class);
-    $bot = app(\App\Services\TelegramAlerts::class);
-    $telegramAvailable = $bot->available();
-    $telegramLinked = \Illuminate\Support\Facades\Schema::hasTable('telegram_alert_links') && $bot->isLinked(auth()->user());
-    $prefs = $store->forUser(auth()->user());
-@endphp
-<aside class="stack">
-    <form class="card pad" method="POST" action="{{ route('inbox.settings.save') }}">
-        @csrf @method('PUT')
-        <h2>{{ __('fintech.channels') }}</h2>
-        @foreach(['web'=>'bell','email'=>'mail','telegram'=>'send'] as $channel=>$icon)
-            <label class="toggle">
-                <b><x-ui-icon :name="$icon" :size="17"/>{{ $channel==='web' ? __('fintech.web') : __('alerts.channel_'.$channel) }}</b>
-                <input class="switch" type="checkbox" name="{{ $channel }}" value="1" @checked($prefs[$channel]) @disabled($channel==='telegram' && !$telegramLinked)>
+{{-- Cada formulario modifica solo su canal. Las preferencias completas residen en Perfil. --}}
+@props(['prefs','telegramLinked','filter'])
+<section class="card ac-panel">
+    <div class="ac-header"><h2>{{ __('inbox_nova.channels') }}</h2><x-ui-icon name="sliders-horizontal" :size="18"/></div>
+    @foreach (['web'=>'inbox','email'=>'mail','telegram'=>'send'] as $channel => $icon)
+        <form method="POST" action="{{ route('inbox.channel') }}" data-profile-autosave="{{ route('inbox.index', [], false) }}"
+              data-saved-message="{{ __('alerts.saved') }}" data-failed-message="{{ __('profile_settings.save_failed') }}">
+            @csrf @method('PATCH')
+            <x-inbox-filters :filter="$filter"/>
+            <input type="hidden" name="channel" value="{{ $channel }}">
+            <input type="hidden" name="enabled" value="0">
+            <label class="ac-channel">
+                <span @class(['ac-chip', 'ac-mail' => $channel === 'email', 'ac-telegram' => $channel === 'telegram'])><x-ui-icon :name="$icon" :size="18"/></span>
+                <b class="ac-grow">{{ $channel === 'web' ? __('profile_settings.web_inbox') : __('alerts.channel_'.$channel) }}</b>
+                <input type="checkbox" role="switch" name="enabled" value="1" @checked($prefs[$channel])
+                    @disabled($channel === 'telegram' && !$telegramLinked)>
             </label>
-        @endforeach
-        <h3 class="spaced">{{ __('fintech.when') }}</h3>
-        <div class="pills">
-            @foreach([7,3,1,0] as $day)
-                <label><input type="checkbox" name="days[]" value="{{ $day }}" @checked(in_array($day,$prefs['days'],true))><span>{{ trans_choice('alerts.lead',$day) }}</span></label>
-            @endforeach
-        </div>
-        <details class="extra">
-            <summary>{{ __('v2.advanced') }}</summary>
-            @foreach([30,15] as $day)
-                <label class="toggle">{{ trans_choice('alerts.lead',$day) }}<input class="switch" type="checkbox" name="days[]" value="{{ $day }}" @checked(in_array($day,$prefs['days'],true))></label>
-            @endforeach
-            @foreach(['weekly','monthly'] as $key)
-                <label class="toggle">{{ __('alerts.kind_'.$key) }}<input class="switch" type="checkbox" name="{{ $key }}" value="1" @checked($prefs[$key])></label>
-            @endforeach
-            <a class="more" href="{{ route('inbox.settings') }}">{{ __('alerts.preferences') }}</a>
-        </details>
-        <div class="formfoot"><button class="bt primary"><x-ui-icon name="check" :size="17"/>{{ __('v2.save_prefs') }}</button></div>
-    </form>
-    @if($telegramAvailable || $telegramLinked)
-        @include('inbox.telegram')
-    @endif
-</aside>
+            <span class="sr-only" role="status" data-profile-save-status></span>
+            <button class="bt soft small" type="button" data-profile-save-retry hidden>{{ __('profile_settings.retry') }}</button>
+            @if ($channel !== 'telegram' || $telegramLinked)
+                <noscript><button class="bt soft small" type="submit">{{ __('account.save') }}</button></noscript>
+            @endif
+        </form>
+    @endforeach
+    <a class="ac-action" href="{{ route('inbox.settings') }}">{{ __('inbox_nova.manage') }} <x-ui-icon name="arrow-right" :size="16"/></a>
+    <p class="ac-caption">{{ __('inbox_nova.channel_caption') }}</p>
+</section>

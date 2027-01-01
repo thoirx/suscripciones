@@ -1,0 +1,122 @@
+/* Medidas de identidad de assets/public.css de Nova. Los controles usan los formularios reales. */
+.pub-authbody {
+  width: min(89%, 1150px);
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(415px, .92fr);
+  gap: 7%;
+  align-items: center;
+  padding: 40px 0 64px;
+}
+.pub-authart { text-align: center; }
+.pub-authart h2 { font-size: clamp(24px, 2.4vw, 36px); margin: 20px 0 12px; }
+.pub-authart p { font-size: 15px; }
+.pub-authart .pub-orbit { max-width: 470px; margin-inline: auto; }
+.pub-authart .pub-sat { pointer-events: none; }
+.pub-authart .pub-sat .logo { --s: 56px; }
+.pub-orbit [data-decorative-planet='netflix'] { --x: 21%; --y: 22%; --wait: 0s; }
+.pub-orbit [data-decorative-planet='spotify'] { --x: 73%; --y: 16%; --wait: -1.3s; }
+.pub-orbit [data-decorative-planet='chatgpt'] { --x: 90%; --y: 50%; --wait: -2.6s; }
+.pub-orbit [data-decorative-planet='disney-plus'] { --x: 69%; --y: 82%; --wait: -3.9s; }
+.pub-orbit [data-decorative-planet='figma'] { --x: 26%; --y: 82%; --wait: -5.2s; }
+.pub-orbit [data-decorative-planet='prime-video'] { --x: 10%; --y: 52%; --wait: -6.5s; }
+.pub-authcard {
+  --cue: var(--mint);
+  width: min(100%, 468px);
+  min-width: 0;
+  justify-self: center;
+  padding: clamp(28px, 2.7vw, 42px);
+  background: linear-gradient(150deg, #142130, var(--panel) 40%);
+  border: 1px solid #2b394b;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+}
+.pub-authcard h1 { font-size: clamp(29px, 2.45vw, 36px); }
+.pub-authcard > p { font-size: 15px; margin: 10px 0 20px; }
+.pub-authcard .pub-buttons { margin: 20px 0; gap: 5px; }
+.pub-authcard .pub-buttons .btn { flex: 1 1 100%; }
+.pub-authcard small { display: block; color: var(--muted); font-size: 12px; }
+.pub-authcard .pub-hint { margin-top: 6px; }
+.pub-authcard .zs-message { margin-top: 6px; }
+.pub-authcard .notice { margin-bottom: 20px; }
+.pub-authform .pub-field { display: block; margin-bottom: 17px; }
+.pub-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+  color: #e0e9f4;
+  font-weight: 580;
+  font-size: 13px;
+}
+.pub-label a, .pub-cross a, .pub-cross button { font-weight: 600; color: var(--mint); }
+.pub-label a:hover, .pub-cross a:hover, .pub-cross button:hover, .pub-remind :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pub-control { position: relative; display: flex; align-items: center; }
+.pub-control > svg, .pub-eye { position: absolute; color: var(--muted); }
+.pub-control > svg { left: 15px; pointer-events: none; }
+.pub-authcard .pub-control input[id][type] {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding-inline: 43px 42px;
+  background: #0e1621;
+  border: 1px solid #2b394b;
+  border-radius: 10px;
+  color: var(--text);
+}
+.pub-authcard .pub-control input[id][aria-invalid='true'] { border-color: #ff8394; }
+.pub-authcard .pub-control input:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
+.pub-authcard #account-code {
+  /* El código operativo es alfanumérico y más largo que el decorativo de la maqueta. */
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+}
+.pub-eye {
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+}
+.pub-eye:hover { color: white; }
+.pub-authform > .btn {
+  width: 100%;
+  margin-top: 5px;
+  border-radius: 12px;
+  font-size: 15px;
+  min-height: 50px;
+}
+.pub-cross, .pub-remind { text-align: center; margin-top: 20px; color: var(--muted); font-size: 13px; }
+.pub-cross { border-top: 1px solid var(--line); padding-top: 20px; }
+.pub-cross a { display: inline-block; }
+.pub-cross a + a { margin-inline-start: 10px; }
+.pub-remind :is(a, button) { padding: 5px 0; font-weight: 650; color: #79b4fc; }
+@media (max-width: 1100px) {
+  .pub-authbody { width: 92%; }
+}
+@media (max-width: 940px) {
+  .pub-authbody { grid-template-columns: minmax(0, 1fr) minmax(365px, 1.3fr); gap: 3%; }
+}
+@media (max-width: 800px) {
+  .pub-authbody { grid-template-columns: 1fr; gap: 30px; padding-block: 24px 55px; }
+  .pub-authart { display: none; }
+  .pub-authcard .pub-control input { font-size: 16px; }
+}
+@media (max-width: 610px) {
+  .pub-authbody { width: calc(100% - 36px); }
+  .pub-authcard { padding: 23px; border-radius: 20px; }
+  .pub-shell .pub-authcard h1 { font-size: 28px; }
+}
+@media (max-width: 375px) {
+  .pub-authbody { width: calc(100% - 28px); }
+  .pub-authcard { padding: 20px 16px; }
+  .pub-authcard #account-code { letter-spacing: 0; }
+}

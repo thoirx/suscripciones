@@ -1,0 +1,32 @@
+<?php
+
+// Rótulos del presupuesto mensual, en el mismo idioma que el resumen.
+return [
+    'profile_intro' => 'Gestiona tu cuenta y adapta ZanevSpace a tus hábitos.',
+    'account_tab' => 'Cuenta',
+    'reminders_tab' => 'Recordatorios',
+    'verified' => 'Verificado',
+    'analytics' => 'Análisis',
+    'analytics_intro' => 'Entiende tu gasto y encuentra oportunidades de ahorro.',
+    'settings' => 'Presupuesto',
+    'personal_settings' => 'Ajustes personales',
+    'monthly' => 'Presupuesto mensual',
+    'limit' => 'Límite mensual',
+    'amount' => 'Importe',
+    'save' => 'Guardar presupuesto',
+    'adjust' => 'Ajustar presupuesto',
+    'discard' => 'Descartar',
+    'goal' => 'Fija un objetivo de gasto para tus suscripciones en',
+    'compare' => 'Compara el gasto mensual equivalente de tus suscripciones activas con tu límite para cada divisa.',
+    'used' => 'Del presupuesto',
+    'over' => 'Exceso de',
+    'remaining' => 'Disponible ·',
+    'not_set' => 'Sin límite configurado',
+    'percent_undefined' => 'Sin porcentaje',
+    'saved' => 'Presupuesto actualizado.',
+    'period_changed' => 'El mes ha cambiado. Revisa el período antes de guardar.',
+    'invalid_limit' => 'Introduce un importe no negativo con la precisión de la moneda, hasta 9.999.999.',
+    'limit_changed' => 'Otro guardado cambió el límite que intentas editar. Hemos cargado los límites vigentes. Revisa los cambios y vuelve a guardar.',
+    'reload_limits' => 'Vuelve a abrir el presupuesto para cargar sus límites vigentes.',
+    'enter_limit' => 'Indica al menos un límite.',
+];

@@ -4,13 +4,16 @@
 
 use App\Http\Controllers\ErrorResponse;
 use App\Http\Controllers\FormFeedback;
+use App\Http\Middleware\ReadCatalogPreviewSession;
 use App\Http\Middleware\RequireTrustedHost;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\StartMonitorTimer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Validation\ValidationException;
 
 $basePath = dirname(__DIR__);
@@ -22,7 +25,10 @@ $app = Application::configure(basePath: $basePath)
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(RequireTrustedHost::class);
+        $middleware->append(StartMonitorTimer::class);
         $middleware->web(append: [SetLocale::class]);
+        // La ruta privada de PNG abre su sesión sin escritura antes de comprobar la cuenta.
+        $middleware->prependToPriorityList(StartSession::class, ReadCatalogPreviewSession::class);
         $middleware->validateCsrfTokens(except: ['integrations/telegram']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

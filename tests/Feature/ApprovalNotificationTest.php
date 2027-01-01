@@ -22,12 +22,12 @@ class ApprovalNotificationTest extends TestCase
         $en = $this->account('user','en','pending_approval');
 
         $this->actingAs($ordinary)->withSession(['auth_version'=>0])
-            ->patch('/admin/users/'.$es->id,['action'=>'approve'])->assertForbidden();
+            ->patch('/admin/users/'.$es->id,['expected_version'=>$es->auth_version, 'action'=>'approve'])->assertForbidden();
         Notification::assertNothingSent();
 
-        $this->actingAs($admin)->patch('/admin/users/'.$es->id,['action'=>'approve'])->assertRedirect('/admin/users');
-        $this->patch('/admin/users/'.$es->id,['action'=>'approve'])->assertSessionHasErrors('action');
-        $this->patch('/admin/users/'.$en->id,['action'=>'approve'])->assertRedirect('/admin/users');
+        $this->actingAs($admin)->patch('/admin/users/'.$es->id,['expected_version'=>$es->auth_version, 'action'=>'approve'])->assertRedirect('/admin/users');
+        $this->patch('/admin/users/'.$es->id,['expected_version'=>$es->fresh()->auth_version, 'action'=>'approve'])->assertSessionHasErrors('action');
+        $this->patch('/admin/users/'.$en->id,['expected_version'=>$en->auth_version, 'action'=>'approve'])->assertRedirect('/admin/users');
         Notification::assertSentToTimes($es, AccountApproved::class, 1);
         Notification::assertSentToTimes($en, AccountApproved::class, 1);
         Notification::assertSentTo($es,AccountApproved::class,function (AccountApproved $notification, array $channels, User $account): bool {
@@ -46,7 +46,7 @@ class ApprovalNotificationTest extends TestCase
         DB::beginTransaction();
         try {
             $this->actingAs($admin)->withSession(['auth_version'=>0])
-                ->patch('/admin/users/'.$pending->id,['action'=>'approve'])->assertRedirect('/admin/users');
+                ->patch('/admin/users/'.$pending->id,['expected_version'=>$pending->auth_version, 'action'=>'approve'])->assertRedirect('/admin/users');
             $this->assertDatabaseHas('users',['id'=>$pending->id,'status'=>'active']);
             Notification::assertNothingSent();
         } finally {

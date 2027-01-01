@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'title' => 'Permisos por rango',
+    'intro' => 'Consulta y configura las acciones disponibles para cada rango.',
+    'matrix' => 'Matriz de acceso',
+    'sysop' => 'Los permisos de SysOp son fijos.',
+    'permission' => 'Permiso',
+    'discard' => 'Descartar cambios',
+    'unavailable' => 'No disponible',
+    'confirm_title' => 'Confirmar cambios de permisos',
+    'confirm_text' => 'La decisión se aplica a las cuentas de los rangos indicados, incluidas sus sesiones abiertas.',
+    'confirm' => 'Confirmar y guardar',
+    'enabled' => 'Activar',
+    'disabled' => 'Desactivar',
+    'unchanged' => 'La selección coincide con los permisos vigentes.',
+    'stale' => 'Los permisos cambiaron mientras editabas. Revisa la matriz actual antes de volver a guardar.',
+    'revision_required' => 'Consulta la matriz actual y confirma la selección con su revisión para guardar los permisos.',
+    'revision_invalid' => 'La revisión de permisos no es válida. Abre de nuevo la matriz para continuar.',
+    'rows' => [
+        'own-subscriptions' => 'Gestionar sus propias suscripciones',
+        'own-preferences' => 'Editar preferencias personales',
+        'approve-users' => 'Revisar solicitudes de acceso',
+        'manage-catalog' => 'Gestionar marcas y atribuciones',
+        'manage-users' => 'Administrar cuentas',
+        'suspend-users' => 'Suspender y reactivar cuentas',
+        'web-monitor' => 'Consultar el monitor web',
+        'audit-operations' => 'Consultar y exportar auditoría',
+        'approval-policy' => 'Configurar registro y aprobación',
+        'manage-ranks' => 'Gestionar permisos por rango',
+    ],
+];

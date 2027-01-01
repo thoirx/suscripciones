@@ -13,6 +13,8 @@
         @can($action === 'approve' ? 'approve-users' : 'suspend-users')
             <form action="{{ route('admin.users.update', $account) }}" method="POST">
                 @csrf @method('PATCH')
+                {{-- Confirma la versión que se renderizó junto a esta acción. --}}
+                <input type="hidden" name="expected_version" value="{{ $account->auth_version }}">
                 <button class="admin-action" name="action" value="{{ $action }}">{{ __('account.'.$action) }}</button>
             </form>
         @endcan

@@ -1,5 +1,7 @@
 <?php
 
+/* Nota de aprendizaje. Gestiona versiones, revisiones y almacenamiento privado de los PNG del catálogo. */
+
 namespace App\Services;
 
 use App\Models\CatalogLogo;
@@ -45,6 +47,40 @@ class CatalogLogos
             $this->createPending($service, $operator, $metadata, $bytes, $digest, $files);
 
             return true;
+        });
+    }
+
+    /** Añade versiones de Nova por huella y comparte una sola transacción con su catálogo y auditoría. */
+    public function queueNova(ImportCatalog $import, array $bundle, User $actor): array
+    {
+        return $this->withFileWrites(function (array &$files) use ($import, $bundle, $actor): array {
+            $operator = $this->operator($actor);
+            $result = $import->runNova($bundle);
+            $services = CatalogService::query()->whereKey(array_values($result['ids']))->lockForUpdate()->get()->keyBy('slug');
+            $versions = CatalogLogo::query()->whereIn('catalog_service_id', array_values($result['ids']))
+                ->lockForUpdate()->latest('id')->get()->groupBy('catalog_service_id');
+            $queued = 0;
+            foreach ($bundle['marks'] as $slug => $mark) {
+                $service = $services->get($slug);
+                $digest = $mark['sha256'];
+                $prior = $versions->get($service->id)?->first(fn (CatalogLogo $version): bool =>
+                    $version->sha256 === $digest || ($version->provenance['input_sha256'] ?? null) === $digest);
+                if ($prior) {
+                    // El historial local prevalece. Si la versión previa está dañada, se informa en lugar de sustituirla.
+                    $directory = str_starts_with($prior->path, 'catalog-logos/approved/') ? 'approved' : 'quarantine';
+                    if (CatalogLogo::readImage($prior->path, $prior->sha256, $directory) === null) {
+                        throw new \RuntimeException("La versión anterior no se puede cotejar para {$slug}.");
+                    }
+
+                    continue;
+                }
+                $this->createPending($service, $operator, $mark['metadata'], $mark['bytes'], $digest, $files);
+                $queued++;
+            }
+
+            return ['categories' => $result['categories'], 'services' => $result['services'],
+                'aliases' => $result['aliases'], 'queued_versions' => $queued,
+                'preserved_versions' => count($bundle['marks']) - $queued];
         });
     }
 
@@ -344,17 +380,81 @@ class CatalogLogos
         ];
     }
 
+    /**
+     * Resuelve la fuente y el crédito que corresponden a los bytes visibles hoy.
+     * La información de la cola de revisión y las rutas de almacenamiento quedan en privado.
+     */
+    public function visibleAttribution(CatalogService $service): ?array
+    {
+        if (! $service->logo_approved_at) {
+            $local = app(PrivateCatalog::class)->version($service);
+            return $local && $local['credit']
+                ? ['credit' => $local['credit'], 'source' => $local['credit']['source'], 'sha256' => $local['input']]
+                : null;
+        }
+
+        $version = $service->approvedLogo;
+        $publication = $version?->provenance['publication'] ?? [];
+        if (! $version || $version->sha256 !== $service->logo_sha256
+            || ($publication['output_sha256'] ?? $version->sha256) !== $version->sha256
+            || (isset($publication['input_sha256']) && $publication['input_sha256'] !== ($version->provenance['input_sha256'] ?? null))) {
+            return null;
+        }
+
+        $credit = $publication['credit'] ?? null;
+        $source = $credit['source'] ?? $publication['source'] ?? null;
+        if (! is_string($source) || ! filter_var($source, FILTER_VALIDATE_URL)
+            || ! in_array(parse_url($source, PHP_URL_SCHEME), ['http', 'https'], true)
+            || ! $service->hasPublishedLogo()) {
+            return null;
+        }
+
+        return ['credit' => $credit, 'source' => $source, 'sha256' => $version->sha256];
+    }
+
+    /** El detalle administrativo muestra la decisión del inventario sin conceder destinos nuevos. */
+    public function reviewDestinations(CatalogService $service, CatalogLogo $version): array
+    {
+        if (! isset($version->provenance['input_sha256'])) {
+            return [];
+        }
+
+        return $this->rightsFor($service, $version)['destinations'];
+    }
+
+    /** Limita el historial visible a decisiones sobre las versiones seleccionadas y a sus campos de revisión. */
+    public function reviewHistory(array $versionIds): array
+    {
+        return DB::table('audit_logs')->where('target_type', 'catalog_logo')->whereIn('target_id', $versionIds)
+            ->whereIn('action', [
+                'catalog.logo.submit', 'catalog.logo.approve', 'catalog.logo.publish_initial',
+                'catalog.logo.reject', 'catalog.logo.withdraw', 'catalog.logo.restore', 'catalog.logo.rollback_initial',
+            ])->latest('id')->limit(100)->get(['target_id','action','created_at','changes'])
+            ->map(static function (object $event): array {
+                $change = json_decode($event->changes ?? '{}', true) ?: [];
+
+                return [
+                    'version' => (int) $event->target_id, 'action' => $event->action, 'date' => $event->created_at,
+                    'sha256' => $change['sha256'] ?? null, 'reference' => $change['reference'] ?? null,
+                    'previous' => $change['previous_status'] ?? null,
+                ];
+            })->all();
+    }
+
+    private function rightsFor(CatalogService $service, CatalogLogo $version): array
+    {
+        return app(InitialCatalogRights::class)->decision([
+            'slug' => $service->slug, 'name' => $service->name, 'sha256' => $version->sha256,
+            'metadata' => ['source' => $version->source, 'provenance' => $version->provenance],
+        ]);
+    }
+
     private function publicationFor(CatalogService $service, CatalogLogo $logo): ?array
     {
         if (! isset($logo->provenance['input_sha256'])) {
             return null;
         }
-        $decision = app(InitialCatalogRights::class)->decision([
-            'slug' => $service->slug,
-            'name' => $service->name,
-            'sha256' => $logo->sha256,
-            'metadata' => ['source' => $logo->source, 'provenance' => $logo->provenance],
-        ]);
+        $decision = $this->rightsFor($service, $logo);
         if (! $decision['publish']) {
             return null;
         }

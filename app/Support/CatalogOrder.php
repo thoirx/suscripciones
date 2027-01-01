@@ -46,6 +46,12 @@ final class CatalogOrder
         'xbox-game-pass', 'youtube-music', 'youtube-premium', 'zapier', 'zoom',
     ];
 
+    /** Nova conserva la selección destacada existente y añade Appbox al final de ese bloque. */
+    public static function featuredInNova(): array
+    {
+        return [...self::FAVORITES, 'appbox'];
+    }
+
     public static function apply(Builder $query, bool $popularFirst = true): Builder
     {
         $slugs = $popularFirst

@@ -746,8 +746,7 @@ kbd {
   transform: translateX(-50%);
 }
 .hit:before,
-.hit:after,
-.hit span {
+.hit:after {
   display: none;
   position: absolute;
   pointer-events: none;
@@ -770,20 +769,8 @@ kbd {
   background: #50f0bf;
   box-shadow: 0 0 0 6px #60e7ae31;
 }
-.hit span {
-  white-space: nowrap;
-  font-size: 12px;
-  font-weight: 600;
-  background: #d9fff4;
-  color: #051b16;
-  padding: 7px 10px;
-  transform: translate(calc(-50% + 18px), -100%);
-  border-radius: 8px;
-  top: calc(var(--y) - 13px);
-}
-.hit:is(:hover, :focus-visible):before,
-.hit:is(:hover, :focus-visible):after,
-.hit:is(:hover, :focus-visible) span {
+.hit.nova-chart-active:before,
+.hit.nova-chart-active:after {
   display: block;
 }
 .donutbody {

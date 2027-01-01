@@ -13,10 +13,7 @@
             </a>
             @if($version)
                 @php($visible = $item->hasPublishedLogo())
-                <dialog id="brand-{{ $item->id }}" aria-labelledby="brand-label-{{ $item->id }}">
-                    <header class="cardhead"><h2 id="brand-label-{{ $item->id }}">{{ $item->name }}</h2>
-                        <button class="bt ib" data-close-dialog aria-label="{{ __('v2.close') }}"><x-ui-icon name="x" :size="17"/></button>
-                    </header>
+                <x-nova-dialog id="brand-{{ $item->id }}" :title="$item->name">
                     <div class="servicepick">
                         <x-catalog-mark :service="$item" :size="58"/>
                         <div><b>{{ $item->category->label() }}</b><p>{{ $item->website }}</p></div>
@@ -29,7 +26,7 @@
                         <a class="bt soft" href="{{ route('admin.services.edit',$item) }}">{{ __('fintech.brand_manage') }}</a>
                         <button class="bt primary" name="action" value="{{ $visible ? 'hide' : 'show' }}">{{ __($visible ? 'fintech.hide_png' : 'fintech.show_png') }}</button>
                     </form>
-                </dialog>
+                </x-nova-dialog>
             @endif
         @endforeach
     </div>

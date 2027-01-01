@@ -8,6 +8,8 @@ use App\Enums\AccountStatus;
 use App\Models\User;
 use App\Services\AccountCodes;
 use App\Services\AccessAudit;
+use App\Services\AlertPreferences;
+use App\Services\GlobalSettings;
 use App\Services\ManageAccountAccess;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -79,6 +81,23 @@ class ProfileController extends Controller
         return to_route('profile.edit')->with('status', __('account.profile_saved'));
     }
 
+    /** Restablece preferencias generales sin alterar identidad, avisos por servicio ni sesiones. */
+    public function restorePreferences(Request $request, AlertPreferences $preferences): RedirectResponse
+    {
+        $actor = $request->user();
+        DB::transaction(function () use ($actor, $preferences): void {
+            $account = User::query()->lockForUpdate()->findOrFail($actor->id);
+            abort_unless($account->status === AccountStatus::Active && $account->auth_version === $actor->auth_version, 403);
+            $account->forceFill(GlobalSettings::identityDefaults() + ['currency' => 'EUR'])->save();
+            if ($preferences->available()) {
+                $preferences->restoreUser($account);
+            }
+        }, 3);
+        $request->session()->forget('locale');
+
+        return to_route('profile.edit')->with('status', __('profile_settings.restored'));
+    }
+
     public function password(Request $request, AccessAudit $audit, AccountCodes $codes): RedirectResponse
     {
         $data = $request->validate([
@@ -103,6 +122,6 @@ class ProfileController extends Controller
         $request->session()->put('auth_version', $version);
         $request->session()->regenerate();
 
-        return to_route('profile.edit')->with('status', __('account.password_changed'));
+        return to_route('profile.security')->with('status', __('account.password_changed'));
     }
 }

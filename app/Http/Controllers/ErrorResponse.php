@@ -18,7 +18,7 @@ use Throwable;
 
 final class ErrorResponse
 {
-    private const STATUSES = [400, 401, 403, 404, 405, 419, 422, 429, 500, 502, 503, 504];
+    private const STATUSES = [400, 401, 403, 404, 405, 408, 410, 413, 419, 422, 429, 500, 502, 503, 504];
 
     public static function render(Throwable $error, Request $request): ?Response
     {
@@ -33,10 +33,10 @@ final class ErrorResponse
         if ($status < 400 || $status >= 600) {
             return null;
         }
-        return self::forStatus($request, $status, $error instanceof HttpExceptionInterface ? $error->getHeaders() : [], $error);
+        return self::forStatus($request, $status, $error instanceof HttpExceptionInterface ? $error->getHeaders() : []);
     }
 
-    public static function forStatus(Request $request, int $status, array $headers = [], ?Throwable $exception = null): Response
+    public static function forStatus(Request $request, int $status, array $headers = []): Response
     {
         $reference = $status >= 500 ? self::reference($request) : null;
 
@@ -50,6 +50,9 @@ final class ErrorResponse
             }
             $headers['Cache-Control'] = 'private, no-store';
             $headers['Content-Language'] = $locale;
+        } elseif (! $request->hasSession()) {
+            // Una ruta inexistente puede fallar antes del middleware web. El idioma no necesita una cuenta.
+            app()->setLocale($request->getPreferredLanguage(config('app.supported_locales')) ?? config('app.default_locale'));
         }
 
         if ($request->expectsJson()) {
@@ -64,7 +67,8 @@ final class ErrorResponse
             $response = response('', $status, $headers)->header('Content-Type', 'text/plain; charset=UTF-8');
         } else {
             $view = in_array($status, self::STATUSES, true) ? (string) $status : ($status >= 500 ? '5xx' : '4xx');
-            $response = response()->view('errors.'.$view, ['exception' => $exception], $status, $headers);
+            // Las vistas reciben solo el estado. Los detalles de la excepción quedan fuera del documento.
+            $response = response()->view('errors.'.$view, ['status' => $status], $status, $headers);
             if ($status === 500) {
                 $response->header('X-Error-Reference', $reference);
             }

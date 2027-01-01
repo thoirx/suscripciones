@@ -1,0 +1,447 @@
+/* Conserva las reglas del calendario Nova dentro de su vista Blade. */
+.nova-calendar .h-pay small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 450;
+  margin-top: 1px;
+}
+.nova-calendar .h-pay {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.nova-calendar .h-pay:last-child {
+  border-bottom: 0;
+}
+.nova-calendar .h-pay > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nova-calendar .h-pay > b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.nova-calendar .h-pay b {
+  font-weight: 640;
+}
+.nova-calendar .h-pay > svg {
+  color: var(--muted);
+}
+.nova-calendar .h-pay:hover {
+  color: var(--mint);
+}
+.nova-calendar .h-datebox {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  line-height: 1.1;
+  flex: none;
+  width: 42px;
+  height: 45px;
+  border-radius: 10px;
+  background: #1a2938;
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 6px;
+}
+.nova-calendar .h-datebox b {
+  font-size: 15px;
+  color: var(--text);
+}
+.nova-calendar .h-break {
+  background: #1b2c35;
+  color: #adcac6;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.nova-calendar .h-break strong {
+  color: var(--mint);
+  font-size: 17px;
+}
+.nova-calendar .h-calendar {
+  overflow: hidden;
+}
+.nova-calendar .h-cal-top,
+  .nova-calendar .h-cal-stats {
+  padding: 18px var(--pad);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.nova-calendar .h-cal-top > .row {
+  flex-wrap: wrap;
+}
+.nova-calendar .h-cal-top h2 {
+  min-width: 170px;
+  text-align: center;
+}
+.nova-calendar .h-cal-top select {
+  max-width: 210px;
+  min-height: 37px;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.nova-calendar .h-cal-stats {
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  gap: 24px;
+  padding-block: 14px;
+  color: var(--muted);
+}
+.nova-calendar .h-cal-stats span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.nova-calendar .h-cal-stats svg {
+  color: var(--mint);
+  margin-right: 3px;
+}
+.nova-calendar .h-cal-stats b {
+  color: var(--text);
+  font-weight: 620;
+}
+.nova-calendar .h-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.nova-calendar .h-days > div {
+  background: var(--alt);
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 560;
+  padding: 10px;
+}
+.nova-calendar .h-day {
+  padding: 9px;
+  min-height: clamp(109px, 8.5vw, 154px);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  background: #0f1723;
+}
+.nova-calendar .h-day:nth-child(7n) {
+  border-right: 0;
+}
+.nova-calendar .h-day > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-weight: 580;
+  font-size: 13px;
+}
+.nova-calendar .h-day-today {
+  background: #112823;
+  box-shadow: inset 0 0 0 1px #59efc255;
+}
+.nova-calendar .h-day-today > span:first-child {
+  background: var(--mint);
+  color: #08241f;
+}
+.nova-calendar .h-day-muted {
+  background: #0b111c;
+  color: #566578;
+}
+.nova-calendar .h-day:hover,
+  .nova-calendar .h-day:focus-visible {
+  background: #172536;
+  outline-offset: -2px;
+}
+.nova-calendar .h-event {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #173631;
+  color: #87f5cf;
+  border-radius: 8px;
+  padding: 7px 8px;
+  width: 100%;
+  font-size: 11.5px;
+  font-weight: 560;
+}
+.nova-calendar .h-event span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nova-calendar .h-event b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.nova-calendar .h-agenda {
+  padding: 8px var(--pad);
+}
+.nova-calendar .h-ag-date {
+  margin-left: auto;
+  color: var(--muted);
+}
+.nova-calendar .h-agenda-under {
+  display: none;
+}
+@media (min-width: 1001px) and (max-width: 1250px), (min-width: 821px) and (max-width: 950px) {
+  .nova-calendar .h-event {
+    padding: 5px;
+    gap: 4px;
+  }
+  .nova-calendar .h-event b {
+    display: none;
+  }
+  .nova-calendar .h-calendar .h-cal-top {
+    justify-content: center;
+  }
+}
+@media (max-width: 1080px) and (min-width: 1001px), (max-width: 880px) {
+  .nova-calendar .h-cal-top {
+    justify-content: center;
+  }
+  .nova-calendar .h-cal-top select {
+    font-size: 12px;
+  }
+  .nova-calendar .h-cal-stats {
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .nova-calendar .h-cal-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .nova-calendar .h-days > div {
+    padding-inline: 0;
+  }
+  .nova-calendar .h-day {
+    align-items: center;
+    padding: 6px 3px;
+    gap: 4px;
+    min-height: 77px;
+  }
+  .nova-calendar .h-day > span:first-child {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  .nova-calendar .h-event {
+    width: auto;
+    padding: 0;
+    background: none;
+  }
+  .nova-calendar .h-event span,
+  .nova-calendar .h-event b,
+  .nova-calendar .h-ag-date {
+    display: none;
+  }
+  .nova-calendar .h-agenda-under {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .nova-calendar .h-agenda-under h3 {
+    margin: 0 var(--pad);
+  }
+  .nova-calendar .h-agenda-under .h-pay {
+    gap: 8px;
+  }
+  .nova-calendar .h-cal-top .row {
+    gap: 6px;
+    justify-content: center;
+  }
+  .nova-calendar .h-cal-top h2 {
+    min-width: auto;
+  }
+  .nova-calendar .h-cal-stats {
+    gap: 8px 14px;
+    font-size: 12px;
+  }
+  .nova-calendar .h-cal-top .z-seg a {
+    font-size: 11px;
+  }
+}
+@media (max-width: 560px) {
+  .nova-calendar .h-pay {
+    gap: 9px;
+  }
+  .nova-calendar .h-datebox {
+    margin-right: 2px;
+  }
+  .nova-calendar .h-cal-top select {
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .nova-calendar .h-cal-top {
+    padding-inline: 10px;
+  }
+  .nova-calendar .h-cal-top h2 {
+    font-size: 15px;
+  }
+  .nova-calendar .h-cal-top .bt {
+    padding-inline: 7px;
+  }
+}
+
+.nova-calendar .h-history {
+  color: #8facc8;
+  background: #1a293d;
+}
+.nova-calendar .h-history img {
+  opacity: 0.82;
+}
+.nova-calendar .h-cal-stats .h-hist-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.nova-calendar .h-hist-toggle input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.nova-calendar .h-cal-note {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 11px var(--pad);
+  border-top: 1px solid var(--line);
+  background: #101a28;
+}
+.nova-calendar .h-pay.h-hist-row > span > b {
+  color: #bed3ee;
+}
+.nova-calendar .h-pay.h-hist-row .h-datebox {
+  color: #9aaec3;
+}
+@media (max-width: 760px) {
+  .nova-calendar .h-history {
+    background: none;
+  }
+  .nova-calendar .h-history img {
+    opacity: 0.65;
+  }
+  .nova-calendar .h-cal-stats .h-hist-toggle {
+    margin: auto;
+  }
+}
+
+/* Los enlaces conservan los estados de los botones del prototipo y tienen destino sin JavaScript. */
+.nova-calendar .h-cal-top,
+.nova-calendar .h-cal-top > .row,
+.nova-calendar .h-cal-stats {
+  display: flex;
+  align-items: center;
+}
+.nova-calendar .h-cal-top { justify-content: space-between; }
+.nova-calendar .h-cal-top > .row { gap: 9px; }
+.nova-calendar .h-head select {
+  min-height: 42px;
+  min-width: 77px;
+  width: auto;
+}
+.nova-calendar .h-cal-top select { width: auto; min-height: 37px; }
+.nova-calendar .h-cal-top .z-seg a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 29px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-weight: 580;
+  line-height: 1.25;
+}
+.nova-calendar .h-cal-top .z-seg a[aria-current] {
+  background: #1b3c38;
+  color: var(--mint);
+  box-shadow: inset 0 0 0 1px #5fecca10;
+}
+.nova-calendar .h-day:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
+.nova-calendar .h-day > .h-event { min-width: 0; }
+.nova-calendar .h-event > .logo { display: grid; flex: none; }
+.nova-calendar .h-event > span:nth-child(2) { min-width: 0; }
+.nova-calendar .h-paid { background: #293650; color: #d3dcff; }
+.nova-calendar .h-paid-row small { color: #b6c8fb; }
+.nova-calendar .h-cal-stats .h-hist-toggle input { accent-color: var(--mint); }
+.nova-calendar #agenda:not(.h-agenda-under) > h3 { margin: 14px var(--pad) 0; }
+.nova-calendar .calendar-all-days { margin: 6px var(--pad) 0; }
+.nova-calendar .h-pay > svg { flex: none; }
+.nova-calendar .calendar-day-dialog .h-break { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 880px) {
+  .nova-calendar .h-cal-top { justify-content: center; }
+}
+@media (max-width: 760px) {
+  .nova-calendar .h-cal-top > .row { justify-content: center; gap: 6px; }
+  .nova-calendar .h-pay { gap: 8px; }
+}
+@media (max-width: 420px) {
+
+  .nova-calendar .h-cal-top .z-seg a { padding-inline: 8px; }
+  .nova-calendar .h-head .actions { justify-content: flex-start; }
+}
+
+/* El shell solo define --line en navegación y pie. La cuadrícula usa el mismo borde dentro del contenido. */
+.nova-calendar {
+  --line: #243040;
+  --alt: #182331;
+  --pad: 24px;
+}
+.nova-calendar .h-calendar { background: #111925; }
+.nova-calendar .h-cal-top .icon-btn.small {
+  display: inline-grid;
+  place-items: center;
+  width: 33px;
+  min-height: 33px;
+  padding: 0;
+  color: var(--muted);
+}
+.nova-calendar [data-calendar-today] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 33px;
+  padding: 7px 11px;
+  border: 1px solid #2c3949;
+  border-radius: 8px;
+  background: var(--alt);
+  color: var(--text);
+  font-size: 12px;
+}
+.nova-calendar .h-cal-top .z-seg a { font-size: 12px; }
+.nova-calendar .h-days > div,
+.nova-calendar .h-day { min-width: 0; }
+@media (max-width: 1100px) {
+  .nova-calendar { --pad: 20px; }
+}
+@media (max-width: 760px) {
+  .nova-calendar { --pad: 17px; }
+  .nova-calendar .h-cal-top .z-seg a { font-size: 11px; }
+}
+@media (max-width: 560px) {
+  .nova-calendar .h-cal-top > .row:last-child { width: 100%; }
+  .nova-calendar .h-cal-top select { max-width: 100%; width: 100%; margin-bottom: 5px; }
+}
+@media (max-width: 375px) {
+  .nova-calendar { --pad: 14px; }
+}

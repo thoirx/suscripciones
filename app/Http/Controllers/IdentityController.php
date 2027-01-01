@@ -8,6 +8,7 @@ use App\Enums\AccountStatus;
 use App\Models\User;
 use App\Services\AccessAudit;
 use App\Services\AccountCodes;
+use App\Services\GlobalSettings;
 use App\Services\IdentityLimits;
 use App\Services\ManageAccountAccess;
 use Closure;
@@ -73,6 +74,8 @@ class IdentityController extends Controller
                     'email' => $data['email'],
                     'password' => $data['password'],
                 ]);
+                // Solo el alta nueva hereda la zona y el idioma. La elección de la sesión tiene prioridad.
+                $user->forceFill(GlobalSettings::identityDefaults());
                 if (in_array($locale, config('app.supported_locales'), true)) {
                     $user->locale = $locale;
                 }
@@ -274,6 +277,8 @@ class IdentityController extends Controller
             'inbox.index' => null, 'inbox.settings' => null, 'expense-categories.index' => null,
             'admin.users.index' => 'manage-users', 'admin.services.index' => 'manage-catalog',
             'admin.permissions.index' => 'manage-ranks',
+            'admin.audit.index' => 'view-audit',
+            'admin.operations.index' => 'operate-jobs',
         ];
         foreach ($routes as $route => $permission) {
             if (in_array($destination, [route($route), route($route, absolute: false)], true)

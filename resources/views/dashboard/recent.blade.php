@@ -1,6 +1,6 @@
     <x-panel class="tabcard">
-        <header class="cardhead"><h2>{{ __('dashboard.recent') }}</h2><a class="more" href="{{ route('subscriptions.index') }}">{{ __('v2.view_all') }} <x-ui-icon name="arrow" :size="16" /></a></header>
-        <x-data-table :caption="__('dashboard.recent')" class="renewal-table subtable">
+        <header class="cardhead"><h2>{{ __('dashboard.recent') }}</h2><a class="more" href="{{ route('subscriptions.index', array_filter(['currency'=>$currencyFilter])) }}">{{ __('v2.view_all') }} <x-ui-icon name="arrow" :size="16" /></a></header>
+        <x-data-table :caption="__('dashboard.recent')" variant="renewals" class="renewal-table">
             <thead><tr>
                 <th scope="col">{{ __('calendar.service') }}</th>
                 <th scope="col">{{ __('subscriptions.table_amount') }}</th>

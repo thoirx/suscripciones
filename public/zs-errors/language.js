@@ -8,6 +8,9 @@
     document.querySelectorAll('body span[lang]').forEach((el) => {
       el.hidden = el.lang !== lang;
     });
+    document.querySelectorAll('[data-zs-only]').forEach((el) => {
+      el.hidden = el.dataset.zsOnly !== lang;
+    });
     document.querySelectorAll('[data-zs-lang]').forEach((el) => {
       el.setAttribute('aria-pressed', String(el.dataset.zsLang === lang));
     });
@@ -25,5 +28,14 @@
       .querySelectorAll('[data-zs-lang]')
       .forEach((el) => el.addEventListener('click', () => setLocale(el.dataset.zsLang)));
   });
+  // El menú usa el control nativo. Escape lo cierra y recupera su punto de entrada.
+  const menu = document.querySelector('.pub-error .pub-menu');
+  if (menu) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  }
   setLocale(root.lang);
 })();

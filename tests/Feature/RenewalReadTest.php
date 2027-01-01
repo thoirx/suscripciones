@@ -35,11 +35,14 @@ class RenewalReadTest extends TestCase
         $list=$this->get('/subscriptions?sort=renewal')->assertOk()->assertDontSee('Ajena');
         $this->assertSame($intermediate->id,$list->viewData('items')->first()->id);
         $this->assertSame($month->id,$list->viewData('items')->getCollection()[1]->id);
-        $this->assertCount(25,$list->viewData('items'));
+        // Nova muestra ocho filas. El orden debe calcularse sobre las 28 del titular.
+        $items = $list->viewData('items');
+        $this->assertCount(8,$items);
+        $this->assertSame(28,$items->total());
         $this->assertSame('2030-02-01',$list->viewData('renewalDates')[$month->id]->toDateString());
-        $page2=$this->get('/subscriptions?sort=renewal&page=2')->assertOk();
-        $this->assertSame($none->id,$page2->viewData('items')->last()->id);
-        $this->assertNull($page2->viewData('renewalDates')[$none->id]);
+        $last=$this->get($items->url($items->lastPage()))->assertOk();
+        $this->assertSame($none->id,$last->viewData('items')->last()->id);
+        $this->assertNull($last->viewData('renewalDates')[$none->id]);
         $this->get('/subscriptions/'.$month->id)->assertOk()->assertSee('2030-02-01');
         $this->assertSame('2030-01-01',$month->fresh()->next_renewal_date->toDateString());
         $this->get('/calendar?month=2030-02&day=2030-02-01')->assertOk()->assertSee('Anchor first');

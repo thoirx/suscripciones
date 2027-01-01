@@ -1,0 +1,72 @@
+/* Superficies del perfil original. Las pestañas son enlaces y cada confirmación conserva el foco del navegador. */
+.nova-budget-profile .ac-stack { display: grid; gap: var(--gap); min-width: 0; }
+.nova-budget-profile .ac-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.nova-budget-profile .ac-form label { display: grid; gap: 8px; min-width: 0; font-size: 13px; font-weight: 550; }
+.nova-budget-profile .ac-form :is(input, select) { width: 100%; }
+.nova-budget-profile .ac-form > :is(.ac-extra, .ac-bottom) { grid-column: 1 / -1; }
+.nova-budget-profile .ac-extra { min-width: 0; border-top: 1px solid var(--line); margin-block: 12px 0; padding-block-start: 10px; }
+.nova-budget-profile .ac-extra > summary { cursor: pointer; color: var(--muted); font-weight: 650; }
+.nova-budget-profile .ac-form .ac-extra label { margin-top: 10px; }
+.nova-budget-profile .ac-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.nova-budget-profile :is(.ac-session-list, .ac-services) { margin: 12px 0; padding: 0; list-style: none; }
+.nova-budget-profile .ac-channel { display: flex; align-items: center; gap: 12px; min-width: 0; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.nova-budget-profile .ac-grow { flex: 1; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.nova-budget-profile .ac-grow > small { color: var(--muted); }
+.nova-budget-profile .ac-chip { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; color: #59efc2; background: #59efc21a; }
+.nova-budget-profile .ac-mail { color: #88b8ff; background: #88b8ff1a; }
+.nova-budget-profile .ac-send { color: #bea8ff; background: #bea8ff1c; }
+.nova-budget-profile .ac-channel > .switch { flex: none; }
+.nova-budget-profile .ac-lead fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+.nova-budget-profile .ac-action { display: inline-flex; align-items: center; gap: 7px; color: #59efc2; }
+.nova-budget-profile .ac-revoke { text-align: end; }
+.nova-budget-profile :is(.ac-revoke, .ac-reset) > summary { width: fit-content; }
+.nova-budget-profile :is(.ac-revoke, .ac-reset) > form { margin-top: 12px; }
+.nova-budget-profile .ac-session-list + .ac-action { margin-top: 10px; }
+.nova-budget-profile :is(a, summary, button, input, select):focus-visible { outline: 2px solid #59efc2; outline-offset: 3px; }
+
+@media (max-width: 560px) {
+    .nova-budget-profile .ac-form { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+    .nova-budget-profile .ac-channel { flex-wrap: wrap; gap: 8px; }
+    .nova-budget-profile .ac-channel > .ac-grow { flex-basis: 110px; }
+    .nova-budget-profile .ac-bottom { gap: 8px; }
+}
+
+/* Antigua disposición de Avisos, con antelaciones múltiples dentro del control original. */
+.nova-budget-profile .ac-form-alerts > .ac-action { margin-top: 16px; }
+.nova-budget-profile .ac-channel + .ac-channel { border-top: 0; }
+.nova-budget-profile .ac-lead > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--text);
+    font-size: 13px;
+}
+.nova-budget-profile .ac-lead > summary span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    background: #101824;
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+.nova-budget-profile [data-profile-save-retry][hidden] { display: none; }
+.nova-budget-profile .ac-mail { color: #b19dff; background: #b19dff1a; }
+.nova-budget-profile .ac-send { color: #88b8ff; background: #88b8ff1c; }
+@media (max-width: 560px) {
+    .nova-budget-profile .ac-form .ac-bottom { flex-direction: column; }
+    .nova-budget-profile .ac-form .ac-bottom .bt { width: 100%; }
+}
+
+
+/* Las variables del perfil siguen los márgenes de los siete anchos de la referencia. */
+@media (max-width: 1250px) {
+    .nova-budget-profile { --gap: 16px; --pad: 20px; }
+}
+@media (max-width: 720px) {
+    .nova-budget-profile { --gap: 14px; --pad: 17px; }
+}
+@media (max-width: 360px) {
+    .nova-budget-profile { --gap: 11px; --pad: 14px; }
+}
